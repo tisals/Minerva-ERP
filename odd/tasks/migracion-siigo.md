@@ -194,6 +194,34 @@ final class SiigoStaging
 - Nada de acentos en los nombres de clase, metodo, archivo ni columna.
 - Sin vendor nuevo (R04).
 
+### Comandos de trabajo (obligatorios para todos)
+
+El servicio `test` usa la **imagen**, no el worktree: sin montar, los archivos nuevos no existen en el contenedor. Para iterar hay que montar el codigo:
+
+```powershell
+docker compose run --rm `
+  -v "${PWD}/app:/var/www/html/app" `
+  -v "${PWD}/database:/var/www/html/database" `
+  -v "${PWD}/tests:/var/www/html/tests" `
+  -v "${PWD}/resources:/var/www/html/resources" `
+  test php artisan test --filter=NombreDelTest
+```
+
+- **Los tests de migracion extienden `Tests\Feature\SiigoMigration\MigrationTestCase`** (ya creado): usa `DatabaseTransactions` y asegura el esquema de staging con migraciones puntuales, asi que **no paga** el `migrate:fresh` de ~16 min. Un test aislado corre en segundos.
+- Los tests que no tocan la base pueden extender `Tests\TestCase` directamente.
+- Para la suite completa (la que vale como evidencia): `docker compose run --rm test` **sin** montajes, contra la imagen.
+- Test-first: ver **RED** antes de implementar, **GREEN** despues. El RED se observa con el comando de arriba.
+
+### Reparto de superficies (sin solapamiento)
+
+| Unidad | Archivos | Worker |
+|--------|----------|--------|
+| A | `app/Services/SiigoMigration/Capture/**`, `app/Services/SiigoMigration/Profile/SiigoColumnProfile.php`, `app/Services/SiigoMigration/Profile/ColumnProfile.php` + sus tests | delegado |
+| B | `app/Services/SiigoMigration/Validate/**`, `app/Services/SiigoMigration/Normalize/**` + sus tests | delegado |
+| padre | `app/Services/SiigoMigration/Staging/**`, `Report/**`, `app/Console/Commands/SiigoMigrate.php`, `SiigoMigrationStatus.php`, `docs/migracion-siigo.md`, test de contrato end-to-end | inline |
+
+Los workers **no tocan** migraciones, modelos, `Staging`, `Report` ni comandos: son del padre.
+
 ---
 
 ## Tasks
