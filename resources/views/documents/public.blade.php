@@ -15,8 +15,8 @@
         h1 { margin: 0; font-size: 18px; }
         .muted { color: #64748b; font-size: 13px; margin-top: 2px; }
         .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-        .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid #0275b3; color: #0275b3; background: #fff; }
-        .btn.primary { background: #0275b3; color: #fff; }
+        .btn { display: inline-block; padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid #0f766e; color: #0f766e; background: #fff; }
+        .btn.primary { background: #0f766e; color: #fff; }
         .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
         .card { background: #fff; border-radius: 8px; padding: 12px 16px; border: 1px solid #e2e8f0; }
         .card b { display: block; font-size: 18px; margin-top: 4px; }

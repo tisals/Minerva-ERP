@@ -25,7 +25,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <article class="sheet">
+    <article class="sheet paper">
         <p v-if="d.dian" class="side">{{ software }}</p>
         <header class="top">
             <img v-if="head.logo" :src="head.logo" alt="" class="logo" />

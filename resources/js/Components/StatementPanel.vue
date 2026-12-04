@@ -18,11 +18,11 @@ const sum = (k) => props.docs.reduce((s, d) => s + d[k], 0);
 const totals = computed(() => ({ debt: sum('debt'), favor: sum('favor'), overdue: sum('overdue'), upcoming: sum('upcoming') }));
 const customers = props.side === 'clientes';
 const tiles = computed(() => [
-    { label: customers ? 'Deuda por cobrar' : 'Deuda por pagar', value: totals.value.debt, cls: 'bg-[#13a3a3]' },
-    { label: 'Valor a favor', value: totals.value.favor, cls: 'bg-[#6cc644]' },
-    { label: customers ? 'Saldo cartera' : 'Saldo proveedor', value: totals.value.debt + totals.value.favor, cls: 'bg-[#5aa82e]' },
-    { label: 'Vencido', value: totals.value.overdue, cls: 'bg-[#e74c3c]' },
-    { label: 'Por vencer', value: totals.value.upcoming, cls: 'bg-[#f39c12]' },
+    { label: customers ? 'Deuda por cobrar' : 'Deuda por pagar', value: totals.value.debt, cls: 'bg-[var(--color-primary)] text-[var(--color-on-primary)]' },
+    { label: 'Valor a favor', value: totals.value.favor, cls: 'bg-[var(--color-ok)] text-[var(--color-on-ok)]' },
+    { label: customers ? 'Saldo cartera' : 'Saldo proveedor', value: totals.value.debt + totals.value.favor, cls: 'bg-[var(--color-ok)] text-[var(--color-on-ok)]' },
+    { label: 'Vencido', value: totals.value.overdue, cls: 'bg-[var(--color-danger)] text-[var(--color-on-danger)]' },
+    { label: 'Por vencer', value: totals.value.upcoming, cls: 'bg-[var(--color-warn)] text-[var(--color-on-warn)]' },
 ]);
 const adjustUrl = `/contabilidad/ajustes-cartera/crear?modulo=${customers ? 'ventas' : 'compras'}&tercero=${props.contact.id}&nombre=${encodeURIComponent(`${props.contact.identification} - ${props.contact.name}`)}`;
 const sep = props.baseUrl.includes('?') ? '&' : '?';
@@ -54,7 +54,7 @@ const send = () => mail.post(`${props.url}/${props.contact.id}/enviar`, { preser
         <p v-if="mail.errors.email" class="s-error">{{ mail.errors.email }}</p>
         <div class="mt-[8px] text-center text-[12px] text-muted">Moneda: Peso colombiano</div>
         <div class="mt-[6px] grid grid-cols-5 gap-[4px]">
-            <div v-for="t in tiles" :key="t.label" class="px-[10px] py-[8px] text-white" :class="t.cls">
+            <div v-for="t in tiles" :key="t.label" class="px-[10px] py-[8px]" :class="t.cls">
                 <div class="text-[20px] font-bold">{{ money(t.value) }} <span class="text-[14px]">COP</span></div>
                 <div class="text-[12px]">{{ t.label }}</div>
             </div>

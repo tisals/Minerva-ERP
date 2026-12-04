@@ -47,10 +47,10 @@ const preset = (kind) => {
 const consult = () => router.get('/contabilidad/cumplimiento', { desde: period.desde, hasta: period.hasta, meses: props.filters.meses }, { preserveScroll: true, preserveState: true });
 
 const tone = (d) => {
-    if (d.status !== 'pendiente') return 'border-l-[#16a34a]';
-    if (d.left < 0) return 'border-l-[#c62828]';
-    if (d.left <= 5) return 'border-l-[#ffb020]';
-    return 'border-l-[#0275b3]';
+    if (d.status !== 'pendiente') return 'border-l-[var(--color-ok)]';
+    if (d.left < 0) return 'border-l-[var(--color-danger)]';
+    if (d.left <= 5) return 'border-l-[var(--color-warn)]';
+    return 'border-l-[var(--color-primary)]';
 };
 const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 ? `Venció hace ${-d.left} día${d.left === -1 ? '' : 's'}` : d.left === 0 ? 'Vence hoy' : `Faltan ${d.left} día${d.left === 1 ? '' : 's'}`);
 </script>
@@ -64,7 +64,7 @@ const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 
         </template>
     </PageHeader>
 
-    <div v-if="!settings.enabled" class="mt-[12px] flex gap-[10px] rounded-[6px] border border-[#f0c36d] bg-[#fff8e6] p-[12px] text-[12.5px] text-[#7a4f00]">
+    <div v-if="!settings.enabled" class="mt-[12px] flex gap-[10px] rounded-[6px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] p-[12px] text-[12.5px] text-[var(--color-warn)]">
         <Icon icon="triangle-exclamation" class="mt-[2px]" />
         <p>Las alertas por correo están apagadas. Actívalas y escribe a qué correos llegan en <Link href="/configuracion/ajustes/cumplimiento" class="font-semibold underline">Configuración &gt; Cumplimiento tributario</Link>.</p>
     </div>
@@ -80,7 +80,7 @@ const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 
             <button v-if="canEdit" type="button" class="s-btn-link text-[12.5px]" @click="adding = !adding"><Icon icon="plus" /> Agregar otra obligación</button>
         </div>
 
-        <form v-if="adding" class="mt-[10px] grid grid-cols-1 gap-[10px] rounded-[6px] border border-line bg-[#f8fafc] p-[12px] text-[12.5px] sm:grid-cols-2" @submit.prevent="add">
+        <form v-if="adding" class="mt-[10px] grid grid-cols-1 gap-[10px] rounded-[6px] border border-line bg-[var(--color-tint)] p-[12px] text-[12.5px] sm:grid-cols-2" @submit.prevent="add">
             <label class="flex flex-col gap-1">Obligación
                 <select v-model="extra.obligation" class="s-input"><option v-for="(l, k) in obligations" :key="k" :value="k">{{ l }}</option></select>
             </label>
@@ -104,7 +104,7 @@ const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 
                             <span class="s-badge ml-1" :class="d.confirmed ? 's-badge-ok' : 's-badge-warn'">{{ d.confirmed ? 'Confirmada' : 'Sugerida' }}</span>
                         </p>
                     </div>
-                    <span class="shrink-0 text-right text-[12px] font-semibold" :class="d.status !== 'pendiente' ? 'text-[#008a5c]' : d.left < 0 ? 'text-[#c62828]' : d.left <= 5 ? 'text-[#a86b00]' : 'text-primary'">{{ leftText(d) }}</span>
+                    <span class="shrink-0 text-right text-[12px] font-semibold" :class="d.status !== 'pendiente' ? 'text-[var(--color-ok)]' : d.left < 0 ? 'text-[var(--color-danger)]' : d.left <= 5 ? 'text-[var(--color-warn)]' : 'text-primary'">{{ leftText(d) }}</span>
                 </button>
                 <form v-if="editing === d.id" class="grid grid-cols-1 gap-[10px] border-t border-line p-[10px] text-[12.5px] sm:grid-cols-2" @submit.prevent="save(d)">
                     <label class="flex flex-col gap-1">Fecha de vencimiento <input v-model="draft.due_date" type="date" class="s-input" required /></label>
@@ -142,7 +142,7 @@ const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 
         </div>
 
         <div class="mt-[12px] grid grid-cols-1 gap-[8px] lg:grid-cols-2">
-            <div v-for="(r, i) in check.rows" :key="i" class="rounded-[6px] border p-[10px]" :class="r.ok ? 'border-[#cdebd9] bg-[#f4fbf7]' : 'border-[#f3c3c0] bg-[#fdf3f2]'">
+            <div v-for="(r, i) in check.rows" :key="i" class="rounded-[6px] border p-[10px]" :class="r.ok ? 'border-[var(--color-ok-line)] bg-[var(--color-ok-soft)]' : 'border-[var(--color-danger-line)] bg-[var(--color-danger-soft)]'">
                 <div class="flex items-start justify-between gap-2">
                     <p class="text-[13px] font-semibold text-ink">{{ r.concept }}</p>
                     <span class="s-badge shrink-0" :class="r.ok ? 's-badge-ok' : 's-badge-danger'"><Icon :icon="r.ok ? 'circle-check' : 'circle-exclamation'" class="mr-1" />{{ r.ok ? 'Cuadra' : 'Revisar' }}</span>
@@ -152,14 +152,14 @@ const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 
                     <div><dt class="text-muted">Contabilidad</dt><dd class="font-semibold">{{ i === 3 ? r.ledger : money(r.ledger) }}</dd></div>
                     <div><dt class="text-muted">{{ i === 3 ? 'Sin registrar' : 'Declarado' }}</dt><dd class="font-semibold">{{ i === 3 ? r.diff : money(r.declared) }}</dd></div>
                 </dl>
-                <p v-if="!r.ok && i !== 3" class="mt-[4px] text-[12px] font-semibold text-[#b3261e]">Diferencia: {{ money(r.diff) }}</p>
+                <p v-if="!r.ok && i !== 3" class="mt-[4px] text-[12px] font-semibold text-[var(--color-danger)]">Diferencia: {{ money(r.diff) }}</p>
                 <p class="mt-[4px] text-[11.5px] text-muted">{{ r.note }}</p>
             </div>
         </div>
         <p v-if="!check.declared" class="mt-[8px] text-[12px] text-muted">Para comparar con lo declarado, abre el vencimiento de IVA del periodo y escribe los valores de la declaración.</p>
 
         <div v-if="check.unregistered.length" class="mt-[12px]">
-            <h3 class="text-[13px] font-bold text-[#b3261e]">Facturas de proveedores que la DIAN ve y no están en la contabilidad ({{ check.unregistered.length }})</h3>
+            <h3 class="text-[13px] font-bold text-[var(--color-danger)]">Facturas de proveedores que la DIAN ve y no están en la contabilidad ({{ check.unregistered.length }})</h3>
             <ul class="mt-[6px] divide-y divide-line rounded-[6px] border border-line text-[12px]">
                 <li v-for="(u, i) in check.unregistered.slice(0, 30)" :key="i" class="flex flex-wrap justify-between gap-x-3 p-[8px]">
                     <span class="min-w-0"><b>{{ u.supplier_name }}</b> · {{ u.number }} · {{ u.issue_date }}</span><span class="font-semibold">{{ money(u.total) }}</span>
@@ -168,8 +168,8 @@ const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 
             <Link href="/bandeja-dian" class="s-btn-link mt-[6px] inline-block text-[12.5px]">Ir a la Bandeja DIAN para registrarlas</Link>
         </div>
         <div class="mt-[12px] text-[12.5px]">
-            <p v-if="!check.statements" class="text-[#a86b00]"><Icon icon="triangle-exclamation" /> No hay extracto bancario cargado para este periodo. <Link href="/bancos/conciliacion" class="underline">Cargar y conciliar</Link></p>
-            <p v-for="u in check.unreconciled" :key="u.bank" class="text-[#a86b00]"><Icon icon="triangle-exclamation" /> {{ u.bank }}: {{ u.n }} movimientos del extracto sin conciliar ({{ money(u.total) }}).</p>
+            <p v-if="!check.statements" class="text-[var(--color-warn)]"><Icon icon="triangle-exclamation" /> No hay extracto bancario cargado para este periodo. <Link href="/bancos/conciliacion" class="underline">Cargar y conciliar</Link></p>
+            <p v-for="u in check.unreconciled" :key="u.bank" class="text-[var(--color-warn)]"><Icon icon="triangle-exclamation" /> {{ u.bank }}: {{ u.n }} movimientos del extracto sin conciliar ({{ money(u.total) }}).</p>
         </div>
     </section>
 
@@ -187,7 +187,7 @@ const leftText = (d) => (d.status !== 'pendiente' ? d.status_label : d.left < 0 
             <table class="s-table text-[12px]">
                 <thead><tr><th>Semana</th><th class="text-right">Cobros</th><th class="text-right">Pagos</th><th class="text-right">Saldo</th></tr></thead>
                 <tbody>
-                    <tr v-for="r in flow.rows" :key="r.week" :class="r.balance < 0 && 'bg-[#fdecec] text-[#b3261e]'">
+                    <tr v-for="r in flow.rows" :key="r.week" :class="r.balance < 0 && 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'">
                         <td>{{ r.week }}</td><td class="text-right">{{ money(r.in) }}</td><td class="text-right">{{ money(r.out) }}</td><td class="text-right font-semibold">{{ money(r.balance) }}</td>
                     </tr>
                 </tbody>

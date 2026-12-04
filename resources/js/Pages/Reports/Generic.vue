@@ -196,21 +196,21 @@ function toggleFav() {
 
 <template>
     <Head :title="report.title" />
-    <div class="-mx-3 md:-mx-[22px] -mt-[18px] mb-[16px] flex h-[62px] items-center gap-[14px] border-b border-[#e3e7ea] bg-white px-[30px]">
+    <div class="-mx-3 md:-mx-[22px] -mt-[18px] mb-[16px] flex h-[62px] items-center gap-[14px] border-b border-[var(--color-line)] bg-white px-[30px]">
         <Link href="/reportes" class="text-[17px] text-primary" aria-label="Volver"><Icon icon="arrow-left" /></Link>
         <h1 class="text-[21px] font-semibold text-ink">{{ report.title }}</h1>
-        <button type="button" class="text-[17px] text-[#f5b301]" :title="isFav ? 'Quitar de favoritos' : 'Agregar a favoritos'" @click="toggleFav">
+        <button type="button" class="text-[17px] text-[var(--color-warn)]" :title="isFav ? 'Quitar de favoritos' : 'Agregar a favoritos'" @click="toggleFav">
             <Icon v-if="isFav" icon="star" />
             <svg v-else viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z" /></svg>
         </button>
     </div>
-    <p v-if="report.note && report.banner" class="mb-[12px] flex items-center gap-[10px] rounded-[4px] border border-[#bae6fd] bg-[#f0f9ff] px-[14px] py-[9px] text-[12.5px] text-ink"><Icon icon="circle-info" class="text-primary" /> {{ report.note }}</p>
+    <p v-if="report.note && report.banner" class="mb-[12px] flex items-center gap-[10px] rounded-[4px] border border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] px-[14px] py-[9px] text-[12.5px] text-ink"><Icon icon="circle-info" class="text-primary" /> {{ report.note }}</p>
     <p v-else-if="report.note" class="mb-[10px] text-[12px] text-muted"><Icon icon="circle-info" class="text-primary" /> {{ report.note }}</p>
 
     <section class="s-card overflow-hidden">
         <div class="flex items-end gap-[12px] px-[14px] pt-[14px]">
             <div v-for="k in primary" :key="k" :class="k === 'period' ? 'w-[280px]' : 'w-[214px]'">
-                <span class="mb-[4px] block text-[12px] text-[#5d6b78]">{{ label(k) }}</span>
+                <span class="mb-[4px] block text-[12px] text-[var(--color-ink)]">{{ label(k) }}</span>
                 <DocSearch v-if="k === 'contact'" v-model="f.tercero" v-model:label="f.tercero_label" url="/api/buscar/terceros" input-class="s-input w-full" placeholder="Buscar" @update:model-value="generate()" />
                 <DocSearch v-else-if="k === 'product'" v-model="f.producto" v-model:label="f.producto_label" url="/api/buscar/productos" input-class="s-input w-full" placeholder="Buscar" @update:model-value="generate()" />
                 <select v-else-if="k === 'seller'" v-model="f.vendedor" class="s-input w-full" @change="generate()"><option value="">Buscar</option><option v-for="s in options.sellers" :key="s.id" :value="s.id">{{ s.name }}</option></select>
@@ -231,7 +231,7 @@ function toggleFav() {
             </div>
             <button v-if="extra.length" type="button" class="relative mb-[1px] inline-flex h-[32px] items-center gap-[6px] rounded-[4px] border border-primary px-[10px] text-[12.5px] text-primary hover:bg-primary-light" @click="openPanel">
                 <Icon icon="sliders" /> Más filtros
-                <span v-if="chips.length" class="absolute -right-[7px] -top-[8px] grid h-[16px] min-w-[16px] place-items-center rounded-full bg-[#e5484d] px-[3px] text-[10px] font-bold text-white">{{ chips.length }}</span>
+                <span v-if="chips.length" class="absolute -right-[7px] -top-[8px] grid h-[16px] min-w-[16px] place-items-center rounded-full bg-[var(--color-danger)] px-[3px] text-[10px] font-bold text-[var(--color-on-danger)]">{{ chips.length }}</span>
             </button>
             <div v-if="report.column_picker" class="relative ml-auto mb-[1px]">
                 <button type="button" class="inline-flex h-[32px] items-center gap-[6px] px-[6px] text-[12.5px] text-primary" @click="pickerOpen = !pickerOpen"><Icon icon="table-columns" /> Columnas</button>
@@ -241,27 +241,27 @@ function toggleFav() {
                     </label>
                 </div>
             </div>
-            <button v-if="report.refresh" type="button" class="s-btn ml-auto mb-[1px] bg-primary text-white" @click="generate()">Actualizar</button>
+            <button v-if="report.refresh" type="button" class="s-btn ml-auto mb-[1px] bg-primary text-[var(--color-on-primary)]" @click="generate()">Actualizar</button>
             <DownloadMenu v-else :class="report.column_picker ? 'mb-[1px]' : 'ml-auto mb-[1px]'" button-class="inline-flex h-[32px] items-center gap-[6px] rounded-[4px] border border-primary px-[10px] text-[12.5px] text-primary hover:bg-primary-light" @download="download" />
         </div>
         <div class="flex min-h-[38px] flex-wrap items-center gap-[6px] px-[14px] py-[8px] text-[12px]">
-            <span v-for="c in chips" :key="c.k" class="inline-flex items-center gap-[6px] rounded-full border border-[#c9ced3] bg-[#f7f9fa] py-[2px] pl-[8px] pr-[4px] text-[#4a5561]">
+            <span v-for="c in chips" :key="c.k" class="inline-flex items-center gap-[6px] rounded-full border border-[var(--color-line-strong)] bg-[var(--color-tint)] py-[2px] pl-[8px] pr-[4px] text-[var(--color-ink)]">
                 {{ label(c.k) }}: {{ c.v }}
-                <button v-if="removable(c.k)" type="button" class="grid h-[14px] w-[14px] place-items-center rounded-full bg-[#9aa5ae] text-[9px] text-white" :aria-label="`Quitar ${label(c.k)}`" @click="removeChip(c.k)"><Icon icon="xmark" /></button>
+                <button v-if="removable(c.k)" type="button" class="grid h-[14px] w-[14px] place-items-center rounded-full bg-[var(--color-muted)] text-[9px] text-[var(--color-on-muted)]" :aria-label="`Quitar ${label(c.k)}`" @click="removeChip(c.k)"><Icon icon="xmark" /></button>
             </span>
-            <button v-if="chips.length" type="button" class="ml-[4px] disabled:text-[#c3c9ce]" :class="dirty ? 'text-primary' : ''" :disabled="!dirty" @click="clearAll">Limpiar filtros</button>
+            <button v-if="chips.length" type="button" class="ml-[4px] disabled:text-[var(--color-muted)]" :class="dirty ? 'text-primary' : ''" :disabled="!dirty" @click="clearAll">Limpiar filtros</button>
         </div>
 
-        <div class="max-h-[calc(100vh-290px)] overflow-auto border-t border-[#e3e7ea]">
+        <div class="max-h-[calc(100vh-290px)] overflow-auto border-t border-[var(--color-line)]">
             <table class="w-full border-collapse text-[12.5px]">
                 <thead class="sticky top-0 z-10 bg-white">
                     <tr>
-                        <th v-for="([k, c], i) in columns" :key="k" class="whitespace-nowrap border-b border-[#e3e7ea] px-[12px] py-[11px] text-left font-semibold text-[#2d3a45]" :class="{ 'text-right': numeric(c[1]), 'shadow-[inset_1px_0_0_#c9ced3]': i > 0 }">{{ c[0] }}</th>
+                        <th v-for="([k, c], i) in columns" :key="k" class="whitespace-nowrap border-b border-[var(--color-line)] px-[12px] py-[11px] text-left font-semibold text-[var(--color-ink)]" :class="{ 'text-right': numeric(c[1]), 'shadow-[inset_1px_0_0_#c9ced3]': i > 0 }">{{ c[0] }}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="(r, i) in data" :key="i" class="hover:bg-[#f0f9ff]" :class="{ 'font-bold': r.bold }">
-                        <td v-for="[k, c] in columns" :key="k" class="truncate border-b border-[#edf0f2] px-[12px] py-[9px]" :style="{ maxWidth: report.narrow?.includes(k) ? '120px' : '260px' }" :class="{ 'text-right whitespace-nowrap': numeric(c[1]) }" :title="c[1] === 'text' ? r[k] : null">
+                    <tr v-for="(r, i) in data" :key="i" class="hover:bg-[var(--color-primary-soft)]" :class="{ 'font-bold': r.bold }">
+                        <td v-for="[k, c] in columns" :key="k" class="truncate border-b border-[var(--color-line)] px-[12px] py-[9px]" :style="{ maxWidth: report.narrow?.includes(k) ? '120px' : '260px' }" :class="{ 'text-right whitespace-nowrap': numeric(c[1]) }" :title="c[1] === 'text' ? r[k] : null">
                             <Link v-if="link(k, r)" :href="link(k, r)" class="text-primary hover:underline">{{ fmt(r[k], c[1]) }}</Link>
                             <template v-else>{{ fmt(r[k], c[1]) }}</template>
                         </td>
@@ -270,7 +270,7 @@ function toggleFav() {
                 </tbody>
                 <tfoot v-if="totals && data.length" class="sticky bottom-0 bg-white">
                     <tr class="font-bold">
-                        <td v-for="([k, c], idx) in columns" :key="k" class="whitespace-nowrap border-t border-[#c9ced3] px-[12px] py-[10px]" :class="{ 'text-right': numeric(c[1]) }">
+                        <td v-for="([k, c], idx) in columns" :key="k" class="whitespace-nowrap border-t border-[var(--color-line-strong)] px-[12px] py-[10px]" :class="{ 'text-right': numeric(c[1]) }">
                             {{ report.totals.includes(k) ? fmt(totals[k], c[1]) : idx === 0 ? 'Total general' : '' }}
                         </td>
                     </tr>
@@ -278,7 +278,7 @@ function toggleFav() {
             </table>
         </div>
 
-        <div v-if="isPaginator" class="flex items-center justify-end gap-[24px] border-t border-[#e3e7ea] px-[20px] py-[10px] text-[13px]">
+        <div v-if="isPaginator" class="flex items-center justify-end gap-[24px] border-t border-[var(--color-line)] px-[20px] py-[10px] text-[13px]">
             <span class="flex items-center gap-[8px]">Items por página
                 <select class="s-input h-[30px] w-[72px] px-2" :value="p.per_page" @change="go(1, $event.target.value)"><option v-for="n in [10, 20, 50, 100, 500]" :key="n" :value="n">{{ n }}</option></select>
             </span>
@@ -296,13 +296,13 @@ function toggleFav() {
     <Teleport to="body">
         <div v-if="panel" class="fixed inset-0 z-50 flex justify-end bg-black/30" @click.self="panel = false">
             <aside class="flex h-full w-[440px] max-w-full flex-col bg-white shadow-xl">
-                <div class="flex h-[64px] items-center justify-between border-b border-[#edf0f2] px-[24px]">
+                <div class="flex h-[64px] items-center justify-between border-b border-[var(--color-line)] px-[24px]">
                     <h2 class="text-[16px] font-semibold text-ink">Más filtros</h2>
-                    <button type="button" class="text-[16px] text-[#5d6b78]" aria-label="Cerrar" @click="panel = false"><Icon icon="xmark" /></button>
+                    <button type="button" class="text-[16px] text-[var(--color-ink)]" aria-label="Cerrar" @click="panel = false"><Icon icon="xmark" /></button>
                 </div>
                 <div class="flex-1 space-y-[18px] overflow-y-auto px-[24px] py-[20px] text-[13px]">
                     <div v-for="k in extra" :key="k">
-                        <span class="mb-[6px] block text-[12.5px] text-[#5d6b78]">{{ label(k) }}</span>
+                        <span class="mb-[6px] block text-[12.5px] text-[var(--color-ink)]">{{ label(k) }}</span>
                         <template v-if="k === 'range'">
                             <div class="grid grid-cols-2 gap-[12px]">
                                 <select v-model.number="draft.periodo_anio" class="s-input w-full" @change="onPeriod(draft)"><option v-for="y in options.years" :key="y" :value="y">{{ y }}</option></select>
@@ -335,9 +335,9 @@ function toggleFav() {
                         <select v-else-if="k === 'tax'" v-model="draft.impuesto" class="s-input w-full"><option value="0">No</option><option value="1">Sí</option></select>
                     </div>
                 </div>
-                <div class="flex h-[64px] items-center gap-[10px] border-t border-[#edf0f2] px-[24px]">
+                <div class="flex h-[64px] items-center gap-[10px] border-t border-[var(--color-line)] px-[24px]">
                     <button type="button" class="text-[13px] text-primary" @click="panel = false">Cancelar</button>
-                    <button type="button" class="s-btn ml-auto border border-[#c9ced3] bg-white text-[#5d6b78] disabled:opacity-50" :disabled="!dirty" @click="clearAll">Limpiar filtros</button>
+                    <button type="button" class="s-btn ml-auto border border-[var(--color-line-strong)] bg-white text-[var(--color-ink)] disabled:opacity-50" :disabled="!dirty" @click="clearAll">Limpiar filtros</button>
                     <button type="button" class="s-btn s-btn-primary" @click="apply">Aplicar filtros</button>
                 </div>
             </aside>

@@ -61,7 +61,7 @@ const submit = () => form.put(`/nomina/empleados/${e.id}`);
                 <label class="flex flex-col gap-1">Fecha de terminación <input v-model="form.end_date" type="date" class="s-input h-[32px]" /></label>
                 <label class="flex flex-col gap-1">Cargo <input v-model="form.position" class="s-input h-[32px]" /></label>
                 <label class="flex flex-col gap-1">Salario mensual <NumInput v-model="form.salary" plain class="s-input h-[32px]" />
-                    <span v-if="form.salary && form.salary < minimumWage && form.pay_mode === 'nomina'" class="text-[11px] text-[#a86b00]">Inferior al salario mínimo ({{ Number(minimumWage).toLocaleString('es-CO') }})</span>
+                    <span v-if="form.salary && form.salary < minimumWage && form.pay_mode === 'nomina'" class="text-[11px] text-[var(--color-warn)]">Inferior al salario mínimo ({{ Number(minimumWage).toLocaleString('es-CO') }})</span>
                 </label>
                 <label class="flex flex-col gap-1">Frecuencia de pago
                     <select v-model="form.payment_frequency" class="s-input h-[32px]"><option>Mensual</option><option>Quincenal</option></select>
@@ -101,7 +101,7 @@ const submit = () => form.put(`/nomina/empleados/${e.id}`);
                     <label class="relative flex flex-col gap-1">Tercero contable
                         <input :value="labels[key]" class="s-input h-[32px]" placeholder="Buscar NIT o nombre" @input="search(key, $event.target.value)" />
                         <div v-if="options[key]?.length" class="absolute top-[52px] z-10 max-h-[180px] w-[320px] overflow-y-auto border bg-white shadow">
-                            <button v-for="c in options[key]" :key="c.id" type="button" class="block w-full px-2 py-1 text-left text-[11.5px] hover:bg-[#e0f2fe]" @click="pick(key, c)">{{ c.identification }} - {{ c.name }}</button>
+                            <button v-for="c in options[key]" :key="c.id" type="button" class="block w-full px-2 py-1 text-left text-[11.5px] hover:bg-[var(--color-primary-soft)]" @click="pick(key, c)">{{ c.identification }} - {{ c.name }}</button>
                         </div>
                     </label>
                 </div>
@@ -135,7 +135,7 @@ const submit = () => form.put(`/nomina/empleados/${e.id}`);
             </div>
         </section>
 
-        <div v-if="Object.keys(form.errors).length" class="rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[#c62828]">
+        <div v-if="Object.keys(form.errors).length" class="rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[var(--color-danger)]">
             <div v-for="(m, k) in form.errors" :key="k">{{ m }}</div>
         </div>
         <div class="flex justify-end gap-2 pb-6">

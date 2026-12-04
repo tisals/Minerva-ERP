@@ -1,0 +1,202 @@
+# Nubicta - stack local con Docker Desktop
+#
+# Build unico: Node y Composer se ejecutan DENTRO de la imagen (etapas del
+# Dockerfile). No hay servicio de Node en runtime ni hace falta PHP/Composer
+# en el host.
+#
+# MariaDB y Redis NO son locales: se reusan los compartidos de Mercurio.
+#   - MariaDB -> red sailus-shared, alias DNS `mariadb`
+#   - Redis   -> red mercurio_sailus-dev, alias DNS `redis`
+# Las dos redes son external: true, asi que `docker compose down` de Nubicta
+# NUNCA las borra ni toca los contenedores de los otros proyectos.
+#
+#   docker compose up -d --build
+#   docker compose exec app php artisan migrate --seed
+#
+name: nubicta
+
+services:
+  # ---------------------------------------------------------------------------
+  # app - servidor HTTP (php artisan serve) + artisan
+  # ---------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nubicta-app:dev
+    container_name: nubicta-app-dev
+    ports:
+      # El host 8000 lo tiene mercurio-fastapi-dev. Nubicta usa 8002.
+      - "8002:8000"
+    env_file:
+      - .env
+    environment:
+      # Las variables del .env manda sobre las del env_file (Dotenv no pisa
+      # variables ya presentes en el entorno).
+      PHP_CLI_SERVER_WORKERS: "4"
+    volumes:
+      # .env real: Laravel lo lee por archivo. Read-only para que el
+      # contenedor no pueda modificarlo.
+      - ./.env:/var/www/html/.env:ro
+      # storage/ persiste logs, cache, vistas compiladas y - lo mas
+      # importante - los certificados de firma de la DIAN y los logos
+      # (Storage::disk('local') -> storage/app/private).
+      - ./storage:/var/www/html/storage
+    networks:
+      - shared
+      - mercurio
+    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/login > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  # ---------------------------------------------------------------------------
+  # worker - Horizon (colas: envios a la DIAN, correos, importaciones)
+  # ---------------------------------------------------------------------------
+  worker:
+    image: nubicta-app:dev
+    container_name: nubicta-worker-dev
+    depends_on:
+      app:
+        # service_started, no service_healthy: el healthcheck de app pega en
+        # /login, que usa SESSION_DRIVER=database. Antes de correr
+        # `php artisan migrate` la tabla sessions no existe, el healthcheck
+        # falla y Horizon quedaria esperando en vano.
+        condition: service_started
+    env_file:
+      - .env
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - ./storage:/var/www/html/storage
+    networks:
+      - shared
+      - mercurio
+    command: ["php", "artisan", "horizon"]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # scheduler - facturas recurrentes, gestion de cobro, inbox DIAN, alertas
+  # tributarias y podo de backups (routes/console.php)
+  # ---------------------------------------------------------------------------
+  scheduler:
+    image: nubicta-app:dev
+    container_name: nubicta-scheduler-dev
+    depends_on:
+      app:
+        condition: service_started
+    env_file:
+      - .env
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - ./storage:/var/www/html/storage
+    networks:
+      - shared
+      - mercurio
+    command: ["php", "artisan", "schedule:work"]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # mariadb-test - base descartable SOLO para la suite (perfil "test")
+  #
+  # No es el MariaDB compartido: es una instancia propia y efimera. Motivo:
+  # la suite no puede correr contra la base de trabajo (RefreshDatabase hace
+  # migrate:fresh y la dejaria vacia), y aqui su usuario solo tiene permisos
+  # sobre nubicta_test, asi que el aislamiento es real a nivel de permisos.
+  # No publica puertos: solo la alcanza el servicio `test`.
+  # Ojo: esto NO acelera las migraciones. En Docker Desktop sobre Windows el
+  # ALTER TABLE de MariaDB va lento (~16 s por migracion) y la suite completa
+  # tarda ~17 min, aca o en el MariaDB compartido.
+  # ---------------------------------------------------------------------------
+  mariadb-test:
+    image: mariadb:10.11
+    container_name: nubicta-mariadb-test
+    profiles: ["test"]
+    environment:
+      MARIADB_ROOT_PASSWORD: nubicta_test_root
+      MARIADB_DATABASE: nubicta_test
+      MARIADB_USER: nubicta_test_user
+      MARIADB_PASSWORD: nubicta_test_pass
+    volumes:
+      - nubicta_mariadb_test_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      # El bootstrap inicial del datadir tarda ~2 min en Docker Desktop.
+      start_period: 90s
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # test - suite de pruebas (perfil "test": no arranca con `up`)
+  #
+  # La suite usa MySQL porque hay migraciones con SQL solo-MySQL (DATE_FORMAT).
+  # Corre contra la base descartable nubicta_test, cuyo usuario solo tiene
+  # permisos sobre ella: aunque un test borrara todo, no puede tocar
+  # nubicta_dev ni ninguna base de otro proyecto.
+  #
+  #   docker compose run --rm test
+  #   docker compose run --rm test php artisan test --filter=ApiAccessControlTest
+  # ---------------------------------------------------------------------------
+  test:
+    image: nubicta-app:dev
+    container_name: nubicta-test
+    profiles: ["test"]
+    depends_on:
+      mariadb-test:
+        condition: service_healthy
+    volumes:
+      # .env read-only: algunas pruebas leen el archivo (por ejemplo para el
+      # APP_KEY). Las variables de base de datos NO salen de aca: las del
+      # `environment:` de este servicio mandan sobre el archivo, porque el
+      # Dotenv de Laravel es inmutable. El tripwire de tests/TestCase.php
+      # vuelve a comprobar que la base termine en _test.
+      - ./.env:/var/www/html/.env:ro
+    environment:
+      APP_ENV: testing
+      APP_KEY: "base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+      APP_DEBUG: "false"
+      APP_URL: "http://localhost"
+      DB_CONNECTION: mysql
+      DB_HOST: mariadb-test
+      DB_PORT: "3306"
+      DB_DATABASE: nubicta_test
+      DB_USERNAME: nubicta_test_user
+      DB_PASSWORD: nubicta_test_pass
+      BROADCAST_CONNECTION: "null"
+      CACHE_STORE: array
+      MAIL_MAILER: array
+      QUEUE_CONNECTION: sync
+      SESSION_DRIVER: array
+      REDIS_CLIENT: predis
+      REDIS_HOST: redis
+      REDIS_DB: 5
+      REDIS_CACHE_DB: 6
+    networks:
+      # default: para alcanzar a mariadb-test (vive en la red del proyecto).
+      # shared + mercurio: para el Redis compartido, si alguna prueba lo usa.
+      - default
+      - shared
+      - mercurio
+    command: ["php", "artisan", "test"]
+
+volumes:
+  nubicta_mariadb_test_data:
+
+# =============================================================================
+# Redes compartidas con el resto de la maquina (Mercurio, Minerva, Janus...).
+# external: true = NO las crea ni las borra este compose.
+# =============================================================================
+networks:
+  # MariaDB compartido + Mailpit (SMTP) + phpMyAdmin
+  shared:
+    external: true
+    name: sailus-shared
+  # Redis compartido (NO esta en sailus-shared: vive en la red de Mercurio)
+  mercurio:
+    external: true
+    name: mercurio_sailus-dev

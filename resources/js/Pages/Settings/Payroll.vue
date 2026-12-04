@@ -30,7 +30,7 @@ const submit = () => form.put('/configuracion/nomina', { preserveScroll: true })
     <form class="mt-[14px] space-y-[14px] text-[13px]" @submit.prevent="submit">
         <template v-if="active === 'liquidacion'">
             <section class="s-card">
-                <h3 class="border-b border-[#edf0f2] px-[22px] py-[14px] text-[16px] font-semibold text-ink">Configuración de empresa</h3>
+                <h3 class="border-b border-[var(--color-line)] px-[22px] py-[14px] text-[16px] font-semibold text-ink">Configuración de empresa</h3>
                 <div class="grid grid-cols-2 gap-x-[24px] px-[22px] py-[16px]">
                     <label class="block">
                         <span class="text-[12px] text-muted">Operador de información PILA*</span>
@@ -51,9 +51,9 @@ const submit = () => form.put('/configuracion/nomina', { preserveScroll: true })
             </section>
             <div class="grid grid-cols-2 gap-[14px]">
                 <section class="s-card">
-                    <h3 class="border-b border-[#edf0f2] px-[22px] py-[14px] text-[16px] font-semibold text-ink">Horas laborales</h3>
+                    <h3 class="border-b border-[var(--color-line)] px-[22px] py-[14px] text-[16px] font-semibold text-ink">Horas laborales</h3>
                     <div class="space-y-[10px] px-[22px] py-[16px]">
-                        <p class="rounded border border-[#bae6fd] bg-[#f0f9ff] px-[12px] py-[10px]">Según la <b>ley 2101 del 2021</b>, la jornada laboral se reduce gradualmente hasta llegar a 42 horas semanales.</p>
+                        <p class="rounded border border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] px-[12px] py-[10px]">Según la <b>ley 2101 del 2021</b>, la jornada laboral se reduce gradualmente hasta llegar a 42 horas semanales.</p>
                         <p>Selecciona la cantidad de horas mensuales que aplican de ahora en adelante para el cálculo de horas extras y recargos en los procesos de nómina, liquidación de contrato y PILA.</p>
                         <label v-for="(label, h) in hours" :key="h" class="flex items-center gap-[8px]">
                             <input v-model.number="form.monthly_hours" type="radio" :value="Number(h)" class="accent-primary" /> {{ label }}
@@ -61,7 +61,7 @@ const submit = () => form.put('/configuracion/nomina', { preserveScroll: true })
                     </div>
                 </section>
                 <section class="s-card">
-                    <h3 class="border-b border-[#edf0f2] px-[22px] py-[14px] text-[16px] font-semibold text-ink">Retención en la fuente</h3>
+                    <h3 class="border-b border-[var(--color-line)] px-[22px] py-[14px] text-[16px] font-semibold text-ink">Retención en la fuente</h3>
                     <div class="space-y-[10px] px-[22px] py-[16px]">
                         <p>De acuerdo con la normativa, las tasas en UVT de la retención en la fuente de los pagos laborales fueron modificadas. Deberás seleccionar un modo de manejo de las tasas y topes para el cálculo de las nóminas y liquidaciones de contrato.</p>
                         <label class="flex items-center gap-[8px]"><input v-model="form.uvt_mode" type="radio" value="promedio" class="accent-primary" /> Promedio mensual de UVT: Total del UVT anual dividido en 12 meses</label>
@@ -75,7 +75,7 @@ const submit = () => form.put('/configuracion/nomina', { preserveScroll: true })
             <h3 class="mb-[10px] text-[16px] font-semibold text-ink">Grupos de nómina</h3>
             <p class="mb-[10px] text-muted">Los grupos determinan las cuentas contables con las que se contabiliza la nómina (ver Parámetros contables de nómina).</p>
             <ul class="mb-[12px] space-y-[6px]">
-                <li v-for="(g, i) in form.payroll_groups" :key="g" class="flex w-[420px] items-center justify-between border-b border-[#edf0f2] py-[4px]">
+                <li v-for="(g, i) in form.payroll_groups" :key="g" class="flex w-[420px] items-center justify-between border-b border-[var(--color-line)] py-[4px]">
                     {{ g }} <button type="button" class="text-muted hover:text-danger" @click="form.payroll_groups.splice(i, 1)"><Icon icon="xmark" /></button>
                 </li>
             </ul>

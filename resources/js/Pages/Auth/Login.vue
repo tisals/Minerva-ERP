@@ -4,7 +4,7 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const form = useForm({ email: '', password: '', remember: true });
 const showPassword = ref(false);
-const loginPhrase = import.meta.env.VITE_LOGIN_PHRASE || 'Gratis, de código abierto y con tus datos siempre bajo tu control.';
+const loginPhrase = import.meta.env.VITE_LOGIN_PHRASE || 'Toda la operación contable de tu empresa, bajo tu control.';
 
 function submit() {
     form.post('/login', { onFinish: () => form.reset('password') });
@@ -14,19 +14,33 @@ function submit() {
 <template>
     <Head title="Inicio de sesión" />
     <div class="flex min-h-screen">
-        <div class="hidden w-1/2 items-center justify-center bg-primary lg:flex">
-            <div class="max-w-[420px] px-10 text-white">
-                <img src="/brand/nubicta-logo-blanco.svg" alt="Nubicta" class="mb-10 w-[300px]" />
+        <div class="hidden w-1/2 items-center justify-center bg-brand text-[var(--color-brand-ink)] lg:flex">
+            <div class="max-w-[460px] px-10">
+                <!-- Lockup de marca: isotipo + nombre como texto (asi lo hace
+                     Minerva en su Sidebar/Login). El isotopo va sobre una
+                     baldosa clara para que el marco teal del logo se lea
+                     sobre el panel de acento. -->
+                <div class="mb-10 flex items-center gap-4">
+                    <div class="flex h-[76px] w-[76px] shrink-0 items-center justify-center brand-tile rounded-2xl p-2.5 shadow-sm">
+                        <img src="/brand/minerva-logo.svg" alt="" class="w-full" />
+                    </div>
+                    <span class="text-[34px] font-extrabold leading-none tracking-tight">Minerva - ERP</span>
+                </div>
                 <p class="text-[40px] font-extrabold leading-tight">Tu facturación electrónica, contabilidad y nómina</p>
                 <p class="mt-4 text-[16px] opacity-90">{{ loginPhrase }}</p>
             </div>
         </div>
-        <div class="flex w-full flex-col items-center justify-center bg-[#f3f6f9] lg:w-1/2">
-            <img src="/brand/nubicta-logo.svg" alt="Nubicta" class="mb-6 w-[240px] lg:hidden" />
+        <div class="flex w-full flex-col items-center justify-center bg-canvas lg:w-1/2">
+            <div class="mb-6 flex items-center gap-2.5 lg:hidden">
+                <div class="flex h-[46px] w-[46px] items-center justify-center brand-tile rounded-xl p-1.5 shadow-sm ring-1 ring-[var(--color-line)]">
+                    <img src="/brand/minerva-logo.svg" alt="" class="w-full" />
+                </div>
+                <span class="text-[22px] font-extrabold leading-none tracking-tight text-[var(--color-brand)]">Minerva - ERP</span>
+            </div>
             <form class="s-card w-[390px] max-w-[calc(100vw-24px)] px-[30px] py-[28px] shadow-[0_2px_10px_rgba(0,0,0,.08)]" @submit.prevent="submit">
-                <h1 class="text-[22px] font-bold text-[#34495e]">Inicio de sesión</h1>
-                <p class="mb-[22px] mt-1 text-[13px] text-[#34495e]">Ingresa con tu usuario de la empresa</p>
-                <p v-if="$page.props.flash?.success" class="mb-3 rounded-[2px] bg-[#e6f4dc] px-3 py-2 text-[12px] text-[#2e7d32]">{{ $page.props.flash.success }}</p>
+                <h1 class="text-[22px] font-bold text-[var(--color-ink)]">Inicio de sesión</h1>
+                <p class="mb-[22px] mt-1 text-[13px] text-[var(--color-ink)]">Ingresa con tu usuario de la empresa</p>
+                <p v-if="$page.props.flash?.success" class="mb-3 rounded-[2px] bg-[var(--color-ok-soft)] px-3 py-2 text-[12px] text-[var(--color-ok)]">{{ $page.props.flash.success }}</p>
 
                 <input
                     v-model="form.email"

@@ -65,14 +65,14 @@ function send() {
                 <div class="relative" @click.stop>
                     <button type="button" class="s-btn s-btn-outline" @click="menu = menu === 'rep' ? null : 'rep'">Ver reportes <Icon icon="caret-down" /></button>
                     <div v-if="menu === 'rep'" class="absolute right-0 top-[40px] z-30 w-[240px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                        <Link v-for="[l, u] in REPORTS" :key="l" :href="u" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[#f0f9ff]">{{ l }}</Link>
+                        <Link v-for="[l, u] in REPORTS" :key="l" :href="u" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]">{{ l }}</Link>
                     </div>
                 </div>
                 <div class="relative inline-flex" @click.stop>
                     <Link href="/ventas/facturas/crear" class="s-btn s-btn-primary w-[150px] rounded-r-none">Crear factura</Link>
                     <button type="button" class="s-btn s-btn-primary rounded-l-none border-l border-white/40 px-[12px]" aria-label="Más opciones" @click="menu = menu === 'crear' ? null : 'crear'"><Icon icon="caret-down" /></button>
                     <div v-if="menu === 'crear'" class="absolute right-0 top-[40px] z-30 w-[190px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                        <Link href="/ventas/facturas-recurrentes/crear" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[#f0f9ff]">Factura recurrente</Link>
+                        <Link href="/ventas/facturas-recurrentes/crear" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]">Factura recurrente</Link>
                     </div>
                 </div>
             </div>
@@ -119,8 +119,8 @@ function send() {
                                     <button type="button" class="s-btn s-btn-outline h-[28px] flex-1 rounded-r-none text-[12px]" @click="openSend(d)">Enviar por correo</button>
                                     <button type="button" class="s-btn s-btn-outline h-[28px] rounded-l-none border-l-0 px-2" @click="menu = menu === d.id ? null : d.id"><Icon icon="caret-down" /></button>
                                 </template>
-                                <a :href="docUrl(d)" target="_blank" rel="noopener" class="block px-3 py-2 text-[13px] hover:bg-[#f5f6f7]">Ver documento</a>
-                                <Link v-if="d.is_invoice && d.balance > 0" :href="`/ventas/clientes/${d.contact_id}`" class="block px-3 py-2 text-[13px] hover:bg-[#f5f6f7]">Ver saldo</Link>
+                                <a :href="docUrl(d)" target="_blank" rel="noopener" class="block px-3 py-2 text-[13px] hover:bg-[var(--color-tint)]">Ver documento</a>
+                                <Link v-if="d.is_invoice && d.balance > 0" :href="`/ventas/clientes/${d.contact_id}`" class="block px-3 py-2 text-[13px] hover:bg-[var(--color-tint)]">Ver saldo</Link>
                             </RowMenu>
                             <a v-else :href="docUrl(d)" target="_blank" rel="noopener" class="s-btn s-btn-outline h-[28px] w-full text-[12px]">Ver documento</a>
                         </td>

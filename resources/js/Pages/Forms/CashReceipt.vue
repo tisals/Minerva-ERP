@@ -136,7 +136,7 @@ function submit() {
 
 <template>
     <Head :title="f.title" />
-    <div class="-mx-3 md:-mx-[22px] flex items-center justify-between bg-primary px-[16px] py-[14px] text-white">
+    <div class="-mx-3 md:-mx-[22px] flex items-center justify-between bg-primary px-[16px] py-[14px] text-[var(--color-on-primary)]">
         <h1 class="text-[15px] font-semibold">{{ f.title }}</h1>
         <Link :href="f.back" class="text-[15px]" title="Cerrar"><Icon icon="xmark" /></Link>
     </div>
@@ -294,7 +294,7 @@ function submit() {
             <div class="flex-1 space-y-[16px] overflow-y-auto px-[24px] py-[24px]">
                 <div class="rounded-[4px] border border-line px-[24px] py-[22px]"><b>Documento:</b> {{ drawer.row.name }}-1</div>
                 <div class="rounded-[4px] border border-line">
-                    <div class="grid grid-cols-[1fr_90px_90px_24px] sm:grid-cols-[1fr_140px_140px_30px] gap-[14px] bg-[#f4f5f7] px-[24px] py-[12px] font-semibold"><span>Impuesto</span><span>Base</span><span>Cuota</span><span></span></div>
+                    <div class="grid grid-cols-[1fr_90px_90px_24px] sm:grid-cols-[1fr_140px_140px_30px] gap-[14px] bg-[var(--color-tint)] px-[24px] py-[12px] font-semibold"><span>Impuesto</span><span>Base</span><span>Cuota</span><span></span></div>
                     <div v-for="(t, k) in drawer.taxes" :key="k" class="grid grid-cols-[1fr_90px_90px_24px] sm:grid-cols-[1fr_140px_140px_30px] items-center gap-[14px] px-[8px] pt-[14px]">
                         <span class="flex items-center gap-[10px]">
                             <select v-model="t.tax_id" class="s-input w-full" @change="pickTax(t)">
@@ -305,14 +305,14 @@ function submit() {
                         </span>
                         <NumInput v-model="t.base" plain placeholder="0.00" class="s-input w-full" @change="changeBase(t)" />
                         <NumInput v-model="t.value" plain placeholder="0.00" class="s-input w-full" />
-                        <button type="button" class="text-[#e53935]" @click="drawer.taxes.splice(k, 1)"><Icon icon="trash-can" /></button>
+                        <button type="button" class="text-[var(--color-danger)]" @click="drawer.taxes.splice(k, 1)"><Icon icon="trash-can" /></button>
                     </div>
                     <div class="px-[24px] py-[16px]">
                         <button type="button" class="s-btn s-btn-outline" @click="drawer.taxes.push({ tax_id: null, base: null, value: null })"><Icon icon="plus" /> Agregar impuesto</button>
                     </div>
                 </div>
                 <div class="rounded-[4px] border border-line">
-                    <div class="grid grid-cols-[1fr_120px_24px] sm:grid-cols-[1fr_180px_30px] gap-[14px] bg-[#f4f5f7] px-[24px] py-[12px] font-semibold"><span>Descuento o ajuste</span><span>Valor</span><span></span></div>
+                    <div class="grid grid-cols-[1fr_120px_24px] sm:grid-cols-[1fr_180px_30px] gap-[14px] bg-[var(--color-tint)] px-[24px] py-[12px] font-semibold"><span>Descuento o ajuste</span><span>Valor</span><span></span></div>
                     <div v-for="(d, k) in drawer.discounts" :key="k" class="grid grid-cols-[1fr_120px_24px] sm:grid-cols-[1fr_180px_30px] items-center gap-[14px] px-[8px] pt-[14px]">
                         <span class="flex items-center gap-[10px]">
                             <select v-model="d.concept_id" class="s-input w-full">
@@ -322,7 +322,7 @@ function submit() {
                             <a href="/configuracion/gastos-frecuentes" target="_blank" class="text-primary"><Icon icon="up-right-from-square" /></a>
                         </span>
                         <NumInput v-model="d.value" plain placeholder="0.00" class="s-input w-full" />
-                        <button type="button" class="text-[#e53935]" @click="drawer.discounts.splice(k, 1)"><Icon icon="trash-can" /></button>
+                        <button type="button" class="text-[var(--color-danger)]" @click="drawer.discounts.splice(k, 1)"><Icon icon="trash-can" /></button>
                     </div>
                     <div class="px-[24px] py-[16px]">
                         <button type="button" class="s-btn s-btn-outline" @click="drawer.discounts.push({ concept_id: null, value: null })"><Icon icon="plus" /> Agregar descuento</button>

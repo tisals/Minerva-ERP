@@ -110,7 +110,7 @@ function submit() {
 
 <template>
     <Head :title="f.title" />
-    <form class="text-[12px] text-[#333]" @submit.prevent="submit">
+    <form class="text-[12px] text-[var(--color-ink-soft)]" @submit.prevent="submit">
         <div class="flex items-start justify-between pt-[6px]">
             <h1 class="doc-title text-[24px]">{{ init ? f.title : 'Nuevo recibo de pago' }}</h1>
             <div class="flex gap-[18px]">
@@ -163,10 +163,10 @@ function submit() {
             </div>
             <p v-if="doc.errors.items" class="mt-[4px] text-right text-[11px] text-danger">{{ doc.errors.items }}</p>
 
-            <table v-if="doc.mode !== 'anticipo'" class="doc-grid mt-[16px] w-full border border-[#dcdcdc]">
+            <table v-if="doc.mode !== 'anticipo'" class="doc-grid mt-[16px] w-full border border-[var(--color-line-strong)]">
                 <thead><tr><th class="w-[46px]"></th><th class="text-center">Vencimiento</th><th class="text-center">Cuota</th><th class="text-center">Saldo</th><th class="w-[300px]"></th></tr></thead>
                 <tbody>
-                    <tr v-for="p in pending" :key="p.id" class="border-t border-[#eee]">
+                    <tr v-for="p in pending" :key="p.id" class="border-t border-[var(--color-line)]">
                         <td class="text-center"><input type="checkbox" :checked="p.checked" @change="toggle(p)" /></td>
                         <td><span class="flex justify-between"><span :title="p.name">{{ p.reference ?? p.name }}</span><span>{{ p.due_date }}</span></span></td>
                         <td class="text-center">1</td><td class="text-right">{{ money(p.balance) }}</td>
@@ -179,7 +179,7 @@ function submit() {
 
         <template v-else>
             <p v-if="doc.errors.items" class="mt-[10px] text-[11px] text-danger">{{ doc.errors.items }}</p>
-            <table class="doc-grid mt-[24px] w-full border border-[#dcdcdc]">
+            <table class="doc-grid mt-[24px] w-full border border-[var(--color-line-strong)]">
                 <thead><tr><th class="w-[60px] text-center">#</th><th class="w-[16%] text-center">Cuenta contable</th><th class="w-[24%] text-center">Detalle</th><th class="text-center">Descripción</th><th class="w-[8%] text-center">Débito</th><th class="w-[8%] text-center">Crédito</th><th class="w-[8%] text-center">Acciones</th></tr></thead>
                 <tbody>
                     <tr v-for="(l, k) in doc.lines" :key="k">

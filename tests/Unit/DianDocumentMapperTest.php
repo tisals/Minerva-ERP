@@ -21,36 +21,46 @@ class DianDocumentMapperTest extends TestCase
     {
         parent::setUp();
 
-        Schema::create('document_types', function (Blueprint $table) {
+        // RefreshDatabase ya corrio todas las migraciones, que crean estas
+        // tablas. Crearlas de nuevo revienta con "Table already exists".
+        // El setUp los deja solo si faltan (test viejo, previo a migraciones).
+        $this->createTableIfMissing('document_types', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('company_id')->nullable();
         });
-        Schema::create('purchase_document_items', function (Blueprint $table) {
+        $this->createTableIfMissing('purchase_document_items', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('purchase_document_id');
             $table->unsignedInteger('position');
         });
-        Schema::create('purchase_document_item_taxes', function (Blueprint $table) {
+        $this->createTableIfMissing('purchase_document_item_taxes', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('purchase_document_item_id');
         });
-        Schema::create('purchase_document_retentions', function (Blueprint $table) {
+        $this->createTableIfMissing('purchase_document_retentions', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('purchase_document_id');
         });
-        Schema::create('products', function (Blueprint $table) {
+        $this->createTableIfMissing('products', function (Blueprint $table) {
             $table->id();
             $table->string('unit_code')->nullable();
         });
-        Schema::create('municipalities', function (Blueprint $table) {
+        $this->createTableIfMissing('municipalities', function (Blueprint $table) {
             $table->string('code')->primary();
             $table->string('name');
             $table->string('department_code')->nullable();
         });
-        Schema::create('departments', function (Blueprint $table) {
+        $this->createTableIfMissing('departments', function (Blueprint $table) {
             $table->string('code')->primary();
             $table->string('name');
         });
+    }
+
+    private function createTableIfMissing(string $table, callable $definition): void
+    {
+        if (! Schema::hasTable($table)) {
+            Schema::create($table, $definition);
+        }
     }
 
     public function test_support_document_xml_uses_nit_and_calculated_dv_for_natural_person_acquirer(): void

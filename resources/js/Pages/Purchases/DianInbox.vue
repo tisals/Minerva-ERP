@@ -62,7 +62,7 @@ onUnmounted(() => window.clearInterval(poller));
     <div class="flex items-center justify-between border-b border-line bg-white px-[22px] py-[14px]">
         <h1 class="text-[24px] font-semibold text-ink">Causación automática DIAN</h1>
         <span v-if="lastSync" class="flex items-center gap-2 rounded-full border border-line px-4 py-[6px] text-[13px] shadow-sm">
-            <Icon :icon="lastSync.status === 'Exitosa' ? 'circle-check' : 'circle-exclamation'" :class="lastSync.status === 'Exitosa' ? 'text-[#2e7d32]' : ['En cola', 'Procesando'].includes(lastSync.status) ? 'text-primary' : 'text-[#c62828]'" />
+            <Icon :icon="lastSync.status === 'Exitosa' ? 'circle-check' : 'circle-exclamation'" :class="lastSync.status === 'Exitosa' ? 'text-[var(--color-ok)]' : ['En cola', 'Procesando'].includes(lastSync.status) ? 'text-primary' : 'text-[var(--color-danger)]'" />
             <b>{{ lastSync.status === 'Exitosa' ? 'Sincronización exitosa' : lastSync.status === 'Parcial' ? 'Importación parcial' : ['En cola', 'Procesando'].includes(lastSync.status) ? 'Importación en proceso' : 'Sincronización fallida' }}</b>
             <span class="text-line">|</span>
             <button type="button" class="text-primary" @click="history = true">Ver detalles</button>
@@ -118,8 +118,8 @@ onUnmounted(() => window.clearInterval(poller));
     </section>
 
     <div v-if="history" class="fixed inset-0 z-50 bg-black/40" @click.self="history = false">
-        <div class="absolute inset-x-0 top-0 flex max-h-[calc(100vh-24px)] flex-col overflow-hidden bg-[#f5f7f9] pb-6">
-            <div class="flex shrink-0 items-center justify-between bg-primary px-5 py-4 text-white">
+        <div class="absolute inset-x-0 top-0 flex max-h-[calc(100vh-24px)] flex-col overflow-hidden bg-[var(--color-tint)] pb-6">
+            <div class="flex shrink-0 items-center justify-between bg-primary px-5 py-4 text-[var(--color-on-primary)]">
                 <h3 class="text-[15px] font-semibold">Historial de sincronización</h3>
                 <button type="button" @click="history = false"><Icon icon="xmark" /></button>
             </div>

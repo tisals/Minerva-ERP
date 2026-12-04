@@ -1,10 +1,10 @@
 @php($fmt = fn ($v) => $v === null ? '—' : '$'.number_format((float) $v, 0, ',', '.'))
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f3f6f9;font-family:Arial,Helvetica,sans-serif;color:#222">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f6f9"><tr><td align="center" style="padding:16px 8px">
+<body style="margin:0;padding:0;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#222">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc"><tr><td align="center" style="padding:16px 8px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#fff;border-radius:8px">
-<tr><td style="padding:18px 20px;background:#0275b3;color:#fff;border-radius:8px 8px 0 0">
+<tr><td style="padding:18px 20px;background:#0f766e;color:#fff;border-radius:8px 8px 0 0">
     <div style="font-size:18px;font-weight:bold">Vencimientos tributarios</div>
     <div style="font-size:13px;opacity:.9">{{ $company->business_name }} · NIT {{ $company->nit }}</div>
 </td></tr>
@@ -45,7 +45,7 @@
 </td></tr>
 @endforeach
 <tr><td style="padding:18px 20px" align="center">
-    <a href="{{ $url }}" style="display:inline-block;background:#0275b3;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;font-size:14px;font-weight:bold">Abrir Cumplimiento tributario</a>
+    <a href="{{ $url }}" style="display:inline-block;background:#0f766e;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;font-size:14px;font-weight:bold">Abrir Cumplimiento tributario</a>
     <div style="margin-top:12px;font-size:11px;color:#777">Cuando presentes una declaración, márcala como presentada en nubicta y anota los valores declarados para que el cuadre los compare.</div>
 </td></tr>
 </table></td></tr></table>

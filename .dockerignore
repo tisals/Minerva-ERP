@@ -1,0 +1,51 @@
+# Contexto de build: solo lo que la imagen necesita.
+# Todo lo que se regenera dentro de la imagen (o que es local) queda afuera.
+
+.git
+.gitignore
+.gitattributes
+.github
+
+# Dependencias: se resuelven dentro de la imagen (composer install / npm ci)
+vendor
+node_modules
+
+# Config local: NUNCA entra a la imagen. La app la recibe montada en runtime.
+.env
+.env.backup
+.env.production
+
+# Artefactos de build: los produce la etapa de Node dentro de la imagen
+public/build
+public/hot
+public/fonts-manifest.dev.json
+
+# Cache y logs locales: la imagen los regenera; en runtime se montan como volumen
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+!storage/**/.gitignore
+
+# Herramientas de agentes / editor
+.atl
+.idea
+.vscode
+.cursor
+.zed
+.claude
+.codex
+.phpunit.cache
+.phpunit.result.cache
+.phpactor.json
+
+# Docs y scripts que no hacen falta en runtime
+docs
+*.md
+!README.md
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini

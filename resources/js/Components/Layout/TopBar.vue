@@ -4,6 +4,7 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import CreateMenu from './CreateMenu.vue';
 import ConfigMenu from './ConfigMenu.vue';
 import { onClickOutside } from '../../composables/clickOutside';
+import { useTheme } from '../../composables/theme';
 
 defineProps({ createMenu: { type: Object, required: true }, configMenu: { type: Object, default: () => ({}) } });
 const emit = defineEmits(['toggle-menu']);
@@ -21,6 +22,7 @@ onClickOutside(userMenu, () => (showUser.value = false));
 const showHelp = ref(false);
 const helpMenu = ref(null);
 onClickOutside(helpMenu, () => (showHelp.value = false));
+const { theme, toggle } = useTheme();
 const HELP = [
     ['Centro de ayuda', '/ayuda'], ['Ventas', '/ayuda#ventas'], ['Compras y gastos', '/ayuda#compras'], ['Productos e inventario', '/ayuda#productos'],
     ['Cajas y bancos', '/ayuda#bancos'], ['Nómina', '/ayuda#nomina'], ['Contabilidad', '/ayuda#contabilidad'], ['Reportes', '/ayuda#reportes'],
@@ -30,7 +32,7 @@ const showBell = ref(false);
 const bell = ref(null);
 const alerts = ref(null);
 onClickOutside(bell, () => (showBell.value = false));
-const LEVEL = { danger: 'text-[#c62828]', warn: 'text-[#a86b00]', info: 'text-primary' };
+const LEVEL = { danger: 'text-[var(--color-danger)]', warn: 'text-[var(--color-warn)]', info: 'text-primary' };
 async function loadAlerts() {
     const res = await fetch('/api/notificaciones', { headers: { Accept: 'application/json' } });
     alerts.value = res.ok ? await res.json() : [];
@@ -126,7 +128,7 @@ function logout() {
 </script>
 
 <template>
-    <header class="sticky top-0 z-30 flex h-[56px] items-center bg-white px-3 text-ink md:px-[22px]">
+    <header class="sticky top-0 z-30 flex h-[56px] items-center border-b border-line bg-white/95 backdrop-blur px-3 text-ink md:px-[22px]">
         <button type="button" class="mr-2 flex h-8 w-8 shrink-0 items-center justify-center text-[18px] text-primary md:hidden" aria-label="Menú" @click="emit('toggle-menu')">
             <Icon icon="bars" />
         </button>
@@ -142,14 +144,14 @@ function logout() {
                     <Icon icon="magnifying-glass" />
                 </button>
                 <div v-else class="flex w-full items-center gap-[10px] md:gap-[14px]">
-                    <div class="flex h-[30px] min-w-0 flex-1 items-center rounded-[3px] border border-[#ccc] bg-white md:w-[460px] md:flex-none">
+                    <div class="flex h-[30px] min-w-0 flex-1 items-center rounded-[3px] border border-[var(--color-line-strong)] bg-white md:w-[460px] md:flex-none">
                         <div class="relative h-full shrink-0">
-                            <button type="button" class="flex h-full items-center gap-[6px] border-r border-[#ccc] px-[10px] text-[11.5px] text-primary" @click="showKinds = !showKinds">
+                            <button type="button" class="flex h-full items-center gap-[6px] border-r border-[var(--color-line-strong)] px-[10px] text-[11.5px] text-primary" @click="showKinds = !showKinds">
                                 <span class="max-w-[80px] truncate sm:max-w-[150px]">{{ kind }}</span> <Icon icon="caret-down" class="text-[11px]" />
                             </button>
                             <ul v-if="showKinds" class="s-card absolute left-0 top-[32px] z-50 max-h-[290px] w-[200px] overflow-y-auto py-[6px] shadow-lg" role="menu">
                                 <li v-for="k in SEARCH_KINDS" :key="k" role="menuitem">
-                                    <button type="button" class="block w-full truncate px-[14px] py-[7px] text-left text-[12px] text-ink hover:bg-[#f2f2f2]" :class="k === kind && 'bg-[#e0f2fe]'" @click="pickKind(k)">{{ k }}</button>
+                                    <button type="button" class="block w-full truncate px-[14px] py-[7px] text-left text-[12px] text-ink hover:bg-[var(--color-tint)]" :class="k === kind && 'bg-[var(--color-primary-soft)]'" @click="pickKind(k)">{{ k }}</button>
                                 </li>
                             </ul>
                         </div>
@@ -160,24 +162,24 @@ function logout() {
                             <div v-if="searched" class="s-card absolute left-0 top-[31px] z-50 max-h-[460px] min-w-full max-w-[calc(100vw-24px)] overflow-auto shadow-lg" :class="table ? 'w-[345px]' : 'w-[420px] py-2'">
                                 <template v-if="table">
                                     <table v-if="table.rows.length" class="w-full text-left text-[12px]">
-                                        <thead class="sticky top-0 bg-[#f2f2f2] text-[11.5px] font-semibold text-ink">
+                                        <thead class="sticky top-0 bg-[var(--color-tint)] text-[11.5px] font-semibold text-ink">
                                             <tr><th v-for="col in table.columns" :key="col" class="px-[12px] py-[8px]">{{ col }}</th></tr>
                                         </thead>
                                         <tbody>
-                                            <tr v-for="(r, i) in table.rows" :key="i" class="border-t border-[#eee] text-[#555]" :class="[r.href && 'cursor-pointer hover:bg-[#e0f2fe]', i === active && 'bg-[#e0f2fe]']" @click="go(r)">
+                                            <tr v-for="(r, i) in table.rows" :key="i" class="border-t border-[var(--color-line)] text-[var(--color-ink-soft)]" :class="[r.href && 'cursor-pointer hover:bg-[var(--color-primary-soft)]', i === active && 'bg-[var(--color-primary-soft)]']" @click="go(r)">
                                                 <td v-for="(cell, j) in r.cells" :key="j" class="max-w-[220px] truncate px-[12px] py-[7px]">{{ cell }}</td>
                                             </tr>
                                         </tbody>
                                     </table>
                                     <p v-else class="px-[12px] py-[10px] text-[12px] text-muted">Sin resultados.</p>
-                                    <button v-if="table.more" type="button" class="flex w-full items-center gap-[6px] border-t border-[#eee] px-[12px] py-[8px] text-[12px] text-primary hover:bg-[#f5f9fc]" @click="search(true)">
+                                    <button v-if="table.more" type="button" class="flex w-full items-center gap-[6px] border-t border-[var(--color-line)] px-[12px] py-[8px] text-[12px] text-primary hover:bg-[var(--color-tint)]" @click="search(true)">
                                         <Icon icon="plus" class="text-[11px]" /> Ver más resultados
                                     </button>
                                 </template>
                                 <template v-else>
                                     <template v-for="(list, g) in grouped" :key="g">
                                         <div class="px-3 pb-1 pt-2 text-[11px] font-bold uppercase text-muted">{{ g }}</div>
-                                        <button v-for="r in list" :key="r.i" type="button" class="block w-full px-3 py-[6px] text-left hover:bg-[#e0f2fe]" :class="r.i === active && 'bg-[#e0f2fe]'" @click="go(r)">
+                                        <button v-for="r in list" :key="r.i" type="button" class="block w-full px-3 py-[6px] text-left hover:bg-[var(--color-primary-soft)]" :class="r.i === active && 'bg-[var(--color-primary-soft)]'" @click="go(r)">
                                             <div class="truncate text-[13px] text-ink">{{ r.label }}</div>
                                             <div v-if="r.sub" class="truncate text-[11px] text-muted">{{ r.sub }}</div>
                                         </button>
@@ -187,7 +189,7 @@ function logout() {
                             </div>
                         </div>
                         <button v-if="searched" type="button" class="flex h-full w-[30px] shrink-0 items-center justify-center text-[14px] text-primary" title="Limpiar" @click="clearSearch"><Icon icon="xmark" /></button>
-                        <button v-else type="button" class="flex h-full w-[30px] shrink-0 items-center justify-center rounded-r-[2px] bg-primary text-[13px] text-white" title="Buscar" @click="search()"><Icon icon="magnifying-glass" /></button>
+                        <button v-else type="button" class="flex h-full w-[30px] shrink-0 items-center justify-center rounded-r-[2px] bg-primary text-[13px] text-[var(--color-on-primary)]" title="Buscar" @click="search()"><Icon icon="magnifying-glass" /></button>
                     </div>
                     <button type="button" class="text-[12px] text-primary hover:underline" @click="closeSearch">Cancelar</button>
                 </div>
@@ -208,28 +210,40 @@ function logout() {
                     <Icon icon="circle-question" />
                 </button>
                 <div v-if="showHelp" class="s-card fixed inset-x-2 top-[56px] z-50 py-2 shadow-lg md:absolute md:inset-x-auto md:right-0 md:top-[42px] md:w-[230px]">
-                    <Link v-for="[label, href] in HELP" :key="href" :href="href" class="block px-4 py-[6px] text-[13px] text-ink hover:bg-[#e0f2fe]" :class="href === '/ayuda' && 'font-semibold'" @click="showHelp = false">
+                    <Link v-for="[label, href] in HELP" :key="href" :href="href" class="block px-4 py-[6px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]" :class="href === '/ayuda' && 'font-semibold'" @click="showHelp = false">
                         {{ label }}
                     </Link>
                     <hr class="my-1 border-line" />
-                    <a v-if="company?.email" :href="`mailto:${company.email}?subject=Soporte ERP`" class="block px-4 py-[6px] text-[13px] text-ink hover:bg-[#e0f2fe]"><Icon icon="envelope" /> Escribir a soporte</a>
+                    <a v-if="company?.email" :href="`mailto:${company.email}?subject=Soporte ERP`" class="block px-4 py-[6px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]"><Icon icon="envelope" /> Escribir a soporte</a>
                 </div>
             </div>
 
             <div ref="bell" class="relative">
                 <button type="button" class="relative flex h-8 w-8 items-center justify-center text-[18px] text-primary" title="Notificaciones" @click="toggleBell">
                     <Icon icon="bell" />
-                    <span v-if="alerts?.length" class="absolute right-0 top-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#e53935] px-[3px] text-[9px] font-bold text-white">{{ alerts.length }}</span>
+                    <span v-if="alerts?.length" class="absolute right-0 top-0 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[var(--color-danger)] px-[3px] text-[9px] font-bold text-[var(--color-on-danger)]">{{ alerts.length }}</span>
                 </button>
                 <div v-if="showBell" class="s-card fixed inset-x-2 top-[56px] z-50 max-h-[calc(100vh-70px)] overflow-y-auto py-2 shadow-lg md:absolute md:inset-x-auto md:right-0 md:top-[42px] md:w-[340px]">
                     <div class="px-4 pb-2 text-[13px] font-bold text-ink">Notificaciones</div>
                     <p v-if="alerts === null" class="px-4 py-2 text-[12px] text-muted">Cargando...</p>
                     <p v-else-if="!alerts.length" class="px-4 py-2 text-[12px] text-muted">No tienes alertas pendientes.</p>
-                    <Link v-for="a in alerts" :key="a.title" :href="a.href" class="flex gap-3 px-4 py-[8px] hover:bg-[#f5f9fc]" @click="showBell = false">
+                    <Link v-for="a in alerts" :key="a.title" :href="a.href" class="flex gap-3 px-4 py-[8px] hover:bg-[var(--color-tint)]" @click="showBell = false">
                         <Icon :icon="a.icon" class="mt-[2px]" :class="LEVEL[a.level]" />
                         <span><span class="block text-[13px] font-semibold text-ink">{{ a.title }}</span><span class="text-[12px] text-muted">{{ a.text }}</span></span>
                     </Link>
                 </div>
+            </div>
+
+            <div class="relative">
+                <button
+                    type="button"
+                    class="flex h-8 w-8 items-center justify-center rounded-[10px] text-[17px] text-muted transition-colors hover:bg-surface hover:text-primary"
+                    :title="theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+                    :aria-label="theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+                    @click="toggle"
+                >
+                    <Icon :icon="theme === 'dark' ? 'sun' : 'moon'" />
+                </button>
             </div>
 
             <div class="relative">
@@ -242,7 +256,7 @@ function logout() {
             <div ref="userMenu" class="relative">
                 <button
                     type="button"
-                    class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-primary text-[11px] font-extrabold text-white"
+                    class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-primary text-[11px] font-extrabold text-[var(--color-on-primary)]"
                     @click="showUser = !showUser"
                 >
                     {{ user?.initials }}

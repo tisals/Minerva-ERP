@@ -38,7 +38,7 @@ defineExpose({ toggle });
     <div>
         <div
             :data-account-id="node.id"
-            class="grid cursor-pointer grid-cols-[136px_1fr] border-b border-[#f1f3f5] hover:bg-[#f8fbff]"
+            class="grid cursor-pointer grid-cols-[136px_1fr] border-b border-[var(--color-line)] hover:bg-[var(--color-line)]"
             :class="{ 'bg-primary-light': selectedId === node.id }"
             @click="emit('select', node)"
         >
@@ -49,7 +49,7 @@ defineExpose({ toggle });
                 <span v-else class="w-3" />
                 <span :class="node.transactional ? 'text-ink-soft' : 'text-ink'">{{ node.code }}</span>
             </div>
-            <div class="truncate border-l border-[#e6e9ec] py-[7px] pl-[8px]" :class="{ 'text-muted line-through': !node.active }">
+            <div class="truncate border-l border-[var(--color-line)] py-[7px] pl-[8px]" :class="{ 'text-muted line-through': !node.active }">
                 {{ node.name }}
             </div>
         </div>

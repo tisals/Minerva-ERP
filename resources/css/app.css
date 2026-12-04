@@ -1,34 +1,231 @@
 @import 'tailwindcss';
 
+/* El tema se controla con la clase `.dark` en <html> (no con
+   prefers-color-scheme), asi que la variante `dark:` de Tailwind tiene que
+   mirar esa clase y no la preferencia del sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../js/**/*.vue';
 
-/* Tokens de diseño de Nubicta */
+/* ============================================================================
+   Tokens de diseño de Nubicta — lenguaje visual Minerva
+   ---------------------------------------------------------------------------
+   Un solo origen de verdad: los tokens viven en `@theme` (valores claros) y el
+   tema oscuro los pisa en `:root.dark`. Todo el app usa clases de token
+   (`text-primary`, `bg-surface`, `border-line`...), asi que cambiar la paleta
+   aqui cambia toda la aplicacion sin tocar las vistas.
+
+   Radios: la skill de diseno impone 12-16px en tarjetas (Minerva aplica 2rem a
+   todo por regla general, que es un default de categoria y no una decision).
+   Los controles usan 10px y los chips/ switches, pastilla.
+   ========================================================================== */
 @theme {
-    --font-sans: 'Nunito Sans', Helvetica, Arial, sans-serif;
-    --color-primary: #0275b3;
-    --color-primary-dark: #075985;
-    --color-primary-light: #e0f2fe;
-    --color-accent: #0ea5e9;
-    --color-accent-soft: #38bdf8;
-    --color-brand: #0284c7;
+    --font-sans: 'Inter', 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Radio */
+    --radius-control: 10px;
+    --radius-card: 14px;
+    --radius-pill: 999px;
+
+    /* --- Superficies (claro) --- */
+    --color-canvas: #f8fafc;
+    --color-surface: #ffffff;
+    --color-raised: #ffffff;
+    --color-line: #e2e8f0;
+    --color-line-strong: #cbd5e1;
+    --color-tint: #f1f5f9;
+    --color-grid-th: #dcdcdc;
+    --color-th: #f1f5f9;
+    --color-row-hover: #f8fafc;
+
+    /* --- Texto (claro) --- */
+    --color-ink: #0f172a;
+    --color-ink-soft: #334155;
+    --color-muted: #64748b;
+    --color-on-muted: #ffffff;
+    --color-placeholder: #64748b;
+
+    /* --- Acento (claro) --- */
+    --color-primary: #0f766e;
+    --color-primary-hover: #115e59;
+    --color-primary-soft: #ccfbf1;
+    --color-primary-light: #ccfbf1;
+    --color-primary-line: #5eead4;
+    --color-primary-dark: #115e59;
+    --color-on-primary: #ffffff;
+    --color-brand: #0f766e;
+    --color-brand-hover: #115e59;
+    --color-brand-ink: #ffffff;
+    --color-brand-chip: #ffffff;
+    --color-doc-link: #3d7a19;
+    --color-doc-btn-green: #79c143;
+    --color-accent: #0d9488;
+    --color-accent-soft: #99f6e4;
     --color-neutral: #64748b;
+
+    /* --- Estados (claro) --- */
+    --color-ok: #047857;
+    --color-ok-soft: #d1fae5;
+    --color-on-ok: #ffffff;
+    --color-warn: #b45309;
+    --color-on-warn: #ffffff;
+    --color-warn-soft: #fef3c7;
+    --color-danger: #b91c1c;
+    --color-on-danger: #ffffff;
+    --color-danger-soft: #fee2e2;
+    --color-danger-line: #fca5a5;
+    --color-warn-line: #fcd34d;
+    --color-ok-line: #6ee7b7;
+}
+
+/* ============================================================================
+   Tema oscuro — misma familia, invertida (como Minerva)
+   ========================================================================== */
+:root.dark {
+    color-scheme: dark;
+
+    --color-canvas: #020617;
+    --color-surface: #0f172a;
+    --color-raised: #1e293b;
+    --color-line: #1e293b;
+    --color-line-strong: #334155;
+    --color-tint: #1e293b;
+    --color-grid-th: #334155;
+    --color-th: #0f172a;
+    --color-row-hover: #1e293b;
+
+    --color-ink: #f8fafc;
+    --color-ink-soft: #cbd5e1;
+    --color-muted: #94a3b8;
+    --color-on-muted: #0f172a;
+    --color-placeholder: #94a3b8;
+
+    --color-primary: #2dd4bf;
+    --color-primary-hover: #5eead4;
+    --color-primary-soft: #134e4a;
+    --color-primary-light: #134e4a;
+    --color-primary-line: #0f766e;
+    --color-primary-dark: #5eead4;
+    --color-on-primary: #042f2e;
+    --color-brand: #0f766e;
+    --color-brand-hover: #115e59;
+    --color-brand-ink: #ffffff;
+    --color-brand-chip: #ffffff;
+    --color-doc-link: #6ee7a0;
+    --color-doc-btn-green: #3d7a19;
+    --color-accent: #2dd4bf;
+    --color-accent-soft: #134e4a;
+    --color-neutral: #94a3b8;
+
+    --color-ok: #34d399;
+    --color-ok-soft: #022c22;
+    --color-on-ok: #022c22;
+    --color-warn: #fbbf24;
+    --color-on-warn: #451a03;
+    --color-warn-soft: #451a03;
+    --color-danger: #f87171;
+    --color-on-danger: #450a0a;
+    --color-danger-soft: #450a0a;
+    --color-danger-line: #7f1d1d;
+    --color-warn-line: #92400e;
+    --color-ok-line: #065f46;
+}
+
+/* El papel no cambia de tema: los documentos (facturas, compras, nomina) se
+   imprimen y se leen como papel, siempre en claro. Al re-vincular los tokens
+   dentro del papel, todo lo que use `var(--color-*)` se mantiene legible. */
+.paper {
+    --color-canvas: #ffffff;
+    --color-surface: #f1f5f9;
+    --color-raised: #ffffff;
+    --color-line: #dee2e6;
+    --color-line-strong: #c9ced3;
+    --color-tint: #f1f5f9;
+    --color-grid-th: #dcdcdc;
+    --color-th: #f5f6f7;
+    --color-row-hover: #f8fbff;
     --color-ink: #131920;
     --color-ink-soft: #212529;
     --color-muted: #6c757d;
+    --color-on-muted: #ffffff;
     --color-placeholder: #9c9ea1;
-    --color-line: #dee2e6;
-    --color-surface: #f3f6f9;
-    --color-th: #f5f6f7;
+    --color-primary: #0275b3;
+    --color-primary-hover: #075985;
+    --color-primary-soft: #e0f2fe;
+    --color-primary-light: #e0f2fe;
+    --color-primary-line: #8cc8f5;
+    --color-primary-dark: #075985;
+    --color-on-primary: #ffffff;
+    --color-brand: #0275b3;
+    --color-brand-hover: #075985;
+    --color-brand-ink: #ffffff;
+    --color-brand-chip: #ffffff;
+    --color-doc-link: #3d7a19;
+    --color-doc-btn-green: #79c143;
+    --color-accent: #0ea5e9;
+    --color-accent-soft: #38bdf8;
+    --color-neutral: #6c757d;
     --color-ok: #16a34a;
-    --color-warn: #ffb020;
-    --color-danger: #e5484d;
+    --color-ok-soft: #e3f8f0;
+    --color-on-ok: #ffffff;
+    --color-warn: #a86b00;
+    --color-on-warn: #ffffff;
+    --color-warn-soft: #fff4de;
+    --color-danger: #c62828;
+    --color-on-danger: #ffffff;
+    --color-danger-soft: #fdecec;
+    --color-danger-line: #e57373;
+    --color-warn-line: #f0c36d;
+    --color-ok-line: #6abf40;
 }
 
 html, body {
     font-size: 13px;
     color: var(--color-ink-soft);
-    background: var(--color-surface);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
+
+/* ============================================================================
+   Superficies del navegador — elrink que el navegador trae y que no
+   pertenece a ningun sistema de diseno.
+   ========================================================================== */
+::selection {
+    background: var(--color-primary-soft);
+    color: var(--color-ink);
+}
+
+:root.dark ::selection {
+    background: var(--color-primary-soft);
+    color: #f8fafc;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: 999px; border: 3px solid var(--color-canvas); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+input, textarea, select, button { font-family: inherit; }
+
+/* Anillo de foco unico, del color de acento, en toda la app. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Las cifras de las tablas alinean: es un ERP de dinero. */
+.s-table td, .s-table th, .doc-grid td, .doc-grid th {
+    font-variant-numeric: tabular-nums;
+}
+
+/* En tema oscuro, los `bg-white` de la app (tarjetas, paneles, cabeceras)
+   pasan a la superficie elevada del tema. */
+:root.dark .bg-white { background-color: var(--color-raised); }
+:root.dark .bg-white\/95 { background-color: color-mix(in srgb, var(--color-raised) 95%, transparent); }
+:root.dark .bg-white\/20 { background-color: color-mix(in srgb, var(--color-ink) 14%, transparent); }
+:root.dark .bg-white\/10 { background-color: color-mix(in srgb, var(--color-ink) 8%, transparent); }
 
 @layer components {
 .s-btn {
@@ -38,161 +235,166 @@ html, body {
     gap: 6px;
     height: 32px;
     padding: 0 14px;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     font-size: 13px;
+    font-weight: 500;
     white-space: nowrap;
-    transition: background-color .15s, color .15s, border-color .15s;
+    transition: background-color .15s, color .15s, border-color .15s, box-shadow .15s;
     cursor: pointer;
 }
 .s-btn:disabled { opacity: .55; cursor: not-allowed; }
-.s-btn-primary { background: var(--color-primary); color: #fff; }
-.s-btn-primary:hover:not(:disabled) { background: var(--color-primary-dark); }
-.s-btn-outline { border: 1px solid var(--color-primary); color: var(--color-primary); background: #fff; }
-.s-btn-outline:hover:not(:disabled) { background: var(--color-primary-light); }
+.s-btn-primary { background: var(--color-primary); color: var(--color-on-primary); }
+.s-btn-primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.s-btn-outline { border: 1px solid var(--color-line-strong); color: var(--color-ink-soft); background: var(--color-raised); }
+.s-btn-outline:hover:not(:disabled) { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-primary-soft); }
 .s-btn-link { color: var(--color-primary); padding: 0 6px; height: auto; }
 
 .s-input {
     width: 100%;
     height: 34px;
     padding: 0 10px;
-    border: 1px solid #ced4da;
-    border-radius: 6px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-control);
     font-size: 13px;
-    background: #fff;
+    background: var(--color-raised);
     color: var(--color-ink-soft);
+    transition: border-color .15s, box-shadow .15s;
 }
 .s-input::placeholder { color: var(--color-placeholder); }
-.s-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 2px rgb(0 157 255 / 15%); }
+.s-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent); }
 .s-input.is-invalid { border-color: var(--color-danger); }
 textarea.s-input { height: auto; padding: 8px 10px; }
 
 .s-label { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--color-ink); }
-.s-label .req { color: #ff8a00; }
+.s-label .req { color: var(--color-warn); }
 .s-error { margin-top: 3px; font-size: 12px; color: var(--color-danger); }
 
-.s-card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgb(0 0 0 / 6%); }
+.brand-tile { background: var(--color-brand-chip); }
+.s-card { background: var(--color-raised); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: 0 1px 2px rgb(15 23 42 / 5%); }
 
 .s-table { width: 100%; border-collapse: collapse; }
 .s-table th {
     background: var(--color-th);
-    font-weight: 700;
+    font-weight: 600;
     text-align: left;
     padding: 12px 14px;
     color: var(--color-ink);
     border-left: 1px solid transparent;
     white-space: nowrap;
 }
-.s-table th + th { box-shadow: inset 1px 0 0 #c9ced3; }
-.s-table td { padding: 10px 14px; border-bottom: 1px solid #edf0f2; }
-.s-table tbody tr:hover { background: #f8fbff; }
+.s-table th + th { box-shadow: inset 1px 0 0 var(--color-line); }
+.s-table td { padding: 10px 14px; border-bottom: 1px solid var(--color-line); }
+.s-table tbody tr:hover { background: var(--color-row-hover); }
 
 /* Tablas con scroll lateral; .sticky-actions fija la ultima columna (Acciones) y .sticky-first la primera. */
 .s-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 1023px) { .s-table-wrap > table > tbody > tr > td { white-space: nowrap; } }
 .sticky-actions > * > tr > :last-child,
-.sticky-first > * > tr > :first-child { position: sticky; z-index: 1; background: #fff; }
+.sticky-first > * > tr > :first-child { position: sticky; z-index: 1; background: var(--color-raised); }
 .sticky-actions > thead > tr > :last-child,
 .sticky-first > thead > tr > :first-child { background-color: inherit; }
-.sticky-actions > * > tr > :last-child { right: 0; box-shadow: inset 1px 0 0 #e3e7ea, -6px 0 8px -6px rgb(0 0 0 / 18%); }
-.sticky-first > * > tr > :first-child { left: 0; box-shadow: inset -1px 0 0 #e3e7ea, 6px 0 8px -6px rgb(0 0 0 / 18%); }
+.sticky-actions > * > tr > :last-child { right: 0; box-shadow: inset 1px 0 0 var(--color-line), -6px 0 8px -6px rgb(15 23 42 / 18%); }
+.sticky-first > * > tr > :first-child { left: 0; box-shadow: inset -1px 0 0 var(--color-line), 6px 0 8px -6px rgb(15 23 42 / 18%); }
 .s-table.sticky-actions > thead > tr > :last-child,
 .s-table.sticky-first > thead > tr > :first-child { background: var(--color-th); }
 .s-table.sticky-actions > tbody > tr:hover > :last-child,
-.s-table.sticky-first > tbody > tr:hover > :first-child { background: #f8fbff; }
+.s-table.sticky-first > tbody > tr:hover > :first-child { background: var(--color-row-hover); }
 .sticky-actions > * > tr > .no-sticky { position: static; box-shadow: none; }
 
-.s-tabs { display: flex; gap: 2px; box-shadow: inset 0 -1px 0 var(--color-primary); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.s-tabs { display: flex; gap: 2px; box-shadow: inset 0 -1px 0 var(--color-line); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
 .s-tabs::-webkit-scrollbar { display: none; }
 .s-tab {
     padding: 10px 14px;
-    font-weight: 700;
-    color: #3a4651;
+    font-weight: 600;
+    color: var(--color-muted);
     border: 1px solid transparent;
     border-bottom: none;
-    border-radius: 6px 6px 0 0;
+    border-radius: var(--radius-control) var(--radius-control) 0 0;
     white-space: nowrap;
+    transition: color .15s, background-color .15s;
 }
-.s-tab.active { color: var(--color-primary); border-color: var(--color-primary); background: #fff; }
+.s-tab.active { color: var(--color-primary); border-color: var(--color-line); background: var(--color-raised); }
 .s-tab:not(.active):hover { color: var(--color-primary); }
 
-.s-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
-.s-badge-ok { background: #e3f8f0; color: #008a5c; }
-.s-badge-off { background: #f1f3f5; color: #6c757d; }
-.s-badge-warn { background: #fff4de; color: #a86b00; }
-.s-badge-danger { background: #fdecec; color: #c62828; }
+.s-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 600; }
+.s-badge-ok { background: var(--color-ok-soft); color: var(--color-ok); }
+.s-badge-off { background: var(--color-surface); color: var(--color-muted); }
+.s-badge-warn { background: var(--color-warn-soft); color: var(--color-warn); }
+.s-badge-danger { background: var(--color-danger-soft); color: var(--color-danger); }
 
 /* Inputs subrayados del formulario "Crear un tercero" */
 .s-line {
     width: 100%;
     height: 30px;
     border: none;
-    border-bottom: 1px solid #a7adb3;
+    border-bottom: 1px solid var(--color-line-strong);
     background: transparent;
     font-size: 13px;
     color: var(--color-ink-soft);
 }
-.s-line::placeholder { color: #5e6870; }
+.s-line::placeholder { color: var(--color-placeholder); }
 .s-line:focus { outline: none; border-bottom-color: var(--color-primary); }
 .s-line.is-invalid { border-bottom-color: var(--color-danger); }
-.s-line-label { display: block; font-size: 11px; color: #7cb342; }
+.s-line-label { display: block; font-size: 11px; color: var(--color-ok); }
 .s-line-label.blue { color: var(--color-primary); }
 
-.s-section-title { font-size: 15px; font-weight: 700; color: var(--color-ink); }
+.s-section-title { font-size: 15px; font-weight: 600; color: var(--color-ink); }
 
 .s-switch { position: relative; display: inline-block; width: 28px; height: 16px; flex: none; }
 .s-switch input { opacity: 0; width: 0; height: 0; }
-.s-switch span { position: absolute; inset: 0; border-radius: 16px; background: #c4c9ce; transition: .15s; cursor: pointer; }
-.s-switch span::before { content: ''; position: absolute; width: 12px; height: 12px; left: 2px; top: 2px; border-radius: 50%; background: #fff; transition: .15s; }
+.s-switch span { position: absolute; inset: 0; border-radius: 16px; background: var(--color-line-strong); transition: .15s; cursor: pointer; }
+.s-switch span::before { content: ''; position: absolute; width: 12px; height: 12px; left: 2px; top: 2px; border-radius: 50%; background: var(--color-raised); transition: .15s; }
 .s-switch input:checked + span { background: var(--color-primary); }
 .s-switch input:checked + span::before { transform: translateX(12px); }
 
-.s-subtabs { display: flex; gap: 6px; border-bottom: 1px solid #edf0f2; }
-.s-subtab { padding: 8px 12px; font-size: 13px; color: var(--color-ink); border-bottom: 2px solid transparent; }
+.s-subtabs { display: flex; gap: 6px; border-bottom: 1px solid var(--color-line); }
+.s-subtab { padding: 8px 12px; font-size: 13px; color: var(--color-ink); border-bottom: 2px solid transparent; transition: color .15s, border-color .15s; }
 .s-subtab.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
 
-.s-btn-green { background: #7ac142; color: #fff; border-radius: 16px; }
-.s-btn-green:hover:not(:disabled) { background: #69ad35; }
-.s-btn-cancel { border: 1px solid #e5484d; color: #e5484d; background: #fff; border-radius: 16px; }
+.s-btn-green { background: var(--color-ok); color: var(--color-on-ok); border-radius: var(--radius-pill); }
+.s-btn-green:hover:not(:disabled) { filter: brightness(.92); }
+.s-btn-cancel { border: 1px solid var(--color-danger); color: var(--color-danger); background: var(--color-raised); border-radius: var(--radius-pill); }
 
-/* Documentos clasicos (factura, compra, inventario): hoja con esquina doblada */
-.doc-sheet { position: relative; max-width: 756px; margin: 0 auto; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 25%); font-size: 12px; color: #333; }
-.doc-sheet::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 18px 18px 0; border-color: var(--color-surface) var(--color-surface) #dcdfe2 #dcdfe2; }
+/* Documentos clasicos (factura, compra, inventario): hoja con esquina doblada.
+   El papel no cambia con el tema: vive dentro de `.paper`. */
+.doc-sheet { position: relative; max-width: 756px; margin: 0 auto; background: #fff; box-shadow: 0 2px 6px rgb(15 23 42 / 18%); font-size: 12px; color: #333; border-radius: 4px; }
+.doc-sheet::after { content: ''; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 18px 18px 0; border-color: #f1f5f9 #f1f5f9 #dcdfe2 #dcdfe2; }
 .doc-body { padding: 30px 14px 20px 21px; }
 /* Pantallas clasicas (orden de compra): ancho completo, etiquetas a la derecha y totales en cajas. */
-.classic-doc { font-size: 12px; color: #333; }
-.classic-doc .doc-label { text-align: right; color: #666; font-size: 10.5px; }
+.classic-doc { font-size: 12px; color: var(--color-ink-soft); }
+.classic-doc .doc-label { text-align: right; color: var(--color-muted); font-size: 10.5px; }
 @media (min-width: 768px) { .classic-doc [class*='grid-cols-[76px_1fr]'] { grid-template-columns: 150px 260px !important; } }
 .classic-doc dl select { width: 100px !important; }
 .classic-doc dl { background: #fff; padding: 4px 0; }
 .classic-doc dl dd { min-width: 90px; border: 1px solid #ccc; background: #fff; padding: 0 4px; text-align: right; font-weight: 700; }
-.doc-title { font-size: 21px; font-weight: 400; color: #0275b3; }
-.doc-label { font-size: 11.5px; color: #333; line-height: 1.35; }
-.doc-input { height: 25px; width: 100%; border: 1px solid #ccc; border-radius: 2px; background: #fff; padding: 0 6px; font-size: 11.5px; color: #333; }
-.doc-input:focus { outline: none; border-color: #66afe9; }
+.doc-title { font-size: 21px; font-weight: 400; color: var(--color-primary); }
+.doc-label { font-size: 11.5px; color: var(--color-ink-soft); line-height: 1.35; }
+.doc-input { height: 25px; width: 100%; border: 1px solid var(--color-line-strong); border-radius: 4px; background: var(--color-raised); padding: 0 6px; font-size: 11.5px; color: var(--color-ink-soft); }
+.doc-input:focus { outline: none; border-color: var(--color-primary); }
 .doc-input.is-invalid { border-color: var(--color-danger); }
-.doc-input:disabled, .doc-input[readonly] { background: #eceeef; }
-.doc-input.req { border-left: 3px solid #2e7d32; }
+.doc-input:disabled, .doc-input[readonly] { background: var(--color-surface); }
+.doc-input.req { border-left: 3px solid var(--color-ok); }
 .doc-num { text-align: right; }
-.doc-grid th { background: #dcdcdc; font-size: 10.5px; font-weight: 700; color: #333; padding: 6px 4px; text-align: left; }
-.doc-grid.blue th { background: #0275b3; color: #fff; }
+.doc-grid th { background: var(--color-grid-th); font-size: 10.5px; font-weight: 700; color: var(--color-ink); padding: 6px 4px; text-align: left; }
+.doc-grid.blue th { background: var(--color-primary); color: var(--color-on-primary); }
 .doc-grid td { padding: 3px 2px; vertical-align: top; }
-.doc-footer { display: flex; justify-content: center; gap: 4px; background: #eef1f4; padding: 8px; border-top: 1px solid #e1e5e8; }
-.doc-btn { height: 24px; padding: 0 7px; font-size: 11.5px; color: #fff; border-radius: 1px; }
-.doc-btn-blue { background: #0275b3; }
-.doc-btn-green { background: #79c143; }
+.doc-footer { display: flex; justify-content: center; gap: 4px; background: var(--color-surface); padding: 8px; border-top: 1px solid var(--color-line); }
+.doc-btn { height: 24px; padding: 0 7px; font-size: 11.5px; color: var(--color-on-primary); border-radius: 4px; }
+.doc-btn-blue { background: var(--color-primary); }
+.doc-btn-green { background: var(--color-doc-btn-green); color: var(--color-ink); }
 .doc-btn:hover:not(:disabled) { filter: brightness(.95); }
 .doc-btn:disabled { opacity: .5; cursor: not-allowed; }
-.doc-link { color: #62b82d; text-decoration: underline; font-size: 11px; }
-.doc-section { font-size: 15px; font-weight: 600; color: #0275b3; }
+.doc-link { color: var(--color-doc-link); text-decoration: underline; font-size: 11px; }
+.doc-section { font-size: 15px; font-weight: 600; color: var(--color-primary); }
 }
 
 /* Celular: las lineas de los documentos (.doc-cards) se ven como tarjetas, sin desplazamiento lateral. */
 @media (max-width: 767px) {
     .doc-cards thead { display: none; }
     .doc-cards, .doc-cards > tbody { display: block; width: 100%; }
-    .doc-cards > tbody > tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; margin-bottom: 8px; padding: 8px 10px 10px; border: 1px solid #dfe3e7; border-radius: 6px; background: #fff; }
+    .doc-cards > tbody > tr { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 10px; margin-bottom: 8px; padding: 8px 10px 10px; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-raised); }
     .doc-cards > tbody > tr > td { display: block; min-width: 0; padding: 0 !important; text-align: left; }
-    .doc-cards > tbody > tr > td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 10px; font-weight: 700; color: #6b7480; }
+    .doc-cards > tbody > tr > td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 10px; font-weight: 700; color: var(--color-muted); }
     .doc-cards > tbody > tr > .dc-wide, .doc-cards > tbody > tr > .dc-idx { grid-column: 1 / -1; }
     .doc-cards > tbody > tr > .dc-idx { font-weight: 700; color: var(--color-primary); }
     .doc-cards > tbody > tr > .dc-idx::before { content: 'Línea '; }

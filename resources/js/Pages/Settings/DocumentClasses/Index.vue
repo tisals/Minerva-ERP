@@ -22,7 +22,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
         <h1 class="text-[25px] font-normal text-primary">{{ title }}</h1>
         <Link v-if="style === 'simple'" :href="`${base}/crear`" class="s-btn s-btn-primary">Crear nuevo tipo de comprobante</Link>
     </div>
-    <Link v-if="style !== 'simple'" :href="`${base}/crear`" class="s-btn mt-[14px] rounded-none bg-[#6cc04a] text-white hover:bg-[#5cae3c]">Crear nuevo tipo de comprobante</Link>
+    <Link v-if="style !== 'simple'" :href="`${base}/crear`" class="s-btn mt-[14px] rounded-none bg-[var(--color-ok)] text-[var(--color-on-ok)] hover:bg-[var(--color-ok)]">Crear nuevo tipo de comprobante</Link>
 
     <section class="s-card mt-[18px] p-[18px]">
         <div v-if="export" class="mb-[12px] flex justify-end">

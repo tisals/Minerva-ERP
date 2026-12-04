@@ -28,7 +28,7 @@ const find = () => router.get(`/configuracion/saldos-iniciales/${props.kind}`, s
     </section>
 
     <section class="s-card mt-[14px] overflow-hidden">
-        <p class="border-b border-[#edf0f2] px-[20px] py-[10px] text-[12px] text-muted">Saldos registrados con los comprobantes <b>CC-999 Saldos iniciales</b> traídos de Siigo: {{ totals.n }} movimientos.</p>
+        <p class="border-b border-[var(--color-line)] px-[20px] py-[10px] text-[12px] text-muted">Saldos registrados con los comprobantes <b>CC-999 Saldos iniciales</b> traídos de Siigo: {{ totals.n }} movimientos.</p>
         <div class="s-table-wrap">
             <table class="s-table text-[12.5px]">
                 <thead><tr><th>Fecha</th><th>Comprobante</th><th>Cuenta</th><th>Identificación</th><th>Tercero</th><th class="text-right">Débito</th><th class="text-right">Crédito</th></tr></thead>

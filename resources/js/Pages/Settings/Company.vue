@@ -104,8 +104,8 @@ function submit() {
     <Head title="Datos de la empresa" />
     <h1 class="pt-[10px] text-[24px] font-semibold text-primary">Datos de la empresa</h1>
     <div class="mt-3 flex">
-        <button type="button" class="bg-[#7ac142] px-3 py-[7px] text-[13px] font-semibold text-white" :disabled="form.processing" @click="submit">Guardar</button>
-        <Link href="/configuracion" class="bg-primary px-3 py-[7px] text-[13px] font-semibold text-white">Volver</Link>
+        <button type="button" class="bg-[var(--color-ok)] px-3 py-[7px] text-[13px] font-semibold text-[var(--color-on-ok)]" :disabled="form.processing" @click="submit">Guardar</button>
+        <Link href="/configuracion" class="bg-primary px-3 py-[7px] text-[13px] font-semibold text-[var(--color-on-primary)]">Volver</Link>
     </div>
 
     <form class="mt-3 border border-line bg-white text-[13px]" @submit.prevent="submit">
@@ -134,7 +134,7 @@ function submit() {
             <div class="s-row"><span>Identificación</span>
                 <div class="flex items-center gap-4">
                     <input v-model="form.nit" class="s-input w-[180px]" :class="{ 'is-invalid': form.errors.nit }" :aria-invalid="!!form.errors.nit" inputmode="numeric" />
-                    <template v-if="showsDv"><span>Dígito Verificación</span><input :value="dv" class="s-input w-[46px] bg-[#e9ecef]" readonly /></template>
+                    <template v-if="showsDv"><span>Dígito Verificación</span><input :value="dv" class="s-input w-[46px] bg-[var(--color-line)]" readonly /></template>
                 </div>
             </div>
             <p v-if="form.errors.nit" class="s-error ml-[310px]">{{ form.errors.nit }}</p>
@@ -205,13 +205,13 @@ function submit() {
             <div class="s-row items-start"><span>Responsabilidades fiscales</span>
                 <div class="flex w-[390px] flex-wrap gap-2 rounded border border-line p-2">
                     <button v-for="(n, k) in catalogs.fiscal_responsibilities" :key="k" type="button" class="rounded-[3px] px-2 py-[2px] text-[12px]"
-                        :class="form.fiscal_responsibilities.includes(k) ? 'bg-primary text-white' : 'bg-[#eef1f4] text-ink-soft'" @click="toggle(form.fiscal_responsibilities, k)">{{ n }}</button>
+                        :class="form.fiscal_responsibilities.includes(k) ? 'bg-primary text-[var(--color-on-primary)]' : 'bg-[var(--color-line)] text-ink-soft'" @click="toggle(form.fiscal_responsibilities, k)">{{ n }}</button>
                 </div>
             </div>
             <div class="s-row items-start"><span>Tributos</span>
                 <div class="flex w-[390px] flex-wrap gap-2 rounded border border-line p-2">
                     <button v-for="(n, k) in catalogs.tributes" :key="k" type="button" class="rounded-[3px] px-2 py-[2px] text-[12px]"
-                        :class="form.tributes.includes(k) ? 'bg-primary text-white' : 'bg-[#eef1f4] text-ink-soft'" @click="toggle(form.tributes, k)">{{ n }}</button>
+                        :class="form.tributes.includes(k) ? 'bg-primary text-[var(--color-on-primary)]' : 'bg-[var(--color-line)] text-ink-soft'" @click="toggle(form.tributes, k)">{{ n }}</button>
                 </div>
             </div>
         </div>
@@ -247,12 +247,12 @@ function submit() {
     </form>
 
     <div class="mt-3 flex">
-        <button type="button" class="bg-[#7ac142] px-3 py-[7px] text-[13px] font-semibold text-white" :disabled="form.processing" @click="submit">Guardar</button>
-        <Link href="/configuracion" class="bg-primary px-3 py-[7px] text-[13px] font-semibold text-white">Volver</Link>
+        <button type="button" class="bg-[var(--color-ok)] px-3 py-[7px] text-[13px] font-semibold text-[var(--color-on-ok)]" :disabled="form.processing" @click="submit">Guardar</button>
+        <Link href="/configuracion" class="bg-primary px-3 py-[7px] text-[13px] font-semibold text-[var(--color-on-primary)]">Volver</Link>
     </div>
 
     <transition enter-from-class="opacity-0 translate-y-2" leave-to-class="opacity-0" enter-active-class="transition" leave-active-class="transition">
-        <div v-if="warning" class="fixed bottom-6 right-6 z-[60] flex max-w-[420px] items-start gap-3 rounded-[8px] bg-[#FF4500] px-4 py-3 text-white shadow-lg" role="alert" aria-live="assertive">
+        <div v-if="warning" class="fixed bottom-6 right-6 z-[60] flex max-w-[420px] items-start gap-3 rounded-[8px] bg-[var(--color-danger)] px-4 py-3 text-[var(--color-on-danger)] shadow-lg" role="alert" aria-live="assertive">
             <Icon icon="triangle-exclamation" class="mt-[2px]" />
             <span>No se pudieron guardar los datos. Revisa los campos marcados en rojo.</span>
             <button type="button" class="ml-2 opacity-80 hover:opacity-100" aria-label="Cerrar notificación" @click="warning = false; clearTimeout(warningTimer)"><Icon icon="xmark" /></button>
@@ -261,11 +261,11 @@ function submit() {
 </template>
 
 <style scoped>
-.s-form-section { display: flex; width: 100%; align-items: center; gap: 10px; border-top: 1px solid #e6e9ec; background: #f5f6f7; padding: 7px 14px; font-size: 13px; color: #36393d; }
+.s-form-section { display: flex; width: 100%; align-items: center; gap: 10px; border-top: 1px solid var(--color-line); background: var(--color-tint); padding: 7px 14px; font-size: 13px; color: var(--color-ink); }
 .s-form-section:first-child { border-top: 0; }
 .s-form-rows { padding: 8px 0 14px; }
 .s-row { display: flex; align-items: center; gap: 0; padding: 4px 14px; }
-.s-row > span:first-child { width: 296px; flex-shrink: 0; padding-right: 14px; color: #36393d; }
+.s-row > span:first-child { width: 296px; flex-shrink: 0; padding-right: 14px; color: var(--color-ink-soft); }
 @media (max-width: 767px) {
     .s-row { flex-direction: column; align-items: stretch; gap: 4px; padding: 6px 12px; }
     .s-row > span:first-child { width: auto; padding-right: 0; font-weight: 600; }

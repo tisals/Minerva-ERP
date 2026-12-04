@@ -14,18 +14,18 @@ const print = () => window.print();
 
 <template>
     <Head :title="`Colilla ${employee.name}`" />
-    <div class="print-bar flex justify-center gap-2 bg-[#eef1f4] py-3">
+    <div class="print-bar flex justify-center gap-2 bg-[var(--color-line)] py-3">
         <button type="button" class="s-btn s-btn-primary" @click="print"><Icon icon="print" /> Imprimir / Guardar PDF</button>
     </div>
-    <div class="sheet mx-auto my-4 w-[800px] bg-white p-8 text-[12px] text-[#222] shadow">
-        <div class="flex justify-between border-b-2 border-[#1f4e79] pb-3">
+    <div class="sheet paper mx-auto my-4 w-[800px] bg-white p-8 text-[12px] text-[var(--color-ink)] shadow">
+        <div class="flex justify-between border-b-2 border-[var(--color-primary-line)] pb-3">
             <div>
                 <div class="text-[16px] font-bold">{{ company.name }}</div>
                 <div>NIT {{ company.nit }}</div>
                 <div>{{ company.address }}<span v-if="company.city"> · {{ company.city }}</span></div>
             </div>
             <div class="text-right">
-                <div class="text-[15px] font-bold text-[#1f4e79]">Comprobante de pago de nómina</div>
+                <div class="text-[15px] font-bold text-[var(--color-primary)]">Comprobante de pago de nómina</div>
                 <div>{{ run.name }}</div>
                 <div>Periodo {{ run.period }}</div>
                 <div>Fecha de pago {{ run.payment_date }}</div>
@@ -44,13 +44,13 @@ const print = () => window.print();
         <div class="s-table-wrap">
             <table class="mt-4 w-full border-collapse">
                 <thead>
-                    <tr class="bg-[#1f4e79] text-white">
+                    <tr class="bg-[var(--color-primary)] text-[var(--color-on-primary)]">
                         <th class="px-2 py-1 text-left">Devengos</th><th class="px-2 text-right">Cant.</th><th class="px-2 text-right">Valor</th>
                         <th class="px-2 text-left">Deducciones</th><th class="px-2 text-right">Valor</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="([e, d], k) in rows" :key="k" class="border-b border-[#ddd]">
+                    <tr v-for="([e, d], k) in rows" :key="k" class="border-b border-[var(--color-line)]">
                         <td class="px-2 py-1">{{ e?.label }}</td><td class="px-2 text-right">{{ e?.quantity || '' }}</td><td class="px-2 text-right">{{ e ? money(e.value) : '' }}</td>
                         <td class="px-2">{{ d?.label }}</td><td class="px-2 text-right">{{ d ? money(d.value) : '' }}</td>
                     </tr>
@@ -64,8 +64,8 @@ const print = () => window.print();
         <div class="mt-3 flex justify-end text-[15px] font-bold">Neto a pagar: $ {{ money(totals.net) }}</div>
 
         <div class="mt-16 grid grid-cols-2 gap-16">
-            <div class="border-t border-[#555] pt-1 text-center">Firma del empleador</div>
-            <div class="border-t border-[#555] pt-1 text-center">Recibí conforme · {{ employee.name }}</div>
+            <div class="border-t border-[var(--color-ink-soft)] pt-1 text-center">Firma del empleador</div>
+            <div class="border-t border-[var(--color-ink-soft)] pt-1 text-center">Recibí conforme · {{ employee.name }}</div>
         </div>
     </div>
 </template>

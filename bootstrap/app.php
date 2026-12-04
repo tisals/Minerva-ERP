@@ -19,7 +19,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [HandleInertiaRequests::class, \App\Http\Middleware\LogoutAfterRestore::class]);
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/');
-        $middleware->trustProxies(at: '*');
+        // Solo se confian los proxies declarados (Nginx en el mismo host).
+        // Con '*' cualquier cliente puede mandar X-Forwarded-For y hacer pasar
+        // su IP por la que quiera: eso evade el limite de intentos del login,
+        // el throttle de la API y la lista de IPs permitidas. Se ajusta con
+        // TRUSTED_PROXIES (lista separada por comas; vacio = no confiar en
+        // ninguno, que es lo correcto cuando la app se expone directo).
+        $middleware->trustProxies(at: env('TRUSTED_PROXIES', '127.0.0.1,::1'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

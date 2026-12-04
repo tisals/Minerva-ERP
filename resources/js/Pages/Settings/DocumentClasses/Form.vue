@@ -106,11 +106,11 @@ const fmtDate = (d) => (d ? `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5
 <template>
     <Head :title="title" />
 
-    <div v-if="style === 'panel'" class="-mx-3 md:-mx-[22px] flex h-[52px] items-center bg-primary px-[24px] text-white">
+    <div v-if="style === 'panel'" class="-mx-3 md:-mx-[22px] flex h-[52px] items-center bg-primary px-[24px] text-[var(--color-on-primary)]">
         <h1 class="text-[17px] font-semibold">{{ title }}</h1>
         <Link :href="listUrl" class="ml-auto text-[18px]" title="Cerrar"><Icon icon="xmark" /></Link>
     </div>
-    <div v-else class="flex min-h-[44px] items-center gap-3 border-b border-[#dfe3e7] pb-[12px] pt-[6px]">
+    <div v-else class="flex min-h-[44px] items-center gap-3 border-b border-[var(--color-line)] pb-[12px] pt-[6px]">
         <h1 class="text-[22px] font-bold text-ink">{{ title }}</h1>
         <div class="ml-auto flex items-center gap-2">
             <template v-if="buttons === 'back-first'">
@@ -127,7 +127,7 @@ const fmtDate = (d) => (d ? `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5
             </template>
         </div>
     </div>
-    <p v-if="style === 'simple'" class="mt-[8px] text-[12px] text-ink">Todos los campos marcados con <span class="text-[#ff8a00]">*</span> son obligatorios</p>
+    <p v-if="style === 'simple'" class="mt-[8px] text-[12px] text-ink">Todos los campos marcados con <span class="text-[var(--color-warn)]">*</span> son obligatorios</p>
 
     <form class="mt-[18px] grid gap-[18px] pb-[70px]" :class="sideSections.length ? 'grid-cols-2' : 'grid-cols-1'" @submit.prevent="submit">
         <div class="flex flex-col gap-[18px]">
@@ -286,7 +286,7 @@ const fmtDate = (d) => (d ? `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5
                                     :type="f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text'"
                                     :readonly="f.readonly"
                                     class="s-input"
-                                    :class="{ 'is-invalid': err(f.key), 'bg-[#f4f6f8]': f.readonly }"
+                                    :class="{ 'is-invalid': err(f.key), 'bg-[var(--color-tint)]': f.readonly }"
                                 />
                                 <p v-if="f.help" class="mt-1 text-[11px] text-muted">{{ f.help }}</p>
                             </Field>
@@ -312,12 +312,12 @@ const fmtDate = (d) => (d ? `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5
         </div>
     </form>
 
-    <div v-if="style === 'panel'" class="fixed bottom-0 left-0 md:left-[92px] right-0 z-20 flex h-[54px] items-center gap-3 border-t border-[#dfe3e7] bg-white px-[24px]">
+    <div v-if="style === 'panel'" class="fixed bottom-0 left-0 md:left-[92px] right-0 z-20 flex h-[54px] items-center gap-3 border-t border-[var(--color-line)] bg-white px-[24px]">
         <Link :href="listUrl" class="text-primary">Volver</Link>
         <button v-if="canDuplicate" type="button" class="s-btn s-btn-outline ml-auto" @click="duplicate">Duplicar</button>
         <button type="button" class="s-btn s-btn-primary" :class="{ 'ml-auto': !canDuplicate }" :disabled="form.processing" @click="submit">Guardar</button>
     </div>
-    <div v-else class="flex justify-end gap-2 border-t border-[#dfe3e7] pt-[12px]">
+    <div v-else class="flex justify-end gap-2 border-t border-[var(--color-line)] pt-[12px]">
         <Link :href="listUrl" class="s-btn s-btn-link"><Icon icon="chevron-left" /> Volver</Link>
         <button v-if="canDelete" type="button" class="s-btn s-btn-outline" @click="destroy">{{ deleteLabel }}</button>
         <button type="button" class="s-btn s-btn-primary" :disabled="form.processing" @click="submit">Guardar</button>

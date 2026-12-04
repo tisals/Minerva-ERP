@@ -18,17 +18,19 @@ onMounted(printWhenReady);
 <template>
     <Head :title="doc?.name ?? `Impresión de ${list.length} comprobantes`" />
     <div v-if="!bare" class="print-bar"><button type="button" @click="print">Imprimir / Guardar PDF</button></div>
-    <template v-for="d in list" :key="d.doc.id ?? d.doc.name">
-        <ReceiptSheet v-if="d.doc.kind === 'recibos'" :doc="d.doc" :company="company" class="mb-[30px]" />
-        <JournalSheet v-else-if="d.doc.kind === 'comprobantes'" :doc="d.doc" :company="company" class="print-purchase" />
-        <PurchaseSheet v-else-if="d.doc.kind === 'compras'" :doc="d.doc" :company="company" class="print-purchase" />
-        <DocumentSheet v-else :doc="d.doc" :company="company" :resolution="d.resolution" />
-    </template>
+    <div class="paper">
+        <template v-for="d in list" :key="d.doc.id ?? d.doc.name">
+            <ReceiptSheet v-if="d.doc.kind === 'recibos'" :doc="d.doc" :company="company" class="mb-[30px]" />
+            <JournalSheet v-else-if="d.doc.kind === 'comprobantes'" :doc="d.doc" :company="company" class="print-purchase" />
+            <PurchaseSheet v-else-if="d.doc.kind === 'compras'" :doc="d.doc" :company="company" class="print-purchase" />
+            <DocumentSheet v-else :doc="d.doc" :company="company" :resolution="d.resolution" />
+        </template>
+    </div>
 </template>
 
 <style scoped>
 .print-bar { padding: 10px; text-align: center; }
-.print-bar button { background: #0275b3; color: #fff; border: 0; padding: 6px 16px; border-radius: 2px; cursor: pointer; }
+.print-bar button { background: var(--color-primary); color: var(--color-on-primary); border: 0; padding: 6px 16px; border-radius: 2px; cursor: pointer; }
 .print-purchase { width: 980px; margin: 0 auto 30px; }
 @media print { .print-bar { display: none; } .print-purchase { width: auto; margin: 0; } }
 </style>

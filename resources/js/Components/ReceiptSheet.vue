@@ -14,7 +14,7 @@ const number = d.name.split('-').pop();
 </script>
 
 <template>
-    <article class="rs">
+    <article class="rs paper">
         <p v-if="d.status === 'annulled'" class="annul">ANULADO</p>
         <header class="top">
             <div class="logo"><img v-if="c.logo" :src="c.logo" alt="" /></div>

@@ -23,8 +23,8 @@ watch(
     <transition enter-from-class="opacity-0 translate-y-2" leave-to-class="opacity-0" enter-active-class="transition" leave-active-class="transition">
         <div
             v-if="message"
-            class="fixed bottom-6 right-6 z-[60] flex max-w-[420px] items-start gap-3 rounded-[8px] px-4 py-3 text-white shadow-lg"
-            :class="message.type === 'error' ? 'bg-danger' : 'bg-ok'"
+            class="fixed bottom-6 right-6 z-[60] flex max-w-[420px] items-start gap-3 rounded-[8px] px-4 py-3 shadow-lg"
+            :class="message.type === 'error' ? 'bg-danger text-[var(--color-on-danger)]' : 'bg-ok text-[var(--color-on-ok)]'"
         >
             <Icon :icon="message.type === 'error' ? 'triangle-exclamation' : 'check'" class="mt-[2px]" />
             <span>{{ message.text }}</span>

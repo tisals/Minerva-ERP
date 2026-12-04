@@ -12,9 +12,18 @@ for (const key of Object.keys(localStorage)) {
     }
 }
 
+// El nombre de la app lo manda el SERVIDOR: `resources/views/app.blade.php`
+// renderiza `<title inertia>{{ config('app.name') }}</title>`. No se usa
+// `import.meta.env.VITE_APP_NAME` porque esa variable se hornea en el bundle
+// y `.env` esta excluido del contexto de build (`.dockerignore`), asi que
+// dentro de la imagen caia siempre en el fallback "Laravel".
+// Los scripts `type="module"` son diferidos: el DOM ya esta parseado cuando
+// corre este codigo, asi que `<title>` ya existe.
+const serverAppName = document.querySelector('title')?.textContent?.trim();
+const appName = serverAppName || import.meta.env.VITE_APP_NAME || 'Minerva - ERP';
+
 createInertiaApp({
     title: (title) => {
-        const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
         return title ? `${title} - ${appName}` : appName;
     },
     resolve: (name) => {
@@ -34,5 +43,5 @@ createInertiaApp({
             .component('Icon', FontAwesomeIcon)
             .mount(el);
     },
-    progress: { color: '#0275b3' },
+    progress: { color: '#14b8a6' },
 });

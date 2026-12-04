@@ -19,11 +19,11 @@ const toggle = (n) => (open.value = open.value === n ? 0 : n);
     <Head :title="title" />
     <div class="-mx-3 md:-mx-[22px] flex h-[56px] items-center bg-white px-[24px] shadow-sm">
         <h1 class="text-[20px] font-bold text-ink">{{ title }}</h1>
-        <Link href="/configuracion" class="ml-auto flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#dfe3e7] text-primary"><Icon icon="xmark" /></Link>
+        <Link href="/configuracion" class="ml-auto flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--color-line)] text-primary"><Icon icon="xmark" /></Link>
     </div>
     <p class="mt-[18px] text-[13px]">Completa los siguientes pasos para importar {{ noun }}</p>
 
-    <div class="s-card mt-[14px] divide-y divide-[#edf0f2] pb-[60px]">
+    <div class="s-card mt-[14px] divide-y divide-[var(--color-line)] pb-[60px]">
         <section>
             <button type="button" class="flex w-full items-center gap-3 px-[22px] py-[14px] text-left" @click="toggle(1)">
                 <span class="flex h-[22px] w-[22px] items-center justify-center rounded-full border text-[12px]">1</span>
@@ -45,7 +45,7 @@ const toggle = (n) => (open.value = open.value === n ? 0 : n);
             </button>
             <form v-if="open === 2" class="px-[44px] pb-[22px] text-[13px]" @submit.prevent="send">
                 <p class="text-muted">Máximo 500 registros por archivo</p>
-                <label class="mt-3 flex cursor-pointer flex-col items-center gap-2 rounded border-2 border-dashed border-[#c9ced3] px-[20px] py-[26px] text-center">
+                <label class="mt-3 flex cursor-pointer flex-col items-center gap-2 rounded border-2 border-dashed border-[var(--color-line-strong)] px-[20px] py-[26px] text-center">
                     <Icon icon="cloud-arrow-up" class="text-[26px] text-primary" />
                     <span>{{ upload.file?.name ?? 'Selecciona un archivo o arrástralo aquí' }}</span>
                     <span class="text-[11px] text-muted">XLSX o XLS</span>
@@ -82,7 +82,7 @@ const toggle = (n) => (open.value = open.value === n ? 0 : n);
         </section>
     </div>
 
-    <div class="fixed bottom-0 left-0 md:left-[92px] right-0 z-20 flex h-[54px] items-center border-t border-[#dfe3e7] bg-white px-[24px]">
+    <div class="fixed bottom-0 left-0 md:left-[92px] right-0 z-20 flex h-[54px] items-center border-t border-[var(--color-line)] bg-white px-[24px]">
         <Link href="/configuracion" class="font-semibold text-primary">Cancelar</Link>
         <button type="button" class="s-btn s-btn-primary ml-auto" :disabled="!preview || !!errors || confirm.processing" @click="confirm.post(`${base}/confirmar`)">Finalizar</button>
     </div>

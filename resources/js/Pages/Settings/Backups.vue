@@ -36,10 +36,10 @@ async function remove(b) {
 <template>
     <Head title="Copias de seguridad" />
     <PageHeader title="Copias de seguridad" back="/configuracion" />
-    <p v-if="page.props.flash?.error" class="mt-[14px] rounded-[2px] bg-[#fdecec] px-3 py-2 text-[13px] text-[#c62828]" role="alert">{{ page.props.flash.error }}</p>
+    <p v-if="page.props.flash?.error" class="mt-[14px] rounded-[2px] bg-[var(--color-danger-soft)] px-3 py-2 text-[13px] text-[var(--color-danger)]" role="alert">{{ page.props.flash.error }}</p>
 
     <div class="mt-[18px] grid gap-[14px] lg:grid-cols-2">
-        <form class="s-card p-[18px] text-[13px] text-[#34495e]" @submit.prevent="generate">
+        <form class="s-card p-[18px] text-[13px] text-[var(--color-ink)]" @submit.prevent="generate">
             <h2 class="text-[15px] font-bold">Descargar una copia</h2>
             <p class="mt-1">
                 Incluye toda la información de la empresa: terceros, productos, documentos, contabilidad, nómina, configuración, usuarios y archivos
@@ -54,10 +54,10 @@ async function remove(b) {
             <button type="submit" class="s-btn s-btn-primary mt-3" :disabled="make.processing || busy"><Icon icon="download" /> Generar respaldo</button>
         </form>
 
-        <form v-if="canRestore" class="s-card p-[18px] text-[13px] text-[#34495e]" @submit.prevent="upload">
+        <form v-if="canRestore" class="s-card p-[18px] text-[13px] text-[var(--color-ink)]" @submit.prevent="upload">
             <h2 class="text-[15px] font-bold">Restaurar una copia</h2>
             <p class="mt-1">
-                <b class="text-[#c62828]">Reemplaza toda la información actual</b> por la del respaldo. Antes de empezar guardamos automáticamente una copia de lo que tienes ahora.
+                <b class="text-[var(--color-danger)]">Reemplaza toda la información actual</b> por la del respaldo. Antes de empezar guardamos automáticamente una copia de lo que tienes ahora.
                 Tú conservas tu correo y contraseña. Al terminar todos deben volver a ingresar.
             </p>
             <input ref="fileInput" type="file" accept=".zip" class="mt-3 block w-full text-[12px]" @change="restore.file = $event.target.files[0]" />
@@ -71,18 +71,18 @@ async function remove(b) {
             <p v-if="restore.errors.my_password" class="s-error">{{ restore.errors.my_password }}</p>
             <input v-model="restore.confirm" placeholder="Escribe RESTAURAR" class="s-input mt-2 h-[32px] sm:w-[220px]" />
             <p v-if="restore.errors.confirm" class="s-error">{{ restore.errors.confirm }}</p>
-            <button type="submit" class="s-btn s-btn-outline mt-3 border-[#c62828] text-[#c62828]" :disabled="restore.processing || busy || !restore.file">
+            <button type="submit" class="s-btn s-btn-outline mt-3 border-[var(--color-danger-line)] text-[var(--color-danger)]" :disabled="restore.processing || busy || !restore.file">
                 {{ restore.processing ? `Subiendo ${restore.progress?.percentage ?? 0}%…` : 'Restaurar' }}
             </button>
         </form>
-        <div v-else class="s-card p-[18px] text-[13px] text-[#34495e]">
+        <div v-else class="s-card p-[18px] text-[13px] text-[var(--color-ink)]">
             <h2 class="text-[15px] font-bold">Restaurar una copia</h2>
             <p class="mt-1">Disponible cuando tu suscripción esté al día. Mientras tanto puedes descargar tus copias.</p>
         </div>
     </div>
 
     <section class="s-card mt-[14px]">
-        <h2 class="p-[18px] pb-2 text-[15px] font-bold text-[#34495e]">Historial</h2>
+        <h2 class="p-[18px] pb-2 text-[15px] font-bold text-[var(--color-ink)]">Historial</h2>
         <p class="px-[18px] text-[12px] text-muted">Los respaldos se borran del servidor a los {{ retentionDays }} días; descárgalos y guárdalos.</p>
         <div class="s-table-wrap mt-2">
             <table class="s-table">
@@ -97,7 +97,7 @@ async function remove(b) {
                                 <template v-if="b.summary.filas !== undefined">{{ Number(b.summary.filas).toLocaleString('es-CO') }} registros</template>
                                 <template v-if="b.summary.archivos !== undefined"> · {{ b.summary.archivos }} archivos</template>
                             </div>
-                            <div v-if="b.message" class="text-[11px] text-[#c62828]">{{ b.message }}</div>
+                            <div v-if="b.message" class="text-[11px] text-[var(--color-danger)]">{{ b.message }}</div>
                         </td>
                         <td>{{ b.user }}</td>
                         <td><span class="s-badge" :class="{ listo: 's-badge-ok', error: 's-badge-danger' }[b.status] ?? 's-badge-warn'">{{ STATUS[b.status] ?? b.status }}</span></td>

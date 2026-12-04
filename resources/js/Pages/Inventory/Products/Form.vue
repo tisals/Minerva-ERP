@@ -80,7 +80,7 @@ const isProduct = computed(() => form.type === 'Product');
 
 <template>
     <Head :title="product ? 'Editar producto' : 'Creación de producto'" />
-    <div class="-mx-3 md:-mx-[22px] flex h-[56px] items-center gap-4 bg-primary px-[22px] text-white">
+    <div class="-mx-3 md:-mx-[22px] flex h-[56px] items-center gap-4 bg-primary px-[22px] text-[var(--color-on-primary)]">
         <h1 class="text-[16px] font-bold">{{ isCombo ? (product ? 'Edición de combo' : 'Creación de combo') : product ? 'Edición de producto' : 'Creación de producto' }}</h1>
         <span v-if="product" class="text-[13px] opacity-90">{{ product.code }} · {{ product.name }}</span>
         <Link :href="back" class="ml-auto text-[18px]" title="Cerrar"><Icon icon="xmark" /></Link>
@@ -102,7 +102,7 @@ const isProduct = computed(() => form.type === 'Product');
                         <tr v-for="(c, i) in form.components" :key="i">
                             <td><Lookup v-model="c.product_id" v-model:label="c.product_id_label" url="/api/buscar/productos" placeholder="Buscar producto" /></td>
                             <td><input v-model="c.quantity" type="number" min="0" step="any" class="s-input text-right" /></td>
-                            <td><button type="button" class="text-muted hover:text-[#c62828]" @click="form.components.splice(i, 1)"><Icon icon="trash-can" /></button></td>
+                            <td><button type="button" class="text-muted hover:text-[var(--color-danger)]" @click="form.components.splice(i, 1)"><Icon icon="trash-can" /></button></td>
                         </tr>
                     </tbody>
                 </table>

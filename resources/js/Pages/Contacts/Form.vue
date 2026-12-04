@@ -260,7 +260,7 @@ const types = [
                     <input v-model="p.position" class="s-line" placeholder="Cargo" />
                     <button type="button" class="text-danger" title="Eliminar" @click="form.people.splice(i, 1)"><Icon icon="trash" /></button>
                 </div>
-                <button type="button" class="text-[13px] font-bold text-[#7ac142] underline" @click="addPerson">Agregar contacto</button>
+                <button type="button" class="text-[13px] font-bold text-[var(--color-ok)] underline" @click="addPerson">Agregar contacto</button>
             </div>
         </section>
 
@@ -293,9 +293,9 @@ const types = [
                 <div v-if="open.retenciones" class="mt-4 grid grid-cols-3 gap-5">
                     <label v-for="[type, label] in WH_KINDS" :key="type"><span class="s-line-label blue">{{ label }}</span>
                         <select v-model="form.customer_withholdings[type]" class="s-line"><option :value="null">No le retiene</option><option v-for="t in whOptions(type)" :key="t.id" :value="t.id">{{ t.name }}</option></select>
-                        <span v-if="whHint(type)" class="text-[10px] text-[#777]">{{ whHint(type) }}</span>
+                        <span v-if="whHint(type)" class="text-[10px] text-[var(--color-muted)]">{{ whHint(type) }}</span>
                     </label>
-                    <p class="col-span-3 text-[11px] text-[#777]">Al facturarle, la factura de venta sugiere estas retenciones; se pueden cambiar en cada factura.</p>
+                    <p class="col-span-3 text-[11px] text-[var(--color-muted)]">Al facturarle, la factura de venta sugiere estas retenciones; se pueden cambiar en cada factura.</p>
                 </div>
             </section>
             <section class="s-card px-[22px] py-[20px]">

@@ -75,7 +75,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
             </div>
             <div class="relative" @click.stop>
                 <button type="button" class="s-btn s-btn-outline" @click="Object.assign(panel, f); showFilters = !showFilters">
-                    <Icon icon="sliders" /> Filtros<span v-if="activeFilters" class="ml-1 rounded-full bg-primary px-[6px] text-[10px] text-white">{{ activeFilters }}</span>
+                    <Icon icon="sliders" /> Filtros<span v-if="activeFilters" class="ml-1 rounded-full bg-primary px-[6px] text-[10px] text-[var(--color-on-primary)]">{{ activeFilters }}</span>
                 </button>
                 <div v-if="showFilters" class="absolute left-0 top-[40px] z-30 w-[320px] max-w-[calc(100vw-48px)] rounded-[6px] border border-line bg-white p-[16px] shadow-lg">
                     <p class="mb-[10px] text-[13px] font-semibold">Define los filtros que deseas aplicar a la tabla:</p>
@@ -121,14 +121,14 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                 <div class="relative" @click.stop>
                     <button type="button" class="s-btn s-btn-outline" @click="toggle('reportes')">Ver reportes</button>
                     <div v-if="menu === 'reportes'" class="absolute right-0 top-[40px] z-30 w-[260px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                        <Link v-for="[label, href] in reports" :key="href" :href="href" class="block px-[14px] py-[8px] text-[13px] hover:bg-[#f0f9ff]">{{ label }}</Link>
+                        <Link v-for="[label, href] in reports" :key="href" :href="href" class="block px-[14px] py-[8px] text-[13px] hover:bg-[var(--color-primary-soft)]">{{ label }}</Link>
                     </div>
                 </div>
                 <div class="relative" @click.stop>
                     <button type="button" class="s-btn s-btn-primary" @click="toggle('crear')">Crear / Importar <Icon icon="caret-down" /></button>
                     <div v-if="menu === 'crear'" class="absolute right-0 top-[40px] z-30 w-[260px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                        <Link href="/productos/crear" class="block px-[14px] py-[8px] text-[13px] hover:bg-[#f0f9ff]">Crear producto</Link>
-                        <Link href="/productos/importar" class="block px-[14px] py-[8px] text-[13px] hover:bg-[#f0f9ff]">Importación de productos y servicios</Link>
+                        <Link href="/productos/crear" class="block px-[14px] py-[8px] text-[13px] hover:bg-[var(--color-primary-soft)]">Crear producto</Link>
+                        <Link href="/productos/importar" class="block px-[14px] py-[8px] text-[13px] hover:bg-[var(--color-primary-soft)]">Importación de productos y servicios</Link>
                     </div>
                 </div>
             </div>
@@ -165,21 +165,21 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                         <td>{{ p.taxes || '—' }}</td>
                         <td class="text-right" :class="{ 'text-danger': p.stock !== null && p.stock <= 0 }">{{ p.stock === null ? '—' : qty(p.stock) }}</td>
                         <td>
-                            <span class="inline-flex items-center gap-1" :class="p.active ? 'text-[#2e7d32]' : 'text-muted'">
+                            <span class="inline-flex items-center gap-1" :class="p.active ? 'text-[var(--color-ok)]' : 'text-muted'">
                                 <Icon :icon="p.active ? 'circle-check' : 'circle-xmark'" /><span class="text-ink">{{ p.active ? 'Activo' : 'Inactivo' }}</span>
                             </span>
                         </td>
                         <td>
                             <RowMenu :open="menu === p.id" :min-width="150" @close="menu = null">
                                 <template #anchor>
-                                    <Link :href="`/productos/${p.id}/editar`" class="rounded-l-[4px] border border-primary px-[22px] py-[4px] text-[12px] text-primary hover:bg-[#f0f9ff]">Editar</Link>
-                                    <button type="button" class="rounded-r-[4px] border border-l-0 border-primary px-[8px] text-primary hover:bg-[#f0f9ff]" @click="toggle(p.id)"><Icon icon="caret-down" /></button>
+                                    <Link :href="`/productos/${p.id}/editar`" class="rounded-l-[4px] border border-primary px-[22px] py-[4px] text-[12px] text-primary hover:bg-[var(--color-primary-soft)]">Editar</Link>
+                                    <button type="button" class="rounded-r-[4px] border border-l-0 border-primary px-[8px] text-primary hover:bg-[var(--color-primary-soft)]" @click="toggle(p.id)"><Icon icon="caret-down" /></button>
                                 </template>
-                                    <Link :href="`/productos/${p.id}/editar`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[#f0f9ff]">Editar</Link>
-                                    <button type="button" class="block w-full px-[14px] py-[7px] text-left text-[13px] hover:bg-[#f0f9ff]" @click="post(`/productos/${p.id}/estado`)">{{ p.active ? 'Inactivar' : 'Activar' }}</button>
-                                    <button type="button" class="block w-full px-[14px] py-[7px] text-left text-[13px] hover:bg-[#f0f9ff]" @click="post(`/productos/${p.id}/eliminar`, `¿Eliminar el producto ${p.name}?`)">Eliminar</button>
-                                    <Link :href="`/productos/crear?copiar=${p.id}`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[#f0f9ff]">Duplicar</Link>
-                                    <Link v-if="p.stock !== null" :href="`/productos/${p.id}/kardex`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[#f0f9ff]">Kárdex</Link>
+                                    <Link :href="`/productos/${p.id}/editar`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[var(--color-primary-soft)]">Editar</Link>
+                                    <button type="button" class="block w-full px-[14px] py-[7px] text-left text-[13px] hover:bg-[var(--color-primary-soft)]" @click="post(`/productos/${p.id}/estado`)">{{ p.active ? 'Inactivar' : 'Activar' }}</button>
+                                    <button type="button" class="block w-full px-[14px] py-[7px] text-left text-[13px] hover:bg-[var(--color-primary-soft)]" @click="post(`/productos/${p.id}/eliminar`, `¿Eliminar el producto ${p.name}?`)">Eliminar</button>
+                                    <Link :href="`/productos/crear?copiar=${p.id}`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[var(--color-primary-soft)]">Duplicar</Link>
+                                    <Link v-if="p.stock !== null" :href="`/productos/${p.id}/kardex`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[var(--color-primary-soft)]">Kárdex</Link>
                             </RowMenu>
                         </td>
                     </tr>

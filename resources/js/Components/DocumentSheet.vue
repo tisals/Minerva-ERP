@@ -43,7 +43,7 @@ onMounted(async () => {
 <template>
     <NoteSheet v-if="d.type === 'NC'" :doc="d" :company="company" :software="software" />
     <QuoteSheet v-else-if="d.type === 'CT' || d.type === 'RM'" :doc="d" :company="company" />
-    <article v-else class="sheet" :class="{ tirilla }">
+    <article v-else class="sheet paper" :class="{ tirilla }">
         <div v-if="paid" class="ribbon"><span>Pagada</span></div>
         <p v-if="d.dian" class="side">{{ software }}</p>
 

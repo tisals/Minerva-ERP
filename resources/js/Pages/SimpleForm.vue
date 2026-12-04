@@ -50,11 +50,11 @@ async function confirmSubmit(b) {
         <h1 class="mt-1 text-[22px] font-semibold text-primary">{{ page.title }}</h1>
         <p v-if="page.subtitle" class="text-[13px] text-muted">{{ page.subtitle }}</p>
         <ol v-if="page.steps" class="mt-[12px] flex gap-[6px]">
-            <li v-for="(st, i) in page.steps" :key="st" class="flex h-[34px] w-[250px] items-center gap-[8px] pl-[10px] text-[13px] text-white [clip-path:polygon(0_0,93%_0,100%_50%,93%_100%,0_100%)]"
-                :class="i + 1 === page.step ? 'bg-[#3d8bc9]' : 'bg-[#9a9a9a]'"><b class="text-[20px]">{{ i + 1 }}</b> {{ st }}</li>
+            <li v-for="(st, i) in page.steps" :key="st" class="flex h-[34px] w-[250px] items-center gap-[8px] pl-[10px] text-[13px] [clip-path:polygon(0_0,93%_0,100%_50%,93%_100%,0_100%)]"
+                :class="i + 1 === page.step ? 'bg-[var(--color-primary)] text-[var(--color-on-primary)]' : 'bg-[var(--color-muted)] text-[var(--color-on-muted)]'"><b class="text-[20px]">{{ i + 1 }}</b> {{ st }}</li>
         </ol>
     </div>
-    <div v-if="page.info" class="md:mx-[22px] mt-[14px] flex gap-3 rounded border border-[#bae6fd] bg-[#f0f9ff] px-4 py-3 text-[13px] text-ink">
+    <div v-if="page.info" class="md:mx-[22px] mt-[14px] flex gap-3 rounded border border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] px-4 py-3 text-[13px] text-ink">
         <Icon icon="circle-info" class="mt-[2px] text-primary" />
         <p class="whitespace-pre-line">{{ page.info }}</p>
     </div>
@@ -93,7 +93,7 @@ async function confirmSubmit(b) {
                                 <span v-else-if="c.type === 'static'" class="block whitespace-nowrap" :class="c.money && 'text-right'">{{ c.money ? money(r[c.name]) : r[c.name] }}</span>
                                 <input v-else v-model="r[c.name]" :type="['number', 'money'].includes(c.type) ? 'number' : 'text'" step="any" class="s-input min-w-[90px]" :class="['number', 'money'].includes(c.type) && 'text-right'" />
                             </td>
-                            <td><button type="button" class="text-muted hover:text-[#c62828]" title="Eliminar fila" @click="form[page.grid.name].splice(i, 1)"><Icon icon="trash-can" /></button></td>
+                            <td><button type="button" class="text-muted hover:text-[var(--color-danger)]" title="Eliminar fila" @click="form[page.grid.name].splice(i, 1)"><Icon icon="trash-can" /></button></td>
                         </tr>
                     </tbody>
                 </table>
@@ -122,7 +122,7 @@ async function confirmSubmit(b) {
             <table class="s-table mt-2 w-full">
                 <thead><tr><th v-for="(c, j) in preview.columns" :key="j" :class="preview.money?.includes(j) && 'text-right'">{{ c }}</th></tr></thead>
                 <tbody>
-                    <tr v-for="(r, i) in preview.rows" :key="i" :class="preview.warn?.includes(i) && 'bg-[#fdecec] text-[#b3261e]'">
+                    <tr v-for="(r, i) in preview.rows" :key="i" :class="preview.warn?.includes(i) && 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'">
                         <td v-for="(v, j) in r" :key="j" :class="preview.money?.includes(j) && 'text-right'">{{ preview.money?.includes(j) ? money(v) : v }}</td>
                     </tr>
                 </tbody>

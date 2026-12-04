@@ -44,7 +44,7 @@ function applyFilters(clear = false) {
     reload({ ...draft });
 }
 
-const statusIcon = (s) => ({ Validado: ['circle-check', 'text-[#2e7d32]'], Aceptado: ['circle-check', 'text-[#2e7d32]'], Rechazado: ['circle-xmark', 'text-[#c62828]'], Reclamado: ['circle-xmark', 'text-[#c62828]'] })[s] ?? ['circle-exclamation', 'text-[#f29100]'];
+const statusIcon = (s) => ({ Validado: ['circle-check', 'text-[var(--color-ok)]'], Aceptado: ['circle-check', 'text-[var(--color-ok)]'], Rechazado: ['circle-xmark', 'text-[var(--color-danger)]'], Reclamado: ['circle-xmark', 'text-[var(--color-danger)]'] })[s] ?? ['circle-exclamation', 'text-[var(--color-warn)]'];
 
 const blankPerson = () => ({ first_name: '', last_name: '', id_type: '', id_number: '', job: '', department: '', remember: false });
 const panel = ref(null);
@@ -106,8 +106,8 @@ async function remove() {
     <PageHeader title="Compras y gastos" :tabs="tabs" active="Registro de eventos" />
 
     <h2 class="mt-[16px] text-[18px] font-bold text-ink">Registro de eventos en factura electrónica de proveedores</h2>
-    <div class="mt-[12px] flex items-stretch overflow-hidden rounded-[4px] border border-primary bg-[#f0f9ff] text-[13px] leading-[22px] text-ink">
-        <div class="grid w-[36px] shrink-0 place-items-center bg-primary text-white"><Icon icon="circle-info" /></div>
+    <div class="mt-[12px] flex items-stretch overflow-hidden rounded-[4px] border border-primary bg-[var(--color-primary-soft)] text-[13px] leading-[22px] text-ink">
+        <div class="grid w-[36px] shrink-0 place-items-center bg-primary text-[var(--color-on-primary)]"><Icon icon="circle-info" /></div>
         <p class="px-[22px] py-[8px]">
             Para que las facturas electrónicas de venta emitidas por tus proveedores en operaciones a crédito, puedan servir como soporte de costos, deducciones y/o impuestos descontables,
             debes registrar el CUFE correspondiente para enviar a la DIAN los eventos de <b>Recepción de factura, Recepción de mercancía o servicio, y Aceptación o Reclamo de la factura</b>
@@ -205,10 +205,10 @@ async function remove() {
             </div>
 
             <ol class="relative mt-6 flex justify-between">
-                <span class="absolute left-[14px] right-[14px] top-[12px] h-[2px] bg-[#cfd8dc]" />
+                <span class="absolute left-[14px] right-[14px] top-[12px] h-[2px] bg-[var(--color-line-strong)]" />
                 <li v-for="(s, i) in STEPS" :key="s" class="relative z-10 flex flex-col items-center gap-2" :class="i === 0 ? 'items-start' : i === 2 ? 'items-end' : ''">
                     <span class="flex h-[26px] w-[26px] items-center justify-center rounded-full border-2 text-[12px] font-semibold"
-                        :class="i < panel.step ? 'border-[#4caf50] bg-[#4caf50] text-white' : i === panel.step ? 'border-[#4caf50] bg-[#4caf50] text-white' : 'border-[#b0bec5] bg-white text-muted'">
+                        :class="i < panel.step ? 'border-[var(--color-ok-line)] bg-[var(--color-ok)] text-[var(--color-on-ok)]' : i === panel.step ? 'border-[var(--color-ok-line)] bg-[var(--color-ok)] text-[var(--color-on-ok)]' : 'border-[var(--color-line-strong)] bg-white text-muted'">
                         <Icon v-if="i < panel.step" icon="check" /><template v-else>{{ i + 1 }}</template>
                     </span>
                     <span class="text-[12px] font-semibold" :class="i <= panel.step ? 'text-ink' : 'text-muted'">{{ s }}</span>
@@ -216,8 +216,8 @@ async function remove() {
             </ol>
 
             <div v-if="alert" class="mt-6 flex gap-3 rounded border px-4 py-3"
-                :class="alert.kind === 'danger' ? 'border-[#c62828] bg-[#fdecee]' : 'border-[#f29100] bg-[#fff6e8]'">
-                <Icon :icon="alert.kind === 'danger' ? 'circle-xmark' : 'triangle-exclamation'" :class="alert.kind === 'danger' ? 'text-[#c62828]' : 'text-[#f29100]'" class="mt-[2px]" />
+                :class="alert.kind === 'danger' ? 'border-[var(--color-danger-line)] bg-[var(--color-danger-soft)]' : 'border-[var(--color-warn-line)] bg-[var(--color-warn-soft)]'">
+                <Icon :icon="alert.kind === 'danger' ? 'circle-xmark' : 'triangle-exclamation'" :class="alert.kind === 'danger' ? 'text-[var(--color-danger)]' : 'text-[var(--color-warn)]'" class="mt-[2px]" />
                 <p>{{ alert.text }}</p>
             </div>
 
@@ -246,10 +246,10 @@ async function remove() {
             <template v-else-if="panel.step === 2">
                 <template v-if="claiming">
                     <h4 class="mt-6 font-semibold text-ink">Reclamo de la factura</h4>
-                    <label class="mt-3 text-[12px] text-ink-soft">Motivo del reclamo <span class="text-[#f29100]">*</span>
+                    <label class="mt-3 text-[12px] text-ink-soft">Motivo del reclamo <span class="text-[var(--color-warn)]">*</span>
                         <select v-model="form.claim_code" class="s-input"><option value="" /><option v-for="(label, code) in claims" :key="code" :value="code">{{ label }}</option></select>
                     </label>
-                    <p v-if="form.errors.claim_code" class="mt-1 text-[12px] text-[#c62828]">{{ form.errors.claim_code }}</p>
+                    <p v-if="form.errors.claim_code" class="mt-1 text-[12px] text-[var(--color-danger)]">{{ form.errors.claim_code }}</p>
                 </template>
                 <hr class="mt-6 border-line" />
                 <div class="mt-6 flex flex-col items-center gap-4">
@@ -265,27 +265,27 @@ async function remove() {
                 <template v-if="panel.step === 0">
                     <h4 class="mt-6 font-semibold text-ink">Información de la factura</h4>
                     <div class="mt-3 flex items-center gap-2">
-                        <label class="flex-1 text-[12px] text-ink-soft">CUFE <span class="text-[#f29100]">*</span>
+                        <label class="flex-1 text-[12px] text-ink-soft">CUFE <span class="text-[var(--color-warn)]">*</span>
                             <input v-model="form.cufe" class="s-input" maxlength="96" :disabled="!!row" />
                         </label>
                         <Icon icon="circle-question" class="mt-4 text-primary" title="El CUFE es un código de 96 caracteres que se encuentra en la factura electrónica de venta" />
                     </div>
                     <p class="mt-1 text-[11px] text-muted">El CUFE es un código de 96 caracteres que se encuentra en la factura electrónica de venta</p>
-                    <p v-if="form.errors.cufe" class="mt-1 text-[12px] text-[#c62828]">{{ form.errors.cufe }}</p>
+                    <p v-if="form.errors.cufe" class="mt-1 text-[12px] text-[var(--color-danger)]">{{ form.errors.cufe }}</p>
                 </template>
 
                 <h4 class="mt-6 font-semibold text-ink">{{ panel.step === 0 ? 'Datos de quien recibió la factura' : 'Datos de quien recibió la mercancía / servicio' }}</h4>
                 <p class="mt-2 text-ink-soft">{{ panel.step === 0 ? 'Ingresa los datos de la persona que recibió la factura de tu proveedor.' : 'Ingresa los datos de la persona que recibió la mercancía / servicio.' }}</p>
                 <fieldset class="mt-4 grid grid-cols-2 gap-x-3 gap-y-4" :disabled="!!row && panel.step === 0">
-                    <label class="text-[12px] text-ink-soft">Nombres <span class="text-[#f29100]">*</span><input v-model="form.first_name" class="s-input" />
-                        <span v-if="form.errors.first_name" class="text-[#c62828]">{{ form.errors.first_name }}</span></label>
-                    <label class="text-[12px] text-ink-soft">Apellidos <span class="text-[#f29100]">*</span><input v-model="form.last_name" class="s-input" />
-                        <span v-if="form.errors.last_name" class="text-[#c62828]">{{ form.errors.last_name }}</span></label>
-                    <label class="text-[12px] text-ink-soft">Tipo de identificación <span class="text-[#f29100]">*</span>
-                        <select v-model="form.id_type" class="s-input" :class="!form.id_type && 'border-[#c62828]'"><option value="" /><option v-for="(label, code) in idTypes" :key="code" :value="code">{{ label }}</option></select>
-                        <span v-if="!form.id_type || form.errors.id_type" class="text-[#c62828]">Campo requerido</span></label>
-                    <label class="text-[12px] text-ink-soft">Número de identificación <span class="text-[#f29100]">*</span><input v-model="form.id_number" class="s-input" />
-                        <span v-if="form.errors.id_number" class="text-[#c62828]">{{ form.errors.id_number }}</span></label>
+                    <label class="text-[12px] text-ink-soft">Nombres <span class="text-[var(--color-warn)]">*</span><input v-model="form.first_name" class="s-input" />
+                        <span v-if="form.errors.first_name" class="text-[var(--color-danger)]">{{ form.errors.first_name }}</span></label>
+                    <label class="text-[12px] text-ink-soft">Apellidos <span class="text-[var(--color-warn)]">*</span><input v-model="form.last_name" class="s-input" />
+                        <span v-if="form.errors.last_name" class="text-[var(--color-danger)]">{{ form.errors.last_name }}</span></label>
+                    <label class="text-[12px] text-ink-soft">Tipo de identificación <span class="text-[var(--color-warn)]">*</span>
+                        <select v-model="form.id_type" class="s-input" :class="!form.id_type && 'border-[var(--color-danger-line)]'"><option value="" /><option v-for="(label, code) in idTypes" :key="code" :value="code">{{ label }}</option></select>
+                        <span v-if="!form.id_type || form.errors.id_type" class="text-[var(--color-danger)]">Campo requerido</span></label>
+                    <label class="text-[12px] text-ink-soft">Número de identificación <span class="text-[var(--color-warn)]">*</span><input v-model="form.id_number" class="s-input" />
+                        <span v-if="form.errors.id_number" class="text-[var(--color-danger)]">{{ form.errors.id_number }}</span></label>
                     <label class="text-[12px] text-ink-soft">Cargo<input v-model="form.job" class="s-input" /></label>
                     <label class="text-[12px] text-ink-soft">Área o departamento<input v-model="form.department" class="s-input" /></label>
                     <label class="col-span-2 flex items-center gap-2 text-ink"><input v-model="form.remember" type="checkbox" /> Usar los datos para el próximo evento</label>

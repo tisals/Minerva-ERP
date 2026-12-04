@@ -179,36 +179,36 @@ const STATUS = {
             <h2 class="s-section-title mb-4">Proceso de habilitación ante la DIAN</h2>
             <ol class="grid grid-cols-6 gap-3">
                 <li v-for="(st, i) in stepStatus" :key="st.label">
-                    <button type="button" class="flex w-full flex-col items-center gap-2 rounded-[6px] px-1 py-2 text-center hover:bg-[#f0f9ff]" :class="{ 'bg-[#f0f9ff] ring-1 ring-primary': selected === i }" @click="selected = i">
+                    <button type="button" class="flex w-full flex-col items-center gap-2 rounded-[6px] px-1 py-2 text-center hover:bg-[var(--color-primary-soft)]" :class="{ 'bg-[var(--color-primary-soft)] ring-1 ring-primary': selected === i }" @click="selected = i">
                         <span
                             class="flex h-[34px] w-[34px] items-center justify-center rounded-full text-[14px] font-bold"
-                            :class="st.done ? 'bg-[#7ac142] text-white' : selected === i ? 'bg-primary text-white' : 'bg-[#edf0f2] text-muted'"
+                            :class="st.done ? 'bg-[var(--color-ok)] text-[var(--color-on-ok)]' : selected === i ? 'bg-primary text-[var(--color-on-primary)]' : 'bg-[var(--color-line)] text-muted'"
                         >
                             <Icon v-if="st.done" icon="check" />
                             <template v-else>{{ i + 1 }}</template>
                         </span>
                         <span class="text-[12px]" :class="st.done || selected === i ? 'text-ink font-semibold' : 'text-muted'">{{ st.label }}</span>
-                        <span v-if="!st.done" class="text-[10.5px] text-[#a86b00]">{{ st.checks.filter(([, v]) => !v).length }} pendiente(s)</span>
+                        <span v-if="!st.done" class="text-[10.5px] text-[var(--color-warn)]">{{ st.checks.filter(([, v]) => !v).length }} pendiente(s)</span>
                     </button>
                 </li>
             </ol>
-            <div class="mt-4 rounded-[6px] border border-line bg-[#fafbfc] p-4">
+            <div class="mt-4 rounded-[6px] border border-line bg-[var(--color-tint)] p-4">
                 <div class="mb-3 flex items-center justify-between">
                     <h3 class="text-[14px] font-bold text-ink">Paso {{ selected + 1 }}: {{ step.label }}</h3>
                     <span class="s-badge" :class="step.done ? 's-badge-ok' : 's-badge-warn'">{{ step.done ? 'Completo' : 'Falta completar' }}</span>
                 </div>
                 <ul class="grid grid-cols-1 gap-x-6 gap-y-[6px] text-[13px] md:grid-cols-2">
                     <li v-for="[label, value, note] in step.checks" :key="label" class="flex items-start gap-2">
-                        <Icon :icon="value ? 'circle-check' : 'circle-xmark'" :class="value ? 'text-[#5a9e2b]' : 'text-[#c62828]'" class="mt-[3px]" />
+                        <Icon :icon="value ? 'circle-check' : 'circle-xmark'" :class="value ? 'text-[var(--color-ok)]' : 'text-[var(--color-danger)]'" class="mt-[3px]" />
                         <span>
-                            <span :class="value ? 'text-ink' : 'font-semibold text-[#c62828]'">{{ label }}</span>
+                            <span :class="value ? 'text-ink' : 'font-semibold text-[var(--color-danger)]'">{{ label }}</span>
                             <span v-if="value && value !== true" class="text-muted">: {{ value }}</span>
-                            <span v-else-if="!value" class="text-[#c62828]"> (falta)</span>
+                            <span v-else-if="!value" class="text-[var(--color-danger)]"> (falta)</span>
                             <span v-if="note" class="block text-[11.5px] text-muted">{{ note }}</span>
                         </span>
                     </li>
                 </ul>
-                <ul v-if="step.errors?.length" class="mt-3 flex flex-col gap-1 rounded-[4px] bg-[#fdecea] p-3 text-[12px] text-[#c62828]">
+                <ul v-if="step.errors?.length" class="mt-3 flex flex-col gap-1 rounded-[4px] bg-[var(--color-danger-soft)] p-3 text-[12px] text-[var(--color-danger)]">
                     <li class="font-semibold">Últimos errores de la DIAN:</li>
                     <li v-for="e in step.errors" :key="e">{{ e }}</li>
                 </ul>
@@ -253,7 +253,7 @@ const STATUS = {
                     <span v-for="(n, k, i) in h.detail" :key="k">{{ i ? ', ' : '' }}{{ n }} {{ k }}</span>
                 </p>
                 <template v-if="h.status === 'en_proceso'">
-                    <div class="my-3 h-[8px] overflow-hidden rounded-full bg-[#edf0f2]">
+                    <div class="my-3 h-[8px] overflow-hidden rounded-full bg-[var(--color-line)]">
                         <div class="h-full bg-primary transition-all" :style="{ width: Math.min(100, (h.sent / (h.total || h.required)) * 100) + '%' }" />
                     </div>
                     <p class="text-[13px] text-primary">
@@ -262,17 +262,17 @@ const STATUS = {
                     <p class="mt-1 text-[12px] text-muted">Puede tardar unos minutos. Puedes salir de esta página: el envío sigue y el avance se ve al volver.</p>
                 </template>
                 <template v-else>
-                    <div class="my-3 h-[8px] overflow-hidden rounded-full bg-[#edf0f2]">
-                        <div class="h-full bg-[#7ac142]" :style="{ width: Math.min(100, (h.accepted / h.required) * 100) + '%' }" />
+                    <div class="my-3 h-[8px] overflow-hidden rounded-full bg-[var(--color-line)]">
+                        <div class="h-full bg-[var(--color-ok)]" :style="{ width: Math.min(100, (h.accepted / h.required) * 100) + '%' }" />
                     </div>
                     <p class="text-[13px]">
                         <b>{{ h.accepted }}</b> aceptados · <b>{{ h.rejected }}</b> rechazados · {{ h.required }} requeridos
                     </p>
                 </template>
-                <div v-if="h.events?.length" class="mt-3 rounded-[4px] border border-line bg-[#fafbfc]">
+                <div v-if="h.events?.length" class="mt-3 rounded-[4px] border border-line bg-[var(--color-tint)]">
                     <p class="border-b border-line px-[10px] py-[6px] text-[12px] font-semibold">Eventos del envío</p>
                     <ul class="flex max-h-[220px] flex-col gap-[2px] overflow-y-auto px-[10px] py-[6px] text-[12px]">
-                        <li v-for="(ev, i) in [...h.events].reverse()" :key="i" class="flex gap-[6px]" :class="ev.ok === false ? 'text-[#c62828]' : ev.ok ? 'text-[#008a5c]' : 'text-ink'">
+                        <li v-for="(ev, i) in [...h.events].reverse()" :key="i" class="flex gap-[6px]" :class="ev.ok === false ? 'text-[var(--color-danger)]' : ev.ok ? 'text-[var(--color-ok)]' : 'text-ink'">
                             <span class="shrink-0 text-muted">{{ ev.at }}</span>
                             <Icon v-if="ev.ok === null && i === 0 && h.status === 'en_proceso'" icon="spinner" class="mt-[2px] shrink-0 animate-spin" />
                             <Icon v-else :icon="ev.ok === null ? 'circle-info' : ev.ok ? 'circle-check' : 'circle-xmark'" class="mt-[2px] shrink-0" />
@@ -280,12 +280,12 @@ const STATUS = {
                         </li>
                     </ul>
                 </div>
-                <p v-if="h.approved_at && h.status === 'aprobado'" class="mt-1 text-[12px] text-[#008a5c]">Aprobado por la DIAN el {{ fmtDate(h.approved_at) }}</p>
-                <p v-if="h.status === 'simulado'" class="mt-1 text-[12px] text-[#a86b00]">Se corrió en modo simulado: no se envió nada a la DIAN. Desactiva el modo simulado y envíalo de nuevo.</p>
-                <ul v-if="h.errors?.length" class="mt-2 flex flex-col gap-1 text-[12px] text-[#c62828]">
+                <p v-if="h.approved_at && h.status === 'aprobado'" class="mt-1 text-[12px] text-[var(--color-ok)]">Aprobado por la DIAN el {{ fmtDate(h.approved_at) }}</p>
+                <p v-if="h.status === 'simulado'" class="mt-1 text-[12px] text-[var(--color-warn)]">Se corrió en modo simulado: no se envió nada a la DIAN. Desactiva el modo simulado y envíalo de nuevo.</p>
+                <ul v-if="h.errors?.length" class="mt-2 flex flex-col gap-1 text-[12px] text-[var(--color-danger)]">
                     <li v-for="e in h.errors" :key="e">{{ e }}</li>
                 </ul>
-                <ul v-if="h.missing.length" class="mt-3 flex flex-col gap-1 text-[12px] text-[#a86b00]">
+                <ul v-if="h.missing.length" class="mt-3 flex flex-col gap-1 text-[12px] text-[var(--color-warn)]">
                     <li v-for="m in h.missing" :key="m"><Icon icon="triangle-exclamation" /> Falta: {{ m }}</li>
                 </ul>
                 <button
@@ -320,7 +320,7 @@ const STATUS = {
                     <dt class="text-muted">Huella SHA-256</dt>
                     <dd class="break-all font-mono text-[11px]">{{ s.certificate.fingerprint_sha256 }}</dd>
                 </dl>
-                <ul v-if="s.certificate.warnings?.length" class="mt-4 flex flex-col gap-1 rounded-[6px] bg-[#fff4de] p-3 text-[12px] text-[#a86b00]">
+                <ul v-if="s.certificate.warnings?.length" class="mt-4 flex flex-col gap-1 rounded-[6px] bg-[var(--color-warn-soft)] p-3 text-[12px] text-[var(--color-warn)]">
                     <li v-for="w in s.certificate.warnings" :key="w"><Icon icon="triangle-exclamation" /> {{ w }}</li>
                 </ul>
                 <button type="button" class="s-btn s-btn-cancel mt-4" :disabled="busy" @click="action('/configuracion/facturacion-electronica/certificado', 'del', 'delete')">

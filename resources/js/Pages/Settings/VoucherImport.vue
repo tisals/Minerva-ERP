@@ -27,13 +27,13 @@ const send = () => upload.post(base, { forceFormData: true });
                 <input :id="`k-${k}`" v-model="selected" type="radio" :value="k" />
             </template>
         </div>
-        <button type="button" class="mt-[26px] bg-[#62b82d] px-[8px] py-[7px] text-[12px] text-white" @click="router.get(base, { tipo: selected })">Siguiente</button>
+        <button type="button" class="mt-[26px] bg-[var(--color-ok)] px-[8px] py-[7px] text-[12px] text-[var(--color-on-ok)]" @click="router.get(base, { tipo: selected })">Siguiente</button>
     </section>
 
     <section v-else-if="step === 2" class="mt-[30px] max-w-[680px] text-[13px]">
         <p class="font-semibold">Recuerda que se permite hasta 500 registros por cada archivo a importar.</p>
         <p class="mt-[10px] font-semibold">Descargar plantilla en excel: <Icon icon="circle-info" class="text-muted" />
-            <a :href="`${base}/plantilla`" class="font-normal text-[#2a2ad6] underline">Descarga un archivo de ejemplo</a></p>
+            <a :href="`${base}/plantilla`" class="font-normal text-[var(--color-primary)] underline">Descarga un archivo de ejemplo</a></p>
         <p class="mt-[6px] text-[12px] text-muted">
             {{ kinds[kind] }} disponibles:
             <span v-for="(t, i) in types" :key="t.code">{{ t.code }} {{ t.name }}{{ i < types.length - 1 ? ', ' : '' }}</span>
@@ -41,14 +41,14 @@ const send = () => upload.post(base, { forceFormData: true });
         </p>
 
         <form class="mt-[30px]" @submit.prevent="send">
-            <label class="flex cursor-pointer items-center gap-[8px] border border-[#c9c9c9] bg-white px-[20px] py-[4px] text-[12px]">
-                Archivo <span class="border-l-2 border-[#a00] pl-[4px]">{{ upload.file?.name ?? 'Seleccione el archivo de excel para importar' }}</span> <Icon icon="paperclip" class="text-muted" />
+            <label class="flex cursor-pointer items-center gap-[8px] border border-[var(--color-line-strong)] bg-white px-[20px] py-[4px] text-[12px]">
+                Archivo <span class="border-l-2 border-[var(--color-danger)] pl-[4px]">{{ upload.file?.name ?? 'Seleccione el archivo de excel para importar' }}</span> <Icon icon="paperclip" class="text-muted" />
                 <input type="file" class="hidden" accept=".xlsx,.xls,.xlsm" @change="upload.file = $event.target.files[0] ?? null" />
             </label>
             <p v-if="upload.errors.file" class="s-error mt-[6px]">{{ upload.errors.file }}</p>
             <div class="mt-[26px] flex gap-[10px]">
-                <Link :href="base" class="border border-[#c9c9c9] px-[8px] py-[6px] text-[12px]">Anterior</Link>
-                <button type="submit" class="bg-[#62b82d] px-[8px] py-[7px] text-[12px] text-white disabled:opacity-60" :disabled="upload.processing || !upload.file">Siguiente</button>
+                <Link :href="base" class="border border-[var(--color-line-strong)] px-[8px] py-[6px] text-[12px]">Anterior</Link>
+                <button type="submit" class="bg-[var(--color-ok)] px-[8px] py-[7px] text-[12px] text-[var(--color-on-ok)] disabled:opacity-60" :disabled="upload.processing || !upload.file">Siguiente</button>
             </div>
         </form>
     </section>

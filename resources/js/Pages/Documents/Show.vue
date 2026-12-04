@@ -115,22 +115,22 @@ async function sendMail() {
     <Head :title="d.name" />
     <div v-if="sale" class="mx-auto max-w-[1000px] pb-[30px]" @click="menu = ''">
         <h1 class="text-[20px] font-bold text-ink">{{ SHORT[d.type] ?? d.type_name }}{{ classic || quote ? ':' : ' :' }} {{ d.name }}
-            <span v-if="quote && QUOTE_STATUS[d.quote_status]" class="ml-[8px] rounded-[10px] px-[10px] py-[2px] align-middle text-[11px] font-semibold text-white" :class="d.quote_status === 'approved' ? 'bg-[#43a047]' : 'bg-[#9e9e9e]'">{{ QUOTE_STATUS[d.quote_status] }}</span></h1>
+            <span v-if="quote && QUOTE_STATUS[d.quote_status]" class="ml-[8px] rounded-[10px] px-[10px] py-[2px] align-middle text-[11px] font-semibold" :class="d.quote_status === 'approved' ? 'bg-[var(--color-ok)] text-[var(--color-on-ok)]' : 'bg-[var(--color-muted)] text-[var(--color-on-muted)]'">{{ QUOTE_STATUS[d.quote_status] }}</span></h1>
         <p class="mt-[6px] flex justify-between text-[12px] text-ink">
             <span v-if="d.created?.at">Creado: {{ [d.created.by, d.created.at].filter(Boolean).join(' ') }} hrs.</span>
             <span v-if="classic">Modificado: {{ d.modified_at }}</span>
         </p>
         <div v-if="classic" class="mt-[14px] flex gap-[12px] border-t border-line pt-[26px]" @click.stop>
-            <button type="button" class="s-btn h-[34px] bg-[#e0e0e0] px-[16px] text-[13px] font-semibold text-[#9e9e9e]" disabled><Icon icon="paper-plane" class="mr-[6px]" />Enviar a la DIAN</button>
+            <button type="button" class="s-btn h-[34px] bg-[var(--color-line)] px-[16px] text-[13px] font-semibold text-[var(--color-muted)]" disabled><Icon icon="paper-plane" class="mr-[6px]" />Enviar a la DIAN</button>
             <button v-if="d.mailable && !annulled" type="button" class="s-btn s-btn-outline h-[34px] px-[16px] text-[13px] font-semibold" @click="sendMail"><Icon icon="envelope" class="mr-[6px]" />Enviar por mail</button>
             <button type="button" class="s-btn s-btn-outline h-[34px] px-[16px] text-[13px] font-semibold" @click="printInPlace(`/documentos/${d.kind}/${d.id}/imprimir`)"><Icon icon="print" class="mr-[6px]" />Imprimir</button>
             <div class="relative">
                 <button type="button" class="s-btn s-btn-outline h-[34px] px-[16px] text-[13px] font-semibold" @click="menu = menu === 'mas' ? '' : 'mas'">Más <Icon icon="caret-down" class="ml-[6px]" /></button>
                 <div v-if="menu === 'mas'" class="absolute left-0 top-[38px] z-20 min-w-[210px] rounded-[4px] border border-line bg-white py-[4px] text-[13px] shadow-lg">
                     <template v-for="m in more" :key="m.label">
-                        <a v-if="m.download" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">{{ m.label }}</a>
-                        <Link v-else-if="m.href" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">{{ m.label }}</Link>
-                        <button v-else type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff]" @click="m.run">{{ m.label }}</button>
+                        <a v-if="m.download" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">{{ m.label }}</a>
+                        <Link v-else-if="m.href" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">{{ m.label }}</Link>
+                        <button v-else type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)]" @click="m.run">{{ m.label }}</button>
                     </template>
                 </div>
             </div>
@@ -138,18 +138,18 @@ async function sendMail() {
         <div v-else-if="quote" class="mt-[14px] flex items-center justify-between border-t border-line pt-[26px]" @click.stop>
             <div class="flex items-center gap-[12px]">
                 <div class="relative flex">
-                    <Link :href="`/ventas/facturas/crear?desde=${d.id}`" class="s-btn h-[34px] rounded-r-none bg-[#6cb42c] px-[16px] text-[13px] font-semibold text-white hover:bg-[#5ea226]">Facturar</Link>
-                    <button type="button" class="s-btn h-[34px] rounded-l-none border-l border-[#ffffff66] bg-[#6cb42c] px-[8px] text-white hover:bg-[#5ea226]" @click="menu = menu === 'fac' ? '' : 'fac'"><Icon icon="caret-down" /></button>
+                    <Link :href="`/ventas/facturas/crear?desde=${d.id}`" class="s-btn h-[34px] rounded-r-none bg-[var(--color-ok)] px-[16px] text-[13px] font-semibold text-[var(--color-on-ok)] hover:bg-[var(--color-ok)]">Facturar</Link>
+                    <button type="button" class="s-btn h-[34px] rounded-l-none border-l border-[color-mix(in_srgb,var(--color-on-ok)_40%,transparent)] bg-[var(--color-ok)] px-[8px] text-[var(--color-on-ok)] hover:bg-[var(--color-ok)]" @click="menu = menu === 'fac' ? '' : 'fac'"><Icon icon="caret-down" /></button>
                     <div v-if="menu === 'fac'" class="absolute left-[66px] top-[38px] z-20 min-w-[178px] rounded-[4px] bg-white py-[4px] text-[13px] shadow-lg">
-                        <Link :href="`/ventas/remisiones/crear?desde=${d.id}`" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Remisionar</Link>
+                        <Link :href="`/ventas/remisiones/crear?desde=${d.id}`" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Remisionar</Link>
                     </div>
                 </div>
                 <div class="relative flex">
                     <button type="button" class="s-btn s-btn-outline h-[34px] rounded-r-none px-[16px] text-[13px] font-semibold disabled:opacity-60" :disabled="!!d.blocker" :title="d.blocker" @click="setStatus(d.quote_status === 'approved' ? 'pendiente' : 'aprobar')">{{ d.quote_status === 'approved' ? 'Aprobada' : 'Aprobar' }}</button>
                     <button type="button" class="s-btn s-btn-outline h-[34px] rounded-l-none border-l-0 px-[8px] disabled:opacity-60" :disabled="!!d.blocker" @click="menu = menu === 'apr' ? '' : 'apr'"><Icon icon="caret-down" /></button>
                     <div v-if="menu === 'apr'" class="absolute right-0 top-[38px] z-20 min-w-[178px] rounded-[4px] bg-white py-[4px] text-[13px] shadow-lg">
-                        <button v-if="d.quote_status !== 'discarded'" type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff]" @click="setStatus('descartar')">Descartar</button>
-                        <button v-else type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff]" @click="setStatus('pendiente')">Volver a pendiente</button>
+                        <button v-if="d.quote_status !== 'discarded'" type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)]" @click="setStatus('descartar')">Descartar</button>
+                        <button v-else type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)]" @click="setStatus('pendiente')">Volver a pendiente</button>
                     </div>
                 </div>
                 <span class="h-[26px] border-l border-line"></span>
@@ -158,11 +158,11 @@ async function sendMail() {
                 <div class="relative">
                     <button type="button" class="s-btn s-btn-outline h-[34px] px-[14px] text-[13px] font-semibold" @click="menu = menu === 'mas' ? '' : 'mas'">Más <Icon icon="caret-down" class="ml-[6px]" /></button>
                     <div v-if="menu === 'mas'" class="absolute left-[-120px] top-[38px] z-20 min-w-[178px] rounded-[4px] bg-white py-[4px] text-[13px] shadow-lg">
-                        <Link v-if="d.copy_url" :href="d.copy_url" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Copiar cotización</Link>
-                        <button type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff] disabled:text-[#bdbdbd]" :disabled="!!d.blocker" :title="d.blocker" @click="removeQuote">Borrar</button>
-                        <Link href="/ventas/recibos/crear" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Registrar anticipo</Link>
-                        <Link href="/ventas/seguimiento-comercial/crear" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Crear seguimiento comercial</Link>
-                        <button type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff]" @click="copyUrl">Copiar URL cotización</button>
+                        <Link v-if="d.copy_url" :href="d.copy_url" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Copiar cotización</Link>
+                        <button type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)] disabled:text-[var(--color-muted)]" :disabled="!!d.blocker" :title="d.blocker" @click="removeQuote">Borrar</button>
+                        <Link href="/ventas/recibos/crear" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Registrar anticipo</Link>
+                        <Link href="/ventas/seguimiento-comercial/crear" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Crear seguimiento comercial</Link>
+                        <button type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)]" @click="copyUrl">Copiar URL cotización</button>
                     </div>
                 </div>
             </div>
@@ -182,9 +182,9 @@ async function sendMail() {
                     <button type="button" class="s-btn s-btn-outline h-[34px] px-[16px] text-[13px]" @click="menu = menu === 'mas' ? '' : 'mas'">Más <Icon icon="caret-down" class="ml-[6px]" /></button>
                     <div v-if="menu === 'mas'" class="absolute left-0 top-[38px] z-20 min-w-[210px] rounded-[4px] border border-line bg-white py-[4px] text-[13px] shadow-lg">
                         <template v-for="m in more" :key="m.label">
-                            <a v-if="m.download" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">{{ m.label }}</a>
-                            <Link v-else-if="m.href" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">{{ m.label }}</Link>
-                            <button v-else type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff]" @click="m.run">{{ m.label }}</button>
+                            <a v-if="m.download" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">{{ m.label }}</a>
+                            <Link v-else-if="m.href" :href="m.href" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">{{ m.label }}</Link>
+                            <button v-else type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)]" @click="m.run">{{ m.label }}</button>
                         </template>
                     </div>
                 </div>
@@ -205,7 +205,7 @@ async function sendMail() {
                 </div>
                 <div class="relative">
                     <button v-if="d.mailable && !annulled" type="button" class="icon-btn" title="Enviar por correo" @click="sendMail"><Icon icon="envelope" /></button>
-                    <span v-if="d.dian && !mailed" class="absolute -bottom-[16px] right-[-14px] whitespace-nowrap rounded-[10px] bg-[#f7941d] px-[8px] text-[10px] font-semibold leading-[16px] text-white">SIN ENVIAR</span>
+                    <span v-if="d.dian && !mailed" class="absolute -bottom-[16px] right-[-14px] whitespace-nowrap rounded-[10px] bg-[var(--color-warn)] px-[8px] text-[10px] font-semibold leading-[16px] text-[var(--color-on-warn)]">SIN ENVIAR</span>
                 </div>
             </div>
         </div>
@@ -216,38 +216,38 @@ async function sendMail() {
         <div v-if="steps.length" class="mt-[8px] rounded-[4px] bg-white px-[24px] pb-[10px] pt-[14px]">
             <div class="flex items-center">
                 <template v-for="(st, k) in steps" :key="st.label">
-                    <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full text-[11px] text-white" :class="st.error ? 'bg-[#e53935]' : st.ok ? 'bg-[#43a047]' : st.warn ? 'bg-[#f7941d]' : 'bg-[#bdbdbd]'">
+                    <span class="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full text-[11px]" :class="st.error ? 'bg-[var(--color-danger)] text-[var(--color-on-danger)]' : st.ok ? 'bg-[var(--color-ok)] text-[var(--color-on-ok)]' : st.warn ? 'bg-[var(--color-warn)] text-[var(--color-on-warn)]' : 'bg-[var(--color-muted)] text-[var(--color-on-muted)]'">
                         <Icon :icon="st.error ? 'xmark' : st.ok ? 'check' : st.warn ? 'triangle-exclamation' : 'check'" />
                     </span>
-                    <span v-if="k < steps.length - 1" class="h-[3px] flex-1" :class="steps[k + 1].ok || steps[k + 1].warn ? 'bg-[#43a047]' : 'bg-[#bdbdbd]'" />
+                    <span v-if="k < steps.length - 1" class="h-[3px] flex-1" :class="steps[k + 1].ok || steps[k + 1].warn ? 'bg-[var(--color-ok)]' : 'bg-[var(--color-muted)]'" />
                 </template>
             </div>
             <div class="mt-[4px] flex justify-between text-[10px] text-ink">
                 <span v-for="(st, k) in steps" :key="st.label" :class="{ 'font-bold': k === steps.length - 1 }">{{ st.label }}</span>
             </div>
         </div>
-        <div v-if="annulled" class="mt-[10px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
-        <div v-else-if="d.dian?.simulated" class="mt-[10px] flex items-center gap-[8px] rounded-[2px] border border-[#e6c200] bg-[#fff8e1] px-[14px] py-[8px] text-[12px] text-ink">
-            <Icon icon="triangle-exclamation" class="text-[#a86b00]" /> SIMULADO — no enviado a la DIAN. Este documento no existe ante la DIAN.
+        <div v-if="annulled" class="mt-[10px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
+        <div v-else-if="d.dian?.simulated" class="mt-[10px] flex items-center gap-[8px] rounded-[2px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] px-[14px] py-[8px] text-[12px] text-ink">
+            <Icon icon="triangle-exclamation" class="text-[var(--color-warn)]" /> SIMULADO — no enviado a la DIAN. Este documento no existe ante la DIAN.
         </div>
-        <div v-else-if="d.dian?.status === 'Accepted' && mailed" class="mt-[10px] flex items-center gap-[8px] rounded-[2px] border border-[#7cb342] bg-[#f1f8e9] px-[14px] py-[8px] text-[12px] text-ink">
-            <Icon icon="circle-check" class="text-[#43a047]" /> El documento electrónico fue aprobado por la DIAN y se envió con CUFE y QR a tu cliente de forma exitosa.
+        <div v-else-if="d.dian?.status === 'Accepted' && mailed" class="mt-[10px] flex items-center gap-[8px] rounded-[2px] border border-[var(--color-ok-line)] bg-[var(--color-ok-soft)] px-[14px] py-[8px] text-[12px] text-ink">
+            <Icon icon="circle-check" class="text-[var(--color-ok)]" /> El documento electrónico fue aprobado por la DIAN y se envió con CUFE y QR a tu cliente de forma exitosa.
         </div>
-        <div v-else-if="d.dian?.status === 'Accepted' && !mailed && d.mailable" class="mt-[10px] flex items-center gap-[8px] rounded-[2px] border border-[#f7941d] bg-[#fff6ea] px-[14px] py-[8px] text-[12px] text-ink">
-            <Icon icon="triangle-exclamation" class="text-[#f7941d]" /> El documento fue aprobado por la DIAN y está pendiente por enviar a tu cliente.
+        <div v-else-if="d.dian?.status === 'Accepted' && !mailed && d.mailable" class="mt-[10px] flex items-center gap-[8px] rounded-[2px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] px-[14px] py-[8px] text-[12px] text-ink">
+            <Icon icon="triangle-exclamation" class="text-[var(--color-warn)]" /> El documento fue aprobado por la DIAN y está pendiente por enviar a tu cliente.
             <button type="button" class="text-primary hover:underline" @click="sendMail">Enviar por email</button>
         </div>
-        <div v-else-if="['Rejected', 'Draft'].includes(d.dian?.status)" class="mt-[10px] flex items-start gap-[12px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">
+        <div v-else-if="['Rejected', 'Draft'].includes(d.dian?.status)" class="mt-[10px] flex items-start gap-[12px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">
             <span class="flex-1">{{ d.dian.message || (d.dian.status === 'Rejected' ? 'El documento fue rechazado por la DIAN.' : 'El documento está pendiente de envío a la DIAN.') }}</span>
             <button type="button" class="s-btn s-btn-outline h-[28px] shrink-0 bg-white px-[12px] text-[12px] font-semibold" :disabled="resending" @click="resendDian"><Icon icon="paper-plane" class="mr-[6px]" />{{ resending ? 'Enviando…' : 'Reenviar a la DIAN' }}</button>
         </div>
-        <div v-if="error" class="mt-[10px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">{{ error }}</div>
+        <div v-if="error" class="mt-[10px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">{{ error }}</div>
 
         <div class="mt-[10px]"><DocumentSheet :doc="d" :company="company" :resolution="resolution" /></div>
 
         <template v-if="!classic && !quote && d.history?.length">
-            <div v-for="h in (allHistory ? d.history : d.history.slice(0, 1))" :key="h.at + h.to" class="mt-[4px] flex justify-between rounded-[4px] border border-[#999] bg-[#f5f5f5] px-[38px] py-[3px] text-[10px] text-ink">
-                <span><b>Documento <span class="text-[#1a237e]">enviado</span> a {{ h.name }} ({{ h.to }})</b></span><span>{{ h.at }}</span>
+            <div v-for="h in (allHistory ? d.history : d.history.slice(0, 1))" :key="h.at + h.to" class="mt-[4px] flex justify-between rounded-[4px] border border-[var(--color-line-strong)] bg-[var(--color-tint)] px-[38px] py-[3px] text-[10px] text-ink">
+                <span><b>Documento <span class="text-[var(--color-primary)]">enviado</span> a {{ h.name }} ({{ h.to }})</b></span><span>{{ h.at }}</span>
             </div>
             <button v-if="d.history.length > 1" type="button" class="ml-auto block pt-[4px] text-[12px] text-ink hover:underline" @click="allHistory = !allHistory">{{ allHistory ? 'Ver menos' : 'Ver más' }}</button>
         </template>
@@ -256,9 +256,9 @@ async function sendMail() {
                 <h2 class="text-[17px] font-semibold text-ink">Información General</h2>
                 <table class="mt-[16px] w-full border border-line text-[12px]">
                     <tr><th class="w-[220px] p-[14px] text-left font-semibold">Cliente</th><td class="p-[14px]"><Link v-if="d.contact_id" :href="`/terceros/${d.contact_id}/editar`" class="font-semibold text-primary underline">{{ d.contact?.name }}</Link></td></tr>
-                    <tr class="bg-[#f5f5f5]"><th class="p-[14px] text-left font-semibold">Contacto</th><td class="p-[14px]">{{ d.contact_person || d.contact?.name }}</td></tr>
+                    <tr class="bg-[var(--color-tint)]"><th class="p-[14px] text-left font-semibold">Contacto</th><td class="p-[14px]">{{ d.contact_person || d.contact?.name }}</td></tr>
                     <tr><th class="p-[14px] text-left font-semibold">Factura relacionada</th><td class="p-[14px]"><Link v-if="d.invoice_link" :href="d.invoice_link.url" class="font-semibold text-primary underline">{{ d.invoice_link.name }}</Link></td></tr>
-                    <tr class="bg-[#f5f5f5]"><th class="p-[14px] text-left font-semibold">Remisión relacionada</th><td class="p-[14px]"><Link v-if="d.remission_link" :href="d.remission_link.url" class="font-semibold text-primary underline">{{ d.remission_link.name }}</Link></td></tr>
+                    <tr class="bg-[var(--color-tint)]"><th class="p-[14px] text-left font-semibold">Remisión relacionada</th><td class="p-[14px]"><Link v-if="d.remission_link" :href="d.remission_link.url" class="font-semibold text-primary underline">{{ d.remission_link.name }}</Link></td></tr>
                 </table>
             </section>
             <section class="rounded-[4px] bg-white p-[20px]">
@@ -273,7 +273,7 @@ async function sendMail() {
                 <h2 class="text-[17px] font-semibold text-ink">Historial de acciones</h2>
                 <div v-for="h in d.history" :key="h.at + h.to" class="mt-[16px] flex rounded-[4px] border border-line text-[12px]">
                     <span class="w-[130px] border-r border-line px-[16px] py-[14px] text-ink-soft">{{ h.at }}</span>
-                    <span class="px-[16px] py-[14px] font-semibold text-ink">{{ SHORT[d.type] }} {{ d.name }} <span class="text-[#1a237e]">enviada</span> a {{ h.name }} ({{ h.to }})</span>
+                    <span class="px-[16px] py-[14px] font-semibold text-ink">{{ SHORT[d.type] }} {{ d.name }} <span class="text-[var(--color-primary)]">enviada</span> a {{ h.name }} ({{ h.to }})</span>
                 </div>
                 <p v-if="!d.history?.length" class="mt-[16px] text-[12px] text-ink-soft">No hay acciones registradas.</p>
             </section>
@@ -282,7 +282,7 @@ async function sendMail() {
                     <h2 class="text-[17px] font-semibold text-ink">Información General</h2>
                     <table class="mt-[16px] w-full border border-line text-[12px]">
                         <tr><th class="w-[130px] p-[14px] text-left font-semibold">Cliente</th><td class="p-[14px]"><Link v-if="d.contact_id" :href="`/terceros/${d.contact_id}/editar`" class="font-semibold text-primary underline">{{ d.contact?.name }}</Link></td></tr>
-                        <tr class="bg-[#f5f5f5]"><th class="p-[14px] text-left font-semibold">Deuda Total cliente</th><td class="p-[14px]"><Link :href="`/reportes/cartera-detallada?tercero=${d.contact_id}`" class="font-semibold text-primary underline">{{ money(d.debt) }}</Link></td></tr>
+                        <tr class="bg-[var(--color-tint)]"><th class="p-[14px] text-left font-semibold">Deuda Total cliente</th><td class="p-[14px]"><Link :href="`/reportes/cartera-detallada?tercero=${d.contact_id}`" class="font-semibold text-primary underline">{{ money(d.debt) }}</Link></td></tr>
                         <tr><th class="p-[14px] text-left font-semibold">Comprobantes relacionados</th><td class="p-[14px]"><Link v-if="d.related_url" :href="d.related_url" class="font-semibold text-primary underline">{{ d.related }}</Link></td></tr>
                     </table>
                 </section>
@@ -314,19 +314,19 @@ async function sendMail() {
             <a v-if="d.dian?.xml" :href="`/documentos/${d.kind}/${d.id}/xml`" class="s-btn s-btn-outline"><Icon icon="file-code" /> XML</a>
             <button v-if="d.mailable && !annulled" type="button" class="s-btn s-btn-outline" @click="sendMail"><Icon icon="envelope" /> {{ ['sent', 'read', 'failed', 'failed_delivery'].includes(d.mail_status) ? 'Reenviar correo' : 'Enviar por correo' }}</button>
             <button v-if="d.favorite !== null" type="button" class="s-btn s-btn-outline" :title="d.favorite ? 'Quitar de favoritos' : 'Marcar como favorito para copiarlo después'" @click="router.post(`/documentos/${d.kind}/${d.id}/favorito`, {}, { preserveScroll: true, preserveState: false })">
-                <Icon icon="circle-check" :class="d.favorite && 'text-[#f5a623]'" /> {{ d.favorite ? 'Favorito' : 'Marcar favorito' }}
+                <Icon icon="circle-check" :class="d.favorite && 'text-[var(--color-warn)]'" /> {{ d.favorite ? 'Favorito' : 'Marcar favorito' }}
             </button>
             <Link v-if="d.copy_url" :href="d.copy_url" class="s-btn s-btn-outline"><Icon icon="file-lines" /> Copiar</Link>
             <template v-if="!d.blocker">
                 <Link v-if="d.editable" :href="`/documentos/${d.kind}/${d.id}/editar`" class="s-btn s-btn-outline"><Icon icon="pen" /> Editar</Link>
-                <button type="button" class="s-btn s-btn-outline text-[#c62828]" @click="annul"><Icon icon="ban" /> Anular</button>
+                <button type="button" class="s-btn s-btn-outline text-[var(--color-danger)]" @click="annul"><Icon icon="ban" /> Anular</button>
             </template>
         </template>
     </PageHeader>
 
-    <div v-if="annulled" class="mt-[14px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
-    <div v-else-if="d.blocker && d.source === 'erp'" class="mt-[14px] rounded-[2px] border border-[#ffcc80] bg-[#fff8e1] px-4 py-2 text-[12px] text-[#8d6e00]">{{ d.blocker }}</div>
-    <div v-if="error" class="mt-[14px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">{{ error }}</div>
+    <div v-if="annulled" class="mt-[14px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
+    <div v-else-if="d.blocker && d.source === 'erp'" class="mt-[14px] rounded-[2px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] px-4 py-2 text-[12px] text-[var(--color-warn)]">{{ d.blocker }}</div>
+    <div v-if="error" class="mt-[14px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">{{ error }}</div>
 
     <section class="s-card mt-[14px] grid grid-cols-2 gap-x-8 gap-y-1 p-4 text-[12px] md:grid-cols-3">
         <p><b>Fecha:</b> {{ d.date }}</p>
@@ -420,6 +420,6 @@ async function sendMail() {
 </template>
 
 <style scoped>
-.icon-btn { display: inline-flex; height: 34px; width: 34px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid #d5dbe3; background: #fff; color: #0b4f8a; font-size: 14px; }
-.icon-btn:hover { background: #f0f9ff; }
+.icon-btn { display: inline-flex; height: 34px; width: 34px; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid var(--color-line-strong); background: var(--color-raised); color: var(--color-primary); font-size: 14px; }
+.icon-btn:hover { background: var(--color-primary-soft); }
 </style>

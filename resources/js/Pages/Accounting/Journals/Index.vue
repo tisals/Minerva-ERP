@@ -35,7 +35,7 @@ const open = (e) => router.visit(`/documentos/comprobantes/${e.id}`);
                     <tr><th>Fecha</th><th>Comprobante</th><th>Tipo</th><th>Tercero</th><th>Observaciones</th><th class="text-right">Débitos</th><th class="text-right">Créditos</th><th>Estado</th></tr>
                 </thead>
                 <tbody>
-                    <tr v-for="e in entries.data" :key="e.id" class="cursor-pointer hover:bg-[#f5f9fc]" :class="{ 'text-muted': e.annulled }" @click="open(e)">
+                    <tr v-for="e in entries.data" :key="e.id" class="cursor-pointer hover:bg-[var(--color-tint)]" :class="{ 'text-muted': e.annulled }" @click="open(e)">
                         <td class="whitespace-nowrap">{{ e.date }}</td>
                         <td class="whitespace-nowrap"><Link :href="`/documentos/comprobantes/${e.id}`" class="text-primary" @click.stop>{{ e.name }}</Link></td>
                         <td class="max-w-[180px] truncate">{{ e.type }}</td>
@@ -43,7 +43,7 @@ const open = (e) => router.visit(`/documentos/comprobantes/${e.id}`);
                         <td class="max-w-[300px] truncate" :title="e.observations">{{ e.observations }}</td>
                         <td class="text-right">{{ money(e.debit) }}</td>
                         <td class="text-right" :class="{ 'text-danger': !e.annulled && Math.abs(e.debit - e.credit) > 0.5 }">{{ money(e.credit) }}</td>
-                        <td><span v-if="e.annulled" class="rounded-[10px] bg-[#ec407a] px-[8px] py-[1px] text-[10px] font-semibold text-white">Anulado</span><span v-else class="text-[11px] text-[#43a047]">Contabilizado</span></td>
+                        <td><span v-if="e.annulled" class="rounded-[10px] bg-[var(--color-danger)] px-[8px] py-[1px] text-[10px] font-semibold text-[var(--color-on-danger)]">Anulado</span><span v-else class="text-[11px] text-[var(--color-ok)]">Contabilizado</span></td>
                     </tr>
                 </tbody>
             </table>

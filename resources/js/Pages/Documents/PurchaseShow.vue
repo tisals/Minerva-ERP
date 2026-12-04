@@ -42,23 +42,23 @@ function upload(e) {
             <div class="relative">
                 <button type="button" class="s-btn s-btn-outline h-[30px] px-[12px] text-[12px] font-semibold" @click="menu = !menu">Más <Icon icon="caret-down" class="ml-[6px]" /></button>
                 <div v-if="menu" class="absolute left-0 top-[34px] z-20 min-w-[210px] rounded-[4px] border border-line bg-white py-[4px] text-[13px] shadow-lg">
-                    <Link v-if="d.editable && !d.blocker && !annulled" :href="`/documentos/${d.kind}/${d.id}/editar`" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Editar</Link>
-                    <Link v-if="d.copy_url" :href="d.copy_url" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Copiar</Link>
-                    <button v-if="!d.blocker && !annulled" type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff]" @click="annul">Anular</button>
-                    <button type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[#f0f9ff]" @click="showLedger = !showLedger; menu = false">{{ showLedger ? 'Ocultar contabilización' : 'Ver contabilización' }}</button>
-                    <a v-if="d.dian?.xml" :href="`/documentos/${d.kind}/${d.id}/xml`" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Descargar XML</a>
-                    <a v-if="d.dian?.response" :href="`/documentos/${d.kind}/${d.id}/xml?tipo=respuesta`" class="block px-[14px] py-[7px] hover:bg-[#f0f9ff]">Respuesta DIAN</a>
+                    <Link v-if="d.editable && !d.blocker && !annulled" :href="`/documentos/${d.kind}/${d.id}/editar`" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Editar</Link>
+                    <Link v-if="d.copy_url" :href="d.copy_url" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Copiar</Link>
+                    <button v-if="!d.blocker && !annulled" type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)]" @click="annul">Anular</button>
+                    <button type="button" class="block w-full px-[14px] py-[7px] text-left hover:bg-[var(--color-primary-soft)]" @click="showLedger = !showLedger; menu = false">{{ showLedger ? 'Ocultar contabilización' : 'Ver contabilización' }}</button>
+                    <a v-if="d.dian?.xml" :href="`/documentos/${d.kind}/${d.id}/xml`" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Descargar XML</a>
+                    <a v-if="d.dian?.response" :href="`/documentos/${d.kind}/${d.id}/xml?tipo=respuesta`" class="block px-[14px] py-[7px] hover:bg-[var(--color-primary-soft)]">Respuesta DIAN</a>
                 </div>
             </div>
         </div>
 
-        <div v-if="annulled" class="mt-[12px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
-        <div v-else-if="d.blocker && d.source === 'erp'" class="mt-[12px] rounded-[2px] border border-[#ffcc80] bg-[#fff8e1] px-4 py-2 text-[12px] text-[#8d6e00]">{{ d.blocker }}</div>
-        <div v-if="d.dian && d.dian.status !== 'Accepted'" class="mt-[12px] rounded-[2px] border border-[#ffcc80] bg-[#fff8e1] px-4 py-2 text-[12px] text-[#8d6e00]">{{ d.dian.message || (d.type === 'NA' ? 'La nota de ajuste está pendiente de aprobación de la DIAN.' : 'El documento soporte está pendiente de aprobación de la DIAN.') }}</div>
-        <div v-if="error" class="mt-[12px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">{{ error }}</div>
+        <div v-if="annulled" class="mt-[12px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
+        <div v-else-if="d.blocker && d.source === 'erp'" class="mt-[12px] rounded-[2px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] px-4 py-2 text-[12px] text-[var(--color-warn)]">{{ d.blocker }}</div>
+        <div v-if="d.dian && d.dian.status !== 'Accepted'" class="mt-[12px] rounded-[2px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] px-4 py-2 text-[12px] text-[var(--color-warn)]">{{ d.dian.message || (d.type === 'NA' ? 'La nota de ajuste está pendiente de aprobación de la DIAN.' : 'El documento soporte está pendiente de aprobación de la DIAN.') }}</div>
+        <div v-if="error" class="mt-[12px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">{{ error }}</div>
 
         <div class="mt-[14px] rounded-[4px] bg-white p-[10px]">
-            <div class="border border-[#e0e0e0]"><PurchaseSheet :doc="d" :company="company" /></div>
+            <div class="border border-[var(--color-line)]"><PurchaseSheet :doc="d" :company="company" /></div>
         </div>
 
         <section v-if="showLedger" class="s-card mt-[14px]">

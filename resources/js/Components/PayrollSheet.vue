@@ -5,7 +5,7 @@ const money = (v) => Number(v || 0).toLocaleString('es-CO', { minimumFractionDig
 </script>
 
 <template>
-    <article class="mx-auto mt-[12px] max-w-[760px] bg-white p-[28px] text-[12px] text-[#333] shadow print:shadow-none">
+    <article class="paper mx-auto mt-[12px] max-w-[760px] bg-[var(--color-raised)] p-[28px] text-[12px] text-[var(--color-ink-soft)] shadow print:shadow-none">
         <header class="flex items-start justify-between gap-[20px]">
             <div class="flex items-center gap-[12px]">
                 <img v-if="company.logo" :src="company.logo" alt="" class="max-h-[60px] max-w-[120px]" />
@@ -18,19 +18,19 @@ const money = (v) => Number(v || 0).toLocaleString('es-CO', { minimumFractionDig
                 <p v-if="doc.note">Tipo de nota: {{ doc.note }} · Predecesor: {{ doc.predecessor }}</p>
             </div>
         </header>
-        <table class="mt-[18px] w-full border border-[#ccc]">
+        <table class="mt-[18px] w-full border border-[var(--color-line-strong)]">
             <tbody>
-                <tr><td class="w-[140px] bg-[#f4f4f4] px-[8px] py-[4px] font-semibold">Empleado</td><td class="px-[8px]">{{ doc.employee }}</td><td class="w-[120px] bg-[#f4f4f4] px-[8px] font-semibold">Identificación</td><td class="px-[8px]">{{ doc.identification }}</td></tr>
-                <tr><td class="bg-[#f4f4f4] px-[8px] py-[4px] font-semibold">Contrato</td><td class="px-[8px]">{{ doc.contract }}</td><td class="bg-[#f4f4f4] px-[8px] font-semibold">Días trabajados</td><td class="px-[8px]">{{ doc.worked_days }}</td></tr>
-                <tr><td class="bg-[#f4f4f4] px-[8px] py-[4px] font-semibold">Sueldo</td><td class="px-[8px]">{{ money(doc.salary) }}</td><td class="bg-[#f4f4f4] px-[8px] font-semibold">Estado DIAN</td><td class="px-[8px]">{{ doc.status }}</td></tr>
+                <tr><td class="w-[140px] bg-[var(--color-tint)] px-[8px] py-[4px] font-semibold">Empleado</td><td class="px-[8px]">{{ doc.employee }}</td><td class="w-[120px] bg-[var(--color-tint)] px-[8px] font-semibold">Identificación</td><td class="px-[8px]">{{ doc.identification }}</td></tr>
+                <tr><td class="bg-[var(--color-tint)] px-[8px] py-[4px] font-semibold">Contrato</td><td class="px-[8px]">{{ doc.contract }}</td><td class="bg-[var(--color-tint)] px-[8px] font-semibold">Días trabajados</td><td class="px-[8px]">{{ doc.worked_days }}</td></tr>
+                <tr><td class="bg-[var(--color-tint)] px-[8px] py-[4px] font-semibold">Sueldo</td><td class="px-[8px]">{{ money(doc.salary) }}</td><td class="bg-[var(--color-tint)] px-[8px] font-semibold">Estado DIAN</td><td class="px-[8px]">{{ doc.status }}</td></tr>
             </tbody>
         </table>
         <div class="mt-[16px] grid grid-cols-2 gap-[16px]">
-            <table v-for="[title, rows, total] in [['Devengados', doc.earning_items, doc.earnings], ['Deducciones', doc.deduction_items, doc.deductions]]" :key="title" class="w-full self-start border border-[#ccc]">
-                <thead><tr class="bg-[#f4f4f4]"><th class="px-[8px] py-[4px] text-left">{{ title }}</th><th class="px-[8px] text-right">Cant.</th><th class="px-[8px] text-right">Valor</th></tr></thead>
+            <table v-for="[title, rows, total] in [['Devengados', doc.earning_items, doc.earnings], ['Deducciones', doc.deduction_items, doc.deductions]]" :key="title" class="w-full self-start border border-[var(--color-line-strong)]">
+                <thead><tr class="bg-[var(--color-tint)]"><th class="px-[8px] py-[4px] text-left">{{ title }}</th><th class="px-[8px] text-right">Cant.</th><th class="px-[8px] text-right">Valor</th></tr></thead>
                 <tbody>
-                    <tr v-for="r in rows" :key="r.label" class="border-t border-[#eee]"><td class="px-[8px] py-[3px]">{{ r.label }}</td><td class="px-[8px] text-right">{{ r.quantity || '' }}</td><td class="px-[8px] text-right">{{ money(r.value) }}</td></tr>
-                    <tr class="border-t border-[#ccc] font-bold"><td class="px-[8px] py-[4px]">Total</td><td></td><td class="px-[8px] text-right">{{ money(total) }}</td></tr>
+                    <tr v-for="r in rows" :key="r.label" class="border-t border-[var(--color-line)]"><td class="px-[8px] py-[3px]">{{ r.label }}</td><td class="px-[8px] text-right">{{ r.quantity || '' }}</td><td class="px-[8px] text-right">{{ money(r.value) }}</td></tr>
+                    <tr class="border-t border-[var(--color-line-strong)] font-bold"><td class="px-[8px] py-[4px]">Total</td><td></td><td class="px-[8px] text-right">{{ money(total) }}</td></tr>
                 </tbody>
             </table>
         </div>
