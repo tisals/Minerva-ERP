@@ -23,6 +23,7 @@ final class SiigoStaging
         string $sourceFile,
         int $sourceRow,
         CanonicalRecord $record,
+        array $raw = [],
     ): void {
         SiigoStagingRecord::withoutGlobalScopes()->create([
             'company_id' => $companyId,
@@ -32,7 +33,7 @@ final class SiigoStaging
             'source_row' => $sourceRow,
             'natural_key' => $record->naturalKey,
             'status' => 'ok',
-            'raw' => [],
+            'raw' => $raw,
             'normalized' => $record->data,
             'errors' => null,
         ]);

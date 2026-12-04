@@ -131,7 +131,7 @@ class SiigoMigrate extends Command
                 $issues[] = "columna no reconocida: {$unmapped}";
             }
 
-            [$rows, $accepted, $rejected, $reasons] = $this->ingest($file->path, $file->name, $columnProfile, $normalizer, $staging, (int) $companyId, (int) $run->id);
+            [$rows, $accepted, $rejected, $reasons] = $this->ingest($file->path, $file->name, $entity, $columnProfile, $normalizer, $staging, (int) $companyId, (int) $run->id);
 
             $reportFiles[] = SiigoMigrationReport::fileRow($file->name, $file->sha256, $rows, $accepted, $rejected, $reasons, $issues);
             $manifest[count($manifest) - 1]['rows'] = $rows;
@@ -179,7 +179,7 @@ class SiigoMigrate extends Command
      *
      * @return array{0:int,1:int,2:int,3:array<string,int>} filas, aceptadas, descartadas, motivos
      */
-    private function ingest(string $path, string $name, $profile, $normalizer, SiigoStaging $staging, int $companyId, int $runId): array
+    private function ingest(string $path, string $name, string $entity, $profile, $normalizer, SiigoStaging $staging, int $companyId, int $runId): array
     {
         $rows = $this->readRows($path);
         $accepted = 0;
@@ -194,13 +194,13 @@ class SiigoMigrate extends Command
             $record = $normalizer->normalize($raw, $profile);
 
             if ($record->isValid()) {
-                $staging->pushAccepted($companyId, $runId, 'ledger', $name, $index + 1, $record);
+                $staging->pushAccepted($companyId, $runId, $entity, $name, $index + 1, $record, $this->safeRaw($raw));
                 $accepted++;
 
                 continue;
             }
 
-            $staging->pushRejected($companyId, $runId, 'ledger', $name, $index + 1, $this->safeRaw($raw), $record->errors);
+            $staging->pushRejected($companyId, $runId, $entity, $name, $index + 1, $this->safeRaw($raw), $record->errors);
             $rejected++;
             foreach ($record->errors as $error) {
                 $rule = $error['rule'] ?? 'desconocido';
