@@ -89,11 +89,24 @@ Los tres primeros **completados y verificados**; el 4º cerrado en la capa visua
 ## Estado final verificado
 | Comprobación | Resultado |
 |---|---|
-| Suite completa | **3 fallan (preexistentes), 41 pasan** (204 assertions), 16,8 min |
+| Suite completa | **3 fallan (preexistentes), 41 pasan** (204 assertions), 20 min |
 | `ApiAccessControlTest` | **2/2 GREEN** (RED antes del fix) |
-| Fallos preexistentes | `ComplianceTest > compliance page renders` (finder de Inertia no resuelve `Accounting/Compliance`) y `DianDocumentMapperTest` ×2 (tests Unit que crean tablas sin `RefreshDatabase`: chocan con el esquema de la suite Feature) |
-| Imagen | `nubicta-app:dev` 1.91 GB, build EXIT=0, export 38 s con caché |
+| Fallos preexistentes | `ComplianceTest > compliance page renders` (Inertia busca las paginas en `resources/js/pages` en minuscula y el repo las tiene en `Pages`; falta `config/inertia.php`) y `DianDocumentMapperTest` ×2 (el `setUp()` hace `Schema::create('document_types')` sobre una tabla que `RefreshDatabase` ya creo) |
+| Auditoria de contraste | 15 rutas × 2 temas, **sin casos por debajo de 3:1** |
+| Imagen | `nubicta-app:dev`, build EXIT=0 |
 | Contenedores | `app` healthy, `worker` (Horizon), `scheduler`, `mariadb-test` healthy |
+| Git | rama `feat/minerva-branding`, 5 commits, arbol limpio, **sin push** |
+
+## Historial de commits (rama `feat/minerva-branding`)
+| Commit | Alcance |
+|---|---|
+| `0979988` | `chore(docker)`: stack local + suite aislada (Dockerfile, compose, .dockerignore, phpunit.xml, tests/TestCase.php) |
+| `c6aa879` | `fix(security)`: P1 `trustProxies` + P2 `company_id` + test + `docs/patches-seguridad.md` |
+| `4dcbf8f` | `feat(theme)`: tokens, tema claro/oscuro, `.paper`, migracion de 650 hex, 404 con tema |
+| `2644e16` | `feat(brand)`: rebranding a "Minerva - ERP" (isotipo, favicon, PWA, `APP_NAME`, 404 en espanol) |
+| `b8401f8` | `fix(theme)`: contraste de `.doc-link` y `.doc-btn-green` |
+
+Al partir en commits hubo que reconstruir versiones intermedias de 6 archivos que se pisan entre commits (`.env.example`, `resources/js/app.js`, `resources/views/app.blade.php`, `resources/js/Pages/Auth/Login.vue`, `resources/js/Pages/Auth/Password.vue`, `resources/css/app.css`). **La version final se recupero de la imagen** (`docker cp nubicta-app-dev:/var/www/html/...`), no de memoria: al reescribir `Login.vue` a mano se rompio el toggle de mostrar contrasena. La prueba de que el split no cambio el producto es que el bundle recompilado tiene **el mismo hash** (`app-Bq18-lho.js`) antes y despues.
 
 ## Files Created
 - `memory.md`, `AGENTS.md` (modificado), `docs/patches-seguridad.md` (nuevo)
