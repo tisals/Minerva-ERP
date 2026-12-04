@@ -15,6 +15,7 @@ use App\Models\Seller;
 use App\Models\Tax;
 use App\Models\User;
 use App\Models\Warehouse;
+use App\Support\CurrentCompany;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -72,7 +73,10 @@ class CatalogController extends ApiBaseController
 
     public function users(): JsonResponse
     {
-        return response()->json(['data' => User::query()->where('active', true)->orderBy('name')->get()
+        // User no usa el trait BelongsToCompany (no tiene scope global), asi que
+        // el filtro por empresa va explicito: sin el, la API devuelve el
+        // directorio de usuarios de TODAS las empresas de la instalacion.
+        return response()->json(['data' => User::query()->where('company_id', CurrentCompany::id())->where('active', true)->orderBy('name')->get()
             ->map(fn ($u) => ['id' => $u->id, 'nombre' => $u->name, 'identificacion' => $u->identification, 'correo' => $u->email, 'vendedor' => (bool) $u->is_seller])->values()]);
     }
 
