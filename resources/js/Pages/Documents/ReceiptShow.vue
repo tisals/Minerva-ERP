@@ -37,12 +37,12 @@ async function sendMail() {
 
 <template>
     <Head :title="d.name" />
-    <div class="-mx-3 md:-mx-[22px] flex items-center justify-between bg-primary px-[16px] py-[14px] text-white">
+    <div class="-mx-3 md:-mx-[22px] flex items-center justify-between bg-primary px-[16px] py-[14px] text-[var(--color-on-primary)]">
         <h1 class="text-[15px] font-semibold">{{ d.type === 'RC' ? 'Recibo de caja' : 'Recibo de pago' }} : {{ d.name }}</h1>
         <Link :href="back" class="text-[15px]" title="Cerrar"><Icon icon="xmark" /></Link>
     </div>
 
-    <div v-if="error" class="mt-[14px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">{{ error }}</div>
+    <div v-if="error" class="mt-[14px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">{{ error }}</div>
 
     <section class="s-card mt-[14px] pb-[30px]">
         <div class="flex items-center justify-between border-b border-line px-[16px] py-[14px]">
@@ -53,10 +53,10 @@ async function sendMail() {
                     <button type="button" class="s-btn s-btn-outline" @click="more = !more">Más <Icon icon="caret-down" /></button>
                     <div v-if="more" class="absolute left-0 top-[calc(100%+4px)] z-20 w-[170px] rounded-[4px] bg-white py-[6px] text-[13px] shadow-[0_2px_10px_#0003]">
                         <template v-if="!d.blocker">
-                            <button type="button" class="block w-full px-[14px] py-[6px] text-left hover:bg-[#f4f5f7]" @click="annul">Anular</button>
-                            <button type="button" class="block w-full px-[14px] py-[6px] text-left hover:bg-[#f4f5f7]" @click="remove">Eliminar</button>
+                            <button type="button" class="block w-full px-[14px] py-[6px] text-left hover:bg-[var(--color-tint)]" @click="annul">Anular</button>
+                            <button type="button" class="block w-full px-[14px] py-[6px] text-left hover:bg-[var(--color-tint)]" @click="remove">Eliminar</button>
                         </template>
-                        <button type="button" class="block w-full px-[14px] py-[6px] text-left hover:bg-[#f4f5f7]" @click="ledgerOpen = true; more = false">Ver contabilización</button>
+                        <button type="button" class="block w-full px-[14px] py-[6px] text-left hover:bg-[var(--color-tint)]" @click="ledgerOpen = true; more = false">Ver contabilización</button>
                     </div>
                 </div>
             </div>
@@ -66,9 +66,9 @@ async function sendMail() {
         </div>
 
         <p v-if="d.blocker && d.source !== 'erp'" class="mx-auto mt-[14px] w-[590px] text-[12px] text-muted">{{ d.blocker }}</p>
-        <div class="mx-auto mt-[30px] w-[590px] rounded-[4px] bg-[#f4f5f7] px-[20px] py-[10px] text-[11px]">
+        <div class="mx-auto mt-[30px] w-[590px] rounded-[4px] bg-[var(--color-tint)] px-[20px] py-[10px] text-[11px]">
             <b>Creado:</b>&nbsp; {{ d.created }}
-            <span v-if="annulled" class="ml-[10px] text-[#c62828]"><b>Anulado:</b> {{ d.annulled_at }}</span>
+            <span v-if="annulled" class="ml-[10px] text-[var(--color-danger)]"><b>Anulado:</b> {{ d.annulled_at }}</span>
             <p v-if="d.attachments?.length" class="mt-[4px]"><b>Archivos adjuntos:</b>
                 <a v-for="a in d.attachments" :key="a.id" :href="a.url" class="ml-[8px] text-primary hover:underline"><Icon icon="paperclip" /> {{ a.name }}</a></p>
         </div>

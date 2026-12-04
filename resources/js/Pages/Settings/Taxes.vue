@@ -54,16 +54,16 @@ if (tab.value === 'autoretenciones' && !rows().length) add();
     <Head title="Impuestos" />
     <div class="flex items-center gap-[14px] pt-[20px]">
         <h1 class="doc-title text-[20px]">Impuestos</h1>
-        <a href="/ayuda#impuestos" target="_blank" class="rounded-[2px] border border-[#ccc] bg-white px-[8px] py-[1px] text-[10px] text-primary">Ver tutoriales <Icon icon="caret-down" /></a>
+        <a href="/ayuda#impuestos" target="_blank" class="rounded-[2px] border border-[var(--color-line-strong)] bg-white px-[8px] py-[1px] text-[10px] text-primary">Ver tutoriales <Icon icon="caret-down" /></a>
     </div>
     <nav class="mt-[24px] flex gap-[2px] text-[12px]">
         <button v-for="[k, l] in [['impuestos', 'Impuestos'], ['autoretenciones', 'Autoretenciones']]" :key="k" type="button" class="rounded-t-[3px] border border-b-0 px-[16px] py-[8px]"
-            :class="tab === k ? 'border-[#ddd] bg-white' : 'border-transparent'" @click="show(k)">{{ l }}</button>
+            :class="tab === k ? 'border-[var(--color-line)] bg-white' : 'border-transparent'" @click="show(k)">{{ l }}</button>
     </nav>
-    <section class="border border-[#ddd] bg-white pb-[16px] text-[11px] text-[#333]">
+    <section class="border border-[var(--color-line)] bg-white pb-[16px] text-[11px] text-[var(--color-ink-soft)]">
         <div class="s-table-wrap">
             <table class="w-full border-collapse">
-                <thead class="bg-[#f4f4f4] text-[13px] text-[#4a6b8a]">
+                <thead class="bg-[var(--color-tint)] text-[13px] text-[var(--color-primary)]">
                     <tr v-if="tab === 'impuestos'">
                         <th class="w-[34px] py-[6px] font-normal">En uso</th><th class="w-[50px] text-left font-normal">Código</th><th class="w-[150px] font-normal">Nombre</th><th class="w-[130px] font-normal">Tipo de impuesto</th>
                         <th class="w-[40px] font-normal">Por valor</th><th class="w-[70px] font-normal">Tarifa</th>
@@ -76,7 +76,7 @@ if (tab.value === 'autoretenciones' && !rows().length) add();
                 </thead>
                 <tbody>
                     <template v-for="t in [...rows(), ...(editing === 'new' ? [form] : [])]" :key="t.id ?? 'new'">
-                        <tr v-if="editing === (t.id ?? 'new')" class="bg-[#eef2f6] align-top">
+                        <tr v-if="editing === (t.id ?? 'new')" class="bg-[var(--color-line)] align-top">
                             <td class="px-[6px] py-[6px] text-center"><input v-model="form.active" type="checkbox" /></td>
                             <td class="py-[6px]"><input v-model.number="form.code" type="number" class="doc-input" :class="{ 'is-invalid': errors.code }" /><p v-if="errors.code" class="text-[9px] text-danger">{{ errors.code }}</p></td>
                             <td class="py-[6px]"><input v-model="form.name" class="doc-input" :class="{ 'is-invalid': errors.name }" /><p v-if="errors.name" class="text-[9px] text-danger">{{ errors.name }}</p></td>
@@ -96,7 +96,7 @@ if (tab.value === 'autoretenciones' && !rows().length) add();
                                 <button type="button" title="Deshacer" @click="undo"><Icon icon="rotate-left" /></button>
                             </td>
                         </tr>
-                        <tr v-else class="cursor-pointer align-top hover:bg-[#f2f2f2]" @click="edit(t)">
+                        <tr v-else class="cursor-pointer align-top hover:bg-[var(--color-tint)]" @click="edit(t)">
                             <td class="px-[6px] py-[6px] text-center"><input type="checkbox" :checked="t.active" disabled /></td>
                             <td class="py-[6px]">{{ t.code }}</td>
                             <td class="py-[6px]">{{ t.name }}</td>

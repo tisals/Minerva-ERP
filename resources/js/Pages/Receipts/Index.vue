@@ -47,14 +47,14 @@ function send() {
             <div class="relative" @click.stop>
                 <button type="button" class="s-btn s-btn-outline" @click="menu = menu === 'rep' ? null : 'rep'">Ver reportes <Icon icon="caret-down" /></button>
                 <div v-if="menu === 'rep'" class="absolute right-0 top-[40px] z-30 w-[280px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                    <Link v-for="[l, u] in REPORTS" :key="l" :href="u" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[#f0f9ff]">{{ l }}</Link>
+                    <Link v-for="[l, u] in REPORTS" :key="l" :href="u" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]">{{ l }}</Link>
                 </div>
             </div>
             <div class="relative inline-flex" @click.stop>
                 <Link :href="rc ? '/ventas/recibos/crear' : '/compras/egresos/crear'" class="s-btn s-btn-primary rounded-r-none">{{ rc ? 'Crear Recibo de caja' : 'Crear Recibo de pago' }}</Link>
                 <button type="button" class="s-btn s-btn-primary rounded-l-none border-l border-white/40 px-[12px]" aria-label="Más opciones" @click="menu = menu === 'crear' ? null : 'crear'"><Icon icon="caret-down" /></button>
                 <div v-if="menu === 'crear'" class="absolute right-0 top-[40px] z-30 w-[230px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                    <Link href="/contabilidad/ajustes-cartera/crear" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[#f0f9ff]">Ajuste de cartera / proveedores</Link>
+                    <Link href="/contabilidad/ajustes-cartera/crear" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]">Ajuste de cartera / proveedores</Link>
                 </div>
             </div>
         </ListFilters>
@@ -79,7 +79,7 @@ function send() {
                                     <button type="button" class="s-btn s-btn-outline h-[28px] flex-1 rounded-r-none text-[12px]" @click="openSend(r)">Enviar por correo</button>
                                     <button type="button" class="s-btn s-btn-outline h-[28px] rounded-l-none border-l-0 px-2" @click="menu = menu === r.id ? null : r.id"><Icon icon="caret-down" /></button>
                                 </template>
-                                <a :href="docUrl(r)" target="_blank" rel="noopener" class="block px-3 py-2 text-[13px] hover:bg-[#f5f6f7]">Ver documento</a>
+                                <a :href="docUrl(r)" target="_blank" rel="noopener" class="block px-3 py-2 text-[13px] hover:bg-[var(--color-tint)]">Ver documento</a>
                             </RowMenu>
                             <a v-else :href="docUrl(r)" target="_blank" rel="noopener" class="s-btn s-btn-outline h-[28px] w-full text-[12px]">Ver documento</a>
                         </td>

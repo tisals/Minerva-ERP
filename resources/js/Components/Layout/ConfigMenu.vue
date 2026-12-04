@@ -29,7 +29,7 @@ function pick(c) {
                 <ul class="w-full px-[12px] py-[12px] md:w-[262px] md:shrink-0 md:border-r md:border-line md:px-[16px] md:py-[18px]">
                     <li v-for="c in categories" :key="c">
                         <button type="button" class="flex w-full items-center justify-between rounded-[6px] px-[14px] py-[13px] text-left text-[14px]"
-                            :class="c === active ? 'bg-primary-light text-primary' : 'text-ink-soft hover:bg-[#f5f7f9]'" @mouseenter="wide() && (active = c)" @click="pick(c)">
+                            :class="c === active ? 'bg-primary-light text-primary' : 'text-ink-soft hover:bg-[var(--color-tint)]'" @mouseenter="wide() && (active = c)" @click="pick(c)">
                             {{ c }} <Icon icon="chevron-right" class="text-[11px] transition-transform md:rotate-0" :class="opened === c && 'rotate-90'" />
                         </button>
                         <div v-if="opened === c" class="px-[14px] pb-[8px] pt-[6px] md:hidden">

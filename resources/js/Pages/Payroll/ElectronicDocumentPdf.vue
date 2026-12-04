@@ -7,5 +7,5 @@ defineProps({ doc: Object, company: Object });
 </script>
 
 <template>
-    <PayrollSheet :doc="doc" :company="company" class="!mt-0 !shadow-none" />
+    <PayrollSheet :doc="doc" :company="company" class="paper !mt-0 !shadow-none" />
 </template>

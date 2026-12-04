@@ -42,7 +42,7 @@ const send = () => upload.post('/productos/importar', { forceFormData: true });
         <p class="mt-[4px] text-muted">Máximo 500 registros por archivo</p>
         <form class="mt-[14px]" @submit.prevent="send">
             <label class="flex cursor-pointer flex-col items-center justify-center rounded-[6px] border-2 border-dashed py-[28px]"
-                :class="dragging ? 'border-primary bg-[#f0f9ff]' : 'border-line'"
+                :class="dragging ? 'border-primary bg-[var(--color-primary-soft)]' : 'border-line'"
                 @dragover.prevent="dragging = true" @dragleave="dragging = false" @drop.prevent="pick($event.dataTransfer.files[0])">
                 <Icon icon="cloud-arrow-up" class="text-[26px] text-primary" />
                 <span class="mt-[8px]"><span class="text-primary underline">Selecciona un archivo</span> o arrastra aquí el archivo .XLSX - Máx. 1 MB</span>

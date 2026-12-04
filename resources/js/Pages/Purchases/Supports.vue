@@ -47,7 +47,7 @@ const cell = (c) => (c && typeof c === 'object' ? c : { text: c ?? '' });
     <PageHeader title="Compras y gastos" :tabs="tabs" active="Soporte por legalizar" />
 
     <h2 class="mt-[14px] text-[26px] text-primary">Soporte de compras o gastos por legalizar</h2>
-    <label class="mt-[12px] inline-flex h-[34px] cursor-pointer items-center rounded-[2px] bg-[#6abf40] px-[12px] text-[13px] font-semibold text-white" :class="{ 'opacity-60': busy }">
+    <label class="mt-[12px] inline-flex h-[34px] cursor-pointer items-center rounded-[2px] bg-[var(--color-ok)] px-[12px] text-[13px] font-semibold text-[var(--color-on-ok)]" :class="{ 'opacity-60': busy }">
         Importar nuevo documento
         <input type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.xml,.zip" :disabled="busy" @change="upload($event.target.files[0]); $event.target.value = ''" />
     </label>
@@ -55,32 +55,32 @@ const cell = (c) => (c && typeof c === 'object' ? c : { text: c ?? '' });
     <button type="button" class="mt-[10px] flex items-center gap-[4px] text-[12px] text-ink" @click="criteria = !criteria">
         <Icon :icon="criteria ? 'chevron-up' : 'chevron-down'" class="text-primary" /> {{ criteria ? 'Ocultar criterios de búsqueda' : 'Mostrar criterios de búsqueda' }}
     </button>
-    <form v-if="criteria" class="mt-[4px] rounded-[2px] border border-line bg-[#f5f7f8] px-[20px] py-[16px] text-[12px] text-ink" @submit.prevent="buscar">
+    <form v-if="criteria" class="mt-[4px] rounded-[2px] border border-line bg-[var(--color-line)] px-[20px] py-[16px] text-[12px] text-ink" @submit.prevent="buscar">
         <div class="grid grid-cols-2 gap-x-[30px] gap-y-[30px]">
-            <label class="grid grid-cols-[80px_1fr] items-center gap-[12px]"><span class="text-right">Documento soporte</span><input v-model="f.q" class="h-[20px] border border-[#ccc] bg-white px-[4px]" /></label>
+            <label class="grid grid-cols-[80px_1fr] items-center gap-[12px]"><span class="text-right">Documento soporte</span><input v-model="f.q" class="h-[20px] border border-[var(--color-line-strong)] bg-white px-[4px]" /></label>
             <div class="grid grid-cols-[80px_1fr_1fr] items-start gap-[10px]"><span class="text-right">Fecha elaboración</span>
-                <select v-model="f.rango" class="h-[20px] border border-[#ccc] bg-white" @change="applyRange"><option v-for="[k, l] in RANGES" :key="k" :value="k">{{ l }}</option></select>
+                <select v-model="f.rango" class="h-[20px] border border-[var(--color-line-strong)] bg-white" @change="applyRange"><option v-for="[k, l] in RANGES" :key="k" :value="k">{{ l }}</option></select>
                 <div class="space-y-[6px]">
-                    <input v-model="f.desde" type="date" class="h-[20px] w-full border border-[#ccc] bg-white px-[4px]" @change="f.rango = 'rango'" />
-                    <input v-model="f.hasta" type="date" class="h-[20px] w-full border border-[#ccc] bg-white px-[4px]" @change="f.rango = 'rango'" />
+                    <input v-model="f.desde" type="date" class="h-[20px] w-full border border-[var(--color-line-strong)] bg-white px-[4px]" @change="f.rango = 'rango'" />
+                    <input v-model="f.hasta" type="date" class="h-[20px] w-full border border-[var(--color-line-strong)] bg-white px-[4px]" @change="f.rango = 'rango'" />
                 </div>
             </div>
             <label class="grid grid-cols-[80px_1fr] items-center gap-[12px]"><span class="text-right">Estado</span>
-                <select v-model="f.estado" class="h-[20px] border border-[#ccc] bg-white"><option value=""></option><option>Sin causar</option><option>Causado</option></select>
+                <select v-model="f.estado" class="h-[20px] border border-[var(--color-line-strong)] bg-white"><option value=""></option><option>Sin causar</option><option>Causado</option></select>
             </label>
         </div>
         <div class="mt-[18px] flex items-center gap-[20px]">
-            <button class="h-[26px] rounded-[3px] border border-[#ccc] bg-white px-[10px] font-semibold text-primary">Buscar</button>
+            <button class="h-[26px] rounded-[3px] border border-[var(--color-line-strong)] bg-white px-[10px] font-semibold text-primary">Buscar</button>
             <button type="button" class="font-semibold text-primary" @click="limpiar">Limpiar filtros</button>
         </div>
     </form>
 
     <section class="mt-[10px] bg-white px-[10px] pb-[16px] pt-[10px] sm:px-[14px]">
-        <div class="flex justify-end"><button type="button" class="grid h-[26px] w-[26px] place-items-center rounded-[2px] border border-[#ccc] text-ink" title="Exportar a Excel" @click="excel"><Icon icon="file-excel" /></button></div>
+        <div class="flex justify-end"><button type="button" class="grid h-[26px] w-[26px] place-items-center rounded-[2px] border border-[var(--color-line-strong)] text-ink" title="Exportar a Excel" @click="excel"><Icon icon="file-excel" /></button></div>
         <div class="s-table-wrap">
             <table class="sticky-actions mt-[10px] w-full text-left text-[12px] text-ink">
-                <thead class="text-[13px] text-white">
-                    <tr class="bg-[#0275b3]"><th class="px-[6px] py-[6px] font-semibold">Documento soporte</th><th class="font-semibold">Fecha creación</th><th class="font-semibold">Nombre Comprobante</th><th class="font-semibold">Número de comprobante</th><th class="font-semibold">Estado</th><th class="font-semibold">Acción</th></tr>
+                <thead class="text-[13px] text-[var(--color-on-primary)]">
+                    <tr class="bg-[var(--color-primary)]"><th class="px-[6px] py-[6px] font-semibold">Documento soporte</th><th class="font-semibold">Fecha creación</th><th class="font-semibold">Nombre Comprobante</th><th class="font-semibold">Número de comprobante</th><th class="font-semibold">Estado</th><th class="font-semibold">Acción</th></tr>
                 </thead>
                 <tbody>
                     <tr v-for="(r, i) in rows.data" :key="i" class="border-b border-line">
@@ -92,7 +92,7 @@ const cell = (c) => (c && typeof c === 'object' ? c : { text: c ?? '' });
                         <td>
                             <template v-for="a in cell(r[5]).actions ?? []" :key="a.text">
                                 <Link v-if="a.href" :href="a.href" class="mr-3 font-semibold text-primary hover:underline">{{ a.text }}</Link>
-                                <button v-else type="button" class="mr-3 font-semibold text-[#c62828] hover:underline" @click="post(a.post, a.confirm)">{{ a.text }}</button>
+                                <button v-else type="button" class="mr-3 font-semibold text-[var(--color-danger)] hover:underline" @click="post(a.post, a.confirm)">{{ a.text }}</button>
                             </template>
                         </td>
                     </tr>

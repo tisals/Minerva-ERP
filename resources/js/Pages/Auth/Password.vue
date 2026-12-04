@@ -9,14 +9,15 @@ const submit = () => (props.mode === 'request' ? form.post('/recuperar-contrasen
 
 <template>
     <Head :title="mode === 'request' ? 'Recuperar contraseña' : 'Nueva contraseña'" />
-    <div class="flex min-h-screen flex-col items-center justify-center bg-[#f3f6f9]">
-        <img src="/brand/nubicta-logo.svg" alt="Nubicta" class="mb-6 w-[240px]" />
+    <div class="flex min-h-screen flex-col items-center justify-center bg-canvas">
+        <img src="/brand/nubicta-logo.svg" alt="Nubicta" class="mb-6 w-[240px] dark:hidden" />
+        <img src="/brand/nubicta-logo-blanco.svg" alt="Nubicta" class="mb-6 hidden w-[240px] dark:block" />
         <form class="s-card w-[390px] max-w-[calc(100vw-24px)] px-[30px] py-[28px] shadow-[0_2px_10px_rgba(0,0,0,.08)]" @submit.prevent="submit">
-            <h1 class="text-[22px] font-bold text-[#34495e]">{{ mode === 'request' ? 'Recuperar contraseña' : 'Nueva contraseña' }}</h1>
-            <p class="mb-[18px] mt-1 text-[13px] text-[#34495e]">
+            <h1 class="text-[22px] font-bold text-[var(--color-ink)]">{{ mode === 'request' ? 'Recuperar contraseña' : 'Nueva contraseña' }}</h1>
+            <p class="mb-[18px] mt-1 text-[13px] text-[var(--color-ink)]">
                 {{ mode === 'request' ? 'Te enviaremos un enlace a tu correo para crear una nueva contraseña.' : 'Escribe tu nueva contraseña (mínimo 8 caracteres).' }}
             </p>
-            <p v-if="status" class="mb-3 rounded-[2px] bg-[#e6f4dc] px-3 py-2 text-[12px] text-[#2e7d32]">{{ status }}</p>
+            <p v-if="status" class="mb-3 rounded-[2px] bg-[var(--color-ok-soft)] px-3 py-2 text-[12px] text-[var(--color-ok)]">{{ status }}</p>
 
             <input v-model="form.email" type="email" placeholder="Correo electrónico*" class="s-input h-[34px]" :readonly="mode === 'reset'" />
             <p v-if="form.errors.email" class="s-error">{{ form.errors.email }}</p>

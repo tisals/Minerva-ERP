@@ -63,7 +63,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                     <input v-model="f.q" class="s-input pl-9" placeholder="Buscar por nombre o identificación" @input="search" />
                 </div>
                 <button type="button" class="s-btn s-btn-outline relative" @click="open = !open"><Icon icon="sliders" /> Más filtros
-                    <span class="absolute -right-[7px] -top-[7px] grid h-[16px] min-w-[16px] place-items-center rounded-full bg-[#e53935] px-[3px] text-[10px] text-white">2</span>
+                    <span class="absolute -right-[7px] -top-[7px] grid h-[16px] min-w-[16px] place-items-center rounded-full bg-[var(--color-danger)] px-[3px] text-[10px] text-[var(--color-on-danger)]">2</span>
                 </button>
                 <div class="ml-auto flex flex-wrap justify-end gap-2">
                     <div class="relative">
@@ -80,8 +80,8 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                         <Link :href="cfg.create" class="s-btn s-btn-primary rounded-r-none">{{ cfg.create_label }}</Link>
                         <button type="button" class="s-btn s-btn-primary rounded-l-none border-l border-[#ffffff55] px-[10px]" @click="createOpen = !createOpen"><Icon icon="caret-down" /></button>
                         <div v-if="createOpen" class="absolute right-0 top-[40px] z-30 w-[192px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                            <Link :href="`/terceros/importar/${side}`" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[#f0f9ff]">Importar {{ side }}</Link>
-                            <Link href="/terceros/importar/contactos" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[#f0f9ff]">Importar contactos</Link>
+                            <Link :href="`/terceros/importar/${side}`" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]">Importar {{ side }}</Link>
+                            <Link href="/terceros/importar/contactos" class="block px-[14px] py-[8px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]">Importar contactos</Link>
                         </div>
                     </div>
                 </div>
@@ -99,11 +99,11 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                 </label>
             </div>
             <div class="flex flex-wrap items-center gap-2 py-3 text-[12px]">
-                <span class="inline-flex items-center gap-[6px] rounded-full border border-line bg-[#f5f6f7] px-2 py-[2px]">{{ cfg.balance_label ?? 'Saldo de cartera' }}: {{ SALDO[f.saldo] }}
-                    <button type="button" class="grid h-[12px] w-[12px] place-items-center rounded-full bg-[#9aa5ae] text-[8px] text-white" title="Quitar filtro" @click="f.saldo = 'todos'; reload()"><Icon icon="xmark" /></button></span>
-                <span class="inline-flex items-center gap-[6px] rounded-full border border-line bg-[#f5f6f7] px-2 py-[2px]">Estado de {{ party }}: {{ ESTADO[f.estado] }}
-                    <button type="button" class="grid h-[12px] w-[12px] place-items-center rounded-full bg-[#9aa5ae] text-[8px] text-white" title="Quitar filtro" @click="f.estado = 'activo'; reload()"><Icon icon="xmark" /></button></span>
-                <button type="button" class="s-btn-link disabled:text-[#c3c9ce]" :disabled="!f.q && f.saldo === 'todos' && f.estado === 'activo'" @click="clear">Limpiar filtros</button>
+                <span class="inline-flex items-center gap-[6px] rounded-full border border-line bg-[var(--color-tint)] px-2 py-[2px]">{{ cfg.balance_label ?? 'Saldo de cartera' }}: {{ SALDO[f.saldo] }}
+                    <button type="button" class="grid h-[12px] w-[12px] place-items-center rounded-full bg-[var(--color-muted)] text-[8px] text-[var(--color-on-muted)]" title="Quitar filtro" @click="f.saldo = 'todos'; reload()"><Icon icon="xmark" /></button></span>
+                <span class="inline-flex items-center gap-[6px] rounded-full border border-line bg-[var(--color-tint)] px-2 py-[2px]">Estado de {{ party }}: {{ ESTADO[f.estado] }}
+                    <button type="button" class="grid h-[12px] w-[12px] place-items-center rounded-full bg-[var(--color-muted)] text-[8px] text-[var(--color-on-muted)]" title="Quitar filtro" @click="f.estado = 'activo'; reload()"><Icon icon="xmark" /></button></span>
+                <button type="button" class="s-btn-link disabled:text-[var(--color-muted)]" :disabled="!f.q && f.saldo === 'todos' && f.estado === 'activo'" @click="clear">Limpiar filtros</button>
             </div>
         </div>
 
@@ -139,8 +139,8 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                                     <Link :href="`${cfg.url}/${r.id}`" class="s-btn s-btn-outline h-[28px] flex-1 rounded-r-none text-[12px]">{{ cfg.action_label ?? 'Ver estado de cuenta' }}</Link>
                                     <button type="button" class="s-btn s-btn-outline h-[28px] rounded-l-none border-l-0 px-2" @click="menu = menu === r.id ? null : r.id"><Icon icon="caret-down" /></button>
                                 </template>
-                                <Link :href="adjustUrl(r)" class="block px-3 py-2 text-[13px] hover:bg-[#f5f6f7]">Ajuste de cartera y proveedores</Link>
-                                <Link :href="`/terceros/${r.id}/editar`" class="block px-3 py-2 text-[13px] hover:bg-[#f5f6f7]">Editar</Link>
+                                <Link :href="adjustUrl(r)" class="block px-3 py-2 text-[13px] hover:bg-[var(--color-tint)]">Ajuste de cartera y proveedores</Link>
+                                <Link :href="`/terceros/${r.id}/editar`" class="block px-3 py-2 text-[13px] hover:bg-[var(--color-tint)]">Editar</Link>
                             </RowMenu>
                         </td>
                     </tr>

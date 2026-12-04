@@ -37,7 +37,7 @@ const TIPOS = { FC: 'Compra/Gasto', DS: 'Documento soporte', NA: 'Nota de ajuste
     <Head title="Compras y gastos" />
     <PageHeader title="Compras y gastos" :tabs="tabs" active="Documentos de compras y gastos" />
 
-    <div class="-mx-3 md:-mx-[22px] flex justify-end bg-[#eef1f4] px-[22px] py-[14px]">
+    <div class="-mx-3 md:-mx-[22px] flex justify-end bg-[var(--color-line)] px-[22px] py-[14px]">
         <div class="relative">
             <button type="button" class="s-btn s-btn-primary" @click="newMenu = !newMenu">Nueva Compra / Gasto / Doc Soporte <Icon icon="chevron-down" /></button>
             <div v-if="newMenu" class="absolute right-0 z-20 mt-1 w-[230px] rounded-[6px] bg-white py-1 shadow-lg">
@@ -69,11 +69,11 @@ const TIPOS = { FC: 'Compra/Gasto', DS: 'Documento soporte', NA: 'Nota de ajuste
                 </label>
             </div>
             <div class="flex flex-wrap items-center gap-2 py-3 text-[12px]">
-                <span v-if="f.desde || f.hasta" class="inline-flex items-center gap-[6px] rounded-full border border-line bg-[#f5f6f7] px-2 py-[2px]">
+                <span v-if="f.desde || f.hasta" class="inline-flex items-center gap-[6px] rounded-full border border-line bg-[var(--color-tint)] px-2 py-[2px]">
                     Fecha elaboración: {{ last15 ? 'Últimos 15 Días' : `${f.desde || '…'} a ${f.hasta || '…'}` }}
                     <button type="button" class="text-muted" aria-label="Quitar filtro" @click="clear"><Icon icon="circle-xmark" /></button>
                 </span>
-                <span v-if="f.tipo" class="rounded-full border border-line bg-[#f5f6f7] px-2 py-[2px]">Tipo: {{ TIPOS[f.tipo] }}</span>
+                <span v-if="f.tipo" class="rounded-full border border-line bg-[var(--color-tint)] px-2 py-[2px]">Tipo: {{ TIPOS[f.tipo] }}</span>
                 <button type="button" class="s-btn-link" @click="clear">Limpiar filtros</button>
             </div>
         </div>
@@ -98,7 +98,7 @@ const TIPOS = { FC: 'Compra/Gasto', DS: 'Documento soporte', NA: 'Nota de ajuste
                 <tbody>
                     <tr v-for="d in documents.data" :key="d.url">
                         <td>{{ d.transaction }}</td>
-                        <td><Link :href="d.url" class="text-primary">{{ d.name }}</Link><div v-if="d.annulled" class="text-[11px] text-[#c62828]">Anulado</div></td>
+                        <td><Link :href="d.url" class="text-primary">{{ d.name }}</Link><div v-if="d.annulled" class="text-[11px] text-[var(--color-danger)]">Anulado</div></td>
                         <td>{{ d.supplier_invoice || '-' }}</td>
                         <td class="whitespace-nowrap">{{ d.date }}</td>
                         <td>{{ d.identification }}</td>

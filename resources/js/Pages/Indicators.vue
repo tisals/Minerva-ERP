@@ -68,7 +68,7 @@ const refresh = () => router.reload();
             <h3 class="text-[20px] font-extrabold text-ink">{{ card.title }}</h3>
             <div class="s-table-wrap">
                 <table class="mt-4 w-full border border-line text-[13px]">
-                    <tr v-for="(r, i) in card.rows" :key="r.label" :class="i % 2 ? 'bg-[#f5f7f9]' : ''">
+                    <tr v-for="(r, i) in card.rows" :key="r.label" :class="i % 2 ? 'bg-[var(--color-tint)]' : ''">
                         <td class="border-r border-line px-3 py-[12px] font-bold text-ink">{{ r.label }}</td>
                         <td class="px-3 text-right">{{ money(r.value) }}</td>
                     </tr>
@@ -98,7 +98,7 @@ const refresh = () => router.reload();
             <h3 class="text-[20px] font-extrabold text-ink">Disponible</h3>
             <div class="s-table-wrap">
                 <table class="mt-4 w-full border border-line text-[13px]">
-                    <tr v-for="(r, i) in disponible" :key="r.name" :class="i % 2 ? 'bg-[#f5f7f9]' : ''">
+                    <tr v-for="(r, i) in disponible" :key="r.name" :class="i % 2 ? 'bg-[var(--color-tint)]' : ''">
                         <td class="border-r border-line px-3 py-[12px] font-bold text-ink">{{ r.name }}</td>
                         <td class="px-3 text-right">{{ money(r.value) }}</td>
                     </tr>

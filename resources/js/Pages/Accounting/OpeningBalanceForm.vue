@@ -67,16 +67,16 @@ const submit = () => doc.transform((d) => ({ ...d, items: d.items.map((i) => (cu
 
 <template>
     <Head :title="title" />
-    <form class="mt-[6px] flex min-h-[600px] flex-col rounded bg-white text-[12px] text-[#333] shadow-[0_1px_4px_rgba(0,0,0,.12)]" @submit.prevent="submit">
-        <div class="flex items-center justify-between border-b border-[#e8edf1] px-[22px] py-[14px]">
-            <h1 class="text-[19px] font-semibold text-[#2d3a46]">{{ title }}</h1>
-            <Link href="/contabilidad/mas-procesos" class="flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[#d6dde3] text-primary" title="Cerrar"><Icon icon="xmark" /></Link>
+    <form class="mt-[6px] flex min-h-[600px] flex-col rounded bg-white text-[12px] text-[var(--color-ink-soft)] shadow-[0_1px_4px_rgba(0,0,0,.12)]" @submit.prevent="submit">
+        <div class="flex items-center justify-between border-b border-[var(--color-line)] px-[22px] py-[14px]">
+            <h1 class="text-[19px] font-semibold text-[var(--color-ink)]">{{ title }}</h1>
+            <Link href="/contabilidad/mas-procesos" class="flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--color-line-strong)] text-primary" title="Cerrar"><Icon icon="xmark" /></Link>
         </div>
         <div class="doc-body flex-1">
-            <p class="text-[12px] text-[#2d3a46]">{{ info }} <Link v-if="kind === 'inventario'" href="/productos/crear" class="text-primary underline">desde aquí</Link></p>
+            <p class="text-[12px] text-[var(--color-ink)]">{{ info }} <Link v-if="kind === 'inventario'" href="/productos/crear" class="text-primary underline">desde aquí</Link></p>
 
             <div class="mt-[16px] flex flex-wrap items-start gap-x-[36px] gap-y-[10px] pl-[20px]">
-                <label class="flex flex-col text-[10.5px] font-semibold text-[#4b5560]">Fecha saldos iniciales<span class="text-[#e8833a]">*</span>
+                <label class="flex flex-col text-[10.5px] font-semibold text-[var(--color-ink)]">Fecha saldos iniciales<span class="text-[var(--color-warn)]">*</span>
                     <input v-model="doc.date" type="date" class="doc-input req mt-[2px] w-[170px]" :class="{ invalid: doc.errors.date }" />
                     <span class="mt-[2px] font-normal text-muted">Formato: dd/mm/aaaa</span>
                 </label>
@@ -90,7 +90,7 @@ const submit = () => doc.transform((d) => ({ ...d, items: d.items.map((i) => (cu
             </div>
             <p v-if="doc.errors.date" class="mt-[4px] pl-[20px] text-[11px] text-danger">{{ doc.errors.date }}</p>
 
-            <div v-if="byExcel" class="mt-[14px] flex flex-wrap items-center gap-[14px] rounded border border-dashed border-[#bae6fd] bg-[#f0f9ff] px-[16px] py-[12px] text-[12px]">
+            <div v-if="byExcel" class="mt-[14px] flex flex-wrap items-center gap-[14px] rounded border border-dashed border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] px-[16px] py-[12px] text-[12px]">
                 <a :href="`/contabilidad/saldos-iniciales/${kind}/plantilla`" class="font-semibold text-primary underline"><Icon icon="download" /> Descargar plantilla de Excel</a>
                 <label class="doc-btn doc-btn-blue inline-flex cursor-pointer items-center gap-[6px]"><Icon icon="file-excel" /> {{ loading ? 'Cargando…' : 'Cargar archivo' }}
                     <input type="file" class="hidden" accept=".xlsx,.xls,.csv" :disabled="loading" @change="upload" /></label>
@@ -143,7 +143,7 @@ const submit = () => doc.transform((d) => ({ ...d, items: d.items.map((i) => (cu
                                 <td><NumInput v-model="row.debit" /></td>
                                 <td><NumInput v-model="row.credit" /></td>
                             </template>
-                            <td class="pt-[5px] text-center"><button type="button" class="text-[#e57373]" title="Eliminar" @click="remove(idx)"><Icon icon="trash-can" /></button></td>
+                            <td class="pt-[5px] text-center"><button type="button" class="text-[var(--color-danger)]" title="Eliminar" @click="remove(idx)"><Icon icon="trash-can" /></button></td>
                         </tr>
                         <tr>
                             <td class="pt-[5px] text-[11px] text-muted">{{ doc.items.length + 1 }}</td>
@@ -156,19 +156,19 @@ const submit = () => doc.transform((d) => ({ ...d, items: d.items.map((i) => (cu
 
             <div class="mt-[18px] grid grid-cols-2 gap-[30px]">
                 <div>
-                    <p class="text-[12px] text-[#2d3a46]">El sistema cruzará automáticamente todos los saldos iniciales contra una cuenta contable denominada ”Saldos iniciales por conciliar”</p>
+                    <p class="text-[12px] text-[var(--color-ink)]">El sistema cruzará automáticamente todos los saldos iniciales contra una cuenta contable denominada ”Saldos iniciales por conciliar”</p>
                     <textarea v-model="doc.observations" rows="2" class="doc-input mt-[14px] h-auto py-[4px]" placeholder="Observaciones" />
                     <p class="text-[10px] text-muted">Aquí podrás ingresar datos y/o comentarios adicionales de los saldos iniciales</p>
                 </div>
                 <div class="rounded bg-white px-[20px] py-[6px] text-[12px] shadow-[0_1px_3px_rgba(0,0,0,.08)]">
                     <template v-if="portfolio">
-                        <p class="flex justify-between border-b border-[#edf0f2] py-[10px]"><b>{{ kind === 'cuentas-por-cobrar' ? 'Total saldos factura de venta:' : 'Total saldo factura de compra:' }}</b><span>{{ money(totals.factura) }}</span></p>
+                        <p class="flex justify-between border-b border-[var(--color-line)] py-[10px]"><b>{{ kind === 'cuentas-por-cobrar' ? 'Total saldos factura de venta:' : 'Total saldo factura de compra:' }}</b><span>{{ money(totals.factura) }}</span></p>
                         <p class="flex justify-between py-[10px]"><b>{{ kind === 'cuentas-por-cobrar' ? 'Total saldos anticipo de cartera:' : 'Total saldo anticipo proveedores:' }}</b><span>{{ money(totals.anticipo) }}</span></p>
                     </template>
                     <p v-else-if="kind === 'inventario'" class="flex justify-between py-[10px]"><b>Valor total inventario:</b><span>{{ money(totals.inventory) }}</span></p>
                     <template v-else>
-                        <p class="flex justify-between border-b border-[#edf0f2] py-[10px]"><b>Total débitos:</b><span>{{ money(totals.debit) }}</span></p>
-                        <p class="flex justify-between border-b border-[#edf0f2] py-[10px]"><b>Total créditos:</b><span>{{ money(totals.credit) }}</span></p>
+                        <p class="flex justify-between border-b border-[var(--color-line)] py-[10px]"><b>Total débitos:</b><span>{{ money(totals.debit) }}</span></p>
+                        <p class="flex justify-between border-b border-[var(--color-line)] py-[10px]"><b>Total créditos:</b><span>{{ money(totals.credit) }}</span></p>
                         <p class="flex justify-between py-[10px]"><b>Saldos iniciales por conciliar:</b><span>{{ money(totals.credit - totals.debit) }}</span></p>
                     </template>
                 </div>

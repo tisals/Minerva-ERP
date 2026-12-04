@@ -57,7 +57,7 @@ function upload(e) {
                         <button type="button" class="item" :class="{ off: d.blocker }" :disabled="!!d.blocker" :title="d.blocker" @click="remove">Borrar</button>
                         <button v-if="d.show_ledger !== false" type="button" class="item" @click="showLedger = !showLedger; menu = false">{{ showLedger ? 'Ocultar contabilización' : 'Ver contabilización' }}</button>
                         <Link v-if="d.copy_url" :href="d.copy_url" class="item">Copiar</Link>
-                        <button v-if="d.favorite !== null" type="button" class="item" @click="favorite"><Icon v-if="d.favorite" icon="check" class="mr-[6px] text-[#43a047]" />Comprobante favorito</button>
+                        <button v-if="d.favorite !== null" type="button" class="item" @click="favorite"><Icon v-if="d.favorite" icon="check" class="mr-[6px] text-[var(--color-ok)]" />Comprobante favorito</button>
                     </template>
                     <template v-else>
                         <button type="button" class="item" :class="{ off: d.source !== 'erp' }" :disabled="d.source !== 'erp'" :title="d.source !== 'erp' ? 'Los documentos importados de Siigo son de solo consulta.' : ''" @click="remove">Eliminar</button>
@@ -67,11 +67,11 @@ function upload(e) {
             </div>
         </div>
 
-        <div v-if="annulled" class="mt-[10px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
-        <div v-else-if="d.blocker && d.source === 'erp'" class="mt-[10px] rounded-[2px] border border-[#ffcc80] bg-[#fff8e1] px-4 py-2 text-[12px] text-[#8d6e00]">{{ d.blocker }}</div>
-        <div v-if="error" class="mt-[10px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">{{ error }}</div>
+        <div v-if="annulled" class="mt-[10px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">Documento anulado<span v-if="d.annulled_at"> el {{ d.annulled_at }}</span>.</div>
+        <div v-else-if="d.blocker && d.source === 'erp'" class="mt-[10px] rounded-[2px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] px-4 py-2 text-[12px] text-[var(--color-warn)]">{{ d.blocker }}</div>
+        <div v-if="error" class="mt-[10px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">{{ error }}</div>
 
-        <div class="mt-[14px] border-y border-[#ddd] bg-white py-[10px]"><JournalSheet :doc="d" :company="company" /></div>
+        <div class="mt-[14px] border-y border-[var(--color-line)] bg-white py-[10px]"><JournalSheet :doc="d" :company="company" /></div>
 
         <section v-if="showLedger && d.show_ledger !== false" class="s-card mt-[14px]">
             <h2 class="px-4 pt-3 text-[13px] font-bold">Contabilización</h2>
@@ -103,7 +103,7 @@ function upload(e) {
 
 <style scoped>
 .item { display: block; width: 100%; padding: 6px 14px; text-align: left; }
-.item:hover { background: #f0f9ff; }
-.item.off { color: #bdbdbd; cursor: not-allowed; }
+.item:hover { background: var(--color-primary-soft); }
+.item.off { color: var(--color-muted); cursor: not-allowed; }
 .item.off:hover { background: transparent; }
 </style>

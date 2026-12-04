@@ -160,8 +160,8 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
             <div class="relative">
                 <button type="button" class="s-btn s-btn-outline h-[26px] px-[10px] text-[11px]" @click="tutorials = !tutorials">Ver tutoriales <Icon icon="caret-down" /></button>
                 <div v-if="tutorials" class="absolute left-0 top-[30px] z-20 w-[260px] rounded border border-line bg-white py-1 text-[12px] shadow-lg" @mouseleave="tutorials = false">
-                    <a href="/ayuda?q=cuentas" class="block px-3 py-2 hover:bg-[#f0f9ff]">Cómo crear una cuenta contable</a>
-                    <a href="/ayuda?q=plan" class="block px-3 py-2 hover:bg-[#f0f9ff]">Cómo editar el plan de cuentas</a>
+                    <a href="/ayuda?q=cuentas" class="block px-3 py-2 hover:bg-[var(--color-primary-soft)]">Cómo crear una cuenta contable</a>
+                    <a href="/ayuda?q=plan" class="block px-3 py-2 hover:bg-[var(--color-primary-soft)]">Cómo editar el plan de cuentas</a>
                 </div>
             </div>
             <button type="button" class="s-btn s-btn-outline ml-auto font-semibold" @click="download('/contabilidad/cuentas/excel', 'xlsx')"><Icon icon="file-excel" /> Descargar Excel</button>
@@ -172,14 +172,14 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                 <button type="button" class="px-2 pt-2 text-[12px] text-primary" @click="toggleAll"><Icon :icon="expanded ? 'chevron-up' : 'chevron-down'" class="text-[10px]" /> {{ expanded ? 'Contraer todos los detalles' : 'Expandir todos los detalles' }}</button>
                 <div class="grid grid-cols-[136px_1fr] border-b border-line text-[12px] text-muted">
                     <div class="px-2 py-2">Código</div>
-                    <div class="border-l border-[#e6e9ec] px-2 py-2">Cuenta contable</div>
+                    <div class="border-l border-[var(--color-line)] px-2 py-2">Cuenta contable</div>
                 </div>
                 <div class="grid grid-cols-[136px_1fr] border-b border-line">
                     <div class="relative">
                         <Icon icon="magnifying-glass" class="absolute left-2 top-[10px] text-[11px] text-muted" />
                         <input v-model="searchCode" class="h-[32px] w-full pl-6 pr-1 text-[12px] outline-none" placeholder="Buscar por código" @input="search" />
                     </div>
-                    <div class="relative border-l border-[#e6e9ec]">
+                    <div class="relative border-l border-[var(--color-line)]">
                         <Icon icon="magnifying-glass" class="absolute left-2 top-[10px] text-[11px] text-muted" />
                         <input v-model="searchName" class="h-[32px] w-full pl-6 pr-1 text-[12px] outline-none" placeholder="Buscar por cuenta contable" @input="search" />
                     </div>
@@ -198,7 +198,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
             </div>
 
             <div class="p-[24px]">
-                <p v-if="!selected" class="mx-auto mt-[90px] max-w-[520px] text-center text-[26px] leading-snug text-[#c4c8cc]">
+                <p v-if="!selected" class="mx-auto mt-[90px] max-w-[520px] text-center text-[26px] leading-snug text-[var(--color-muted)]">
                     Para crear o editar, selecciona una cuenta contable desplegando los grupos de cuentas ubicados en la parte izquierda.
                 </p>
                 <template v-else>

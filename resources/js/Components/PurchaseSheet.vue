@@ -22,7 +22,7 @@ const phones = [c.phone, c.phone2].filter(Boolean).filter((p, i, a) => a.indexOf
 </script>
 
 <template>
-    <article class="psheet">
+    <article class="psheet paper">
         <p v-if="d.source === 'siigo'" class="side">Elaborado por Siigo S.A.S 830.048.145-8</p>
         <header class="top">
             <div class="logo"><img v-if="c.logo" :src="c.logo" alt="" /></div>

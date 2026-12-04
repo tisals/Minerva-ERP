@@ -40,7 +40,7 @@ const columns = (groups) => [groups.filter((_, i) => i % 2 === 0), groups.filter
     <PageHeader title="Reportes">
         <template #actions><div class="flex h-[32px] w-[310px]">
             <input v-model="q" class="s-input h-full rounded-r-none" placeholder="Buscar por:" />
-            <span class="flex w-[32px] shrink-0 items-center justify-center rounded-r-[4px] bg-primary text-white"><Icon icon="magnifying-glass" /></span>
+            <span class="flex w-[32px] shrink-0 items-center justify-center rounded-r-[4px] bg-primary text-[var(--color-on-primary)]"><Icon icon="magnifying-glass" /></span>
         </div></template>
     </PageHeader>
 
@@ -54,13 +54,13 @@ const columns = (groups) => [groups.filter((_, i) => i % 2 === 0), groups.filter
                 <div v-for="g in col" :key="g.name">
                     <h3 v-if="g.name !== s.section || s.groups.length > 1" class="mb-[8px] text-[15px] font-bold text-ink">{{ g.name }}</h3>
                     <ul class="flex flex-col">
-                        <li v-for="r in g.reports" :key="r.name" class="flex items-center gap-[14px] border-b border-[#e6e9ec] py-[10px] text-[13.5px]">
+                        <li v-for="r in g.reports" :key="r.name" class="flex items-center gap-[14px] border-b border-[var(--color-line)] py-[10px] text-[13.5px]">
                             <Link v-if="r.url" :href="r.url" class="text-ink hover:text-primary">{{ r.name }}</Link>
                             <span v-else class="text-muted">{{ r.name }}</span>
                             <span v-if="!r.url" class="s-badge s-badge-off ml-auto">Próximamente</span>
                             <template v-else>
-                                <span class="ml-auto flex h-[15px] w-[15px] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white" :title="r.name">?</span>
-                                <button type="button" class="text-[14px]" :class="favorites.includes(keyOf(r)) ? 'text-primary' : 'text-[#9aa3ab]'" :title="favorites.includes(keyOf(r)) ? 'Quitar de favoritos' : 'Agregar a favoritos'" @click="toggleFav(r)"><Icon icon="star" /></button>
+                                <span class="ml-auto flex h-[15px] w-[15px] items-center justify-center rounded-full bg-primary text-[10px] font-bold text-[var(--color-on-primary)]" :title="r.name">?</span>
+                                <button type="button" class="text-[14px]" :class="favorites.includes(keyOf(r)) ? 'text-primary' : 'text-[var(--color-muted)]'" :title="favorites.includes(keyOf(r)) ? 'Quitar de favoritos' : 'Agregar a favoritos'" @click="toggleFav(r)"><Icon icon="star" /></button>
                             </template>
                         </li>
                     </ul>

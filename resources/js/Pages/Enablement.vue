@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/vue3';
 import PageHeader from '../Components/PageHeader.vue';
 
 defineProps({ tabs: Array, cards: Array });
-const badge = (s) => ({ aprobado: ['Completado', 'bg-[#5a9e2b] text-white'], en_proceso: ['En proceso', 'bg-[#ffb300] text-white'] })[s] ?? ['Pendiente', 'bg-[#e0e4e8] text-ink'];
+const badge = (s) => ({ aprobado: ['Completado', 'bg-[var(--color-ok)] text-[var(--color-on-ok)]'], en_proceso: ['En proceso', 'bg-[var(--color-warn)] text-[var(--color-on-warn)]'] })[s] ?? ['Pendiente', 'bg-[var(--color-line)] text-ink'];
 </script>
 
 <template>
@@ -16,8 +16,8 @@ const badge = (s) => ({ aprobado: ['Completado', 'bg-[#5a9e2b] text-white'], en_
             Para iniciar a facturar electrónicamente debes realizar el proceso de habilitación de tus documentos, selecciona el que se ajuste a tus necesidades.
         </p>
 
-        <div class="mt-4 flex overflow-hidden rounded border border-[#8cc8f5] bg-[#f0f9ff] text-[13px]">
-            <div class="flex w-[46px] items-center justify-center bg-primary text-white"><Icon icon="circle-info" /></div>
+        <div class="mt-4 flex overflow-hidden rounded border border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] text-[13px]">
+            <div class="flex w-[46px] items-center justify-center bg-primary text-[var(--color-on-primary)]"><Icon icon="circle-info" /></div>
             <div class="px-4 py-3 text-ink">
                 <p class="font-bold">Recuerda que debes tener a la mano los siguientes datos:</p>
                 <p>1. Datos del RUT (Registro único tributario) y del representante legal.</p>
@@ -29,7 +29,7 @@ const badge = (s) => ({ aprobado: ['Completado', 'bg-[#5a9e2b] text-white'], en_
         <div class="mt-4 grid w-full max-w-[790px] grid-cols-1 gap-[18px] md:grid-cols-2">
             <section v-for="c in cards" :key="c.title" class="s-card p-[20px]">
                 <div class="flex gap-4">
-                    <span class="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-[6px] border border-line bg-[#f0f9ff] text-[26px] text-primary"><Icon :icon="c.icon" /></span>
+                    <span class="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-[6px] border border-line bg-[var(--color-primary-soft)] text-[26px] text-primary"><Icon :icon="c.icon" /></span>
                     <div>
                         <h3 class="text-[16px] font-bold text-ink">{{ c.title }}</h3>
                         <span class="rounded-[3px] px-2 py-[1px] text-[11px] font-bold" :class="badge(c.status)[1]">{{ badge(c.status)[0] }}</span>

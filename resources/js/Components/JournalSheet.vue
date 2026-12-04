@@ -11,7 +11,7 @@ const total = (k) => d.journal.reduce((a, l) => a + Number(l[k] || 0), 0);
 </script>
 
 <template>
-    <article class="js">
+    <article class="js paper">
         <p v-if="d.source === 'siigo'" class="side">Elaborado por Siigo S.A.S 830.048.145-8</p>
         <div v-if="d.status === 'annulled'" class="ribbon"><span>Anulada</span></div>
         <header class="top">

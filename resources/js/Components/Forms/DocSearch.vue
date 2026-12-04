@@ -87,19 +87,19 @@ function clear() {
 <template>
     <div ref="root" class="relative">
         <input v-model="text" :class="[inputClass, 'pr-6', { 'is-invalid': invalid }]" :placeholder="placeholder" autocomplete="off" @focus="search" @input="search" @keydown="onKeydown" />
-        <button v-if="modelValue" type="button" class="absolute right-[6px] top-1/2 -translate-y-1/2 text-[11px] text-[#333] hover:text-danger" @click="clear">
+        <button v-if="modelValue" type="button" class="absolute right-[6px] top-1/2 -translate-y-1/2 text-[11px] text-[var(--color-ink-soft)] hover:text-danger" @click="clear">
             <Icon icon="xmark" />
         </button>
-        <Icon v-else icon="magnifying-glass" class="pointer-events-none absolute right-[7px] top-1/2 -translate-y-1/2 text-[11px] text-[#333]" />
+        <Icon v-else icon="magnifying-glass" class="pointer-events-none absolute right-[7px] top-1/2 -translate-y-1/2 text-[11px] text-[var(--color-ink-soft)]" />
         <Teleport to="body">
-            <div v-if="open" ref="list" data-docsearch-list :style="style" class="flex flex-col border border-[#ccc] bg-white text-[11px] shadow-lg">
+            <div v-if="open" ref="list" data-docsearch-list :style="style" class="flex flex-col border border-[var(--color-line-strong)] bg-white text-[11px] shadow-lg">
                 <div class="min-h-0 flex-1 overflow-auto">
                     <table v-if="columns" class="w-full">
-                        <thead class="sticky top-0 bg-[#f2f2f2] text-[10.5px] font-semibold text-[#333]">
+                        <thead class="sticky top-0 bg-[var(--color-tint)] text-[10.5px] font-semibold text-[var(--color-ink-soft)]">
                             <tr><th v-for="[k, title] in columns" :key="k" class="px-[6px] py-[2px] text-left">{{ title }}</th></tr>
                         </thead>
                         <tbody>
-                            <tr v-for="(i, n) in items" :key="i.id" class="cursor-pointer text-[#555]" :class="n === active ? 'bg-[#e6e6e6]' : 'hover:bg-[#f2f2f2]'" @mouseenter="active = n" @click="pick(i)">
+                            <tr v-for="(i, n) in items" :key="i.id" class="cursor-pointer text-[var(--color-ink-soft)]" :class="n === active ? 'bg-[var(--color-line)]' : 'hover:bg-[var(--color-tint)]'" @mouseenter="active = n" @click="pick(i)">
                                 <td v-for="[k] in columns" :key="k" class="whitespace-nowrap px-[6px] py-[2px]">{{ i[k] }}</td>
                             </tr>
                             <tr v-if="!items.length"><td :colspan="columns.length" class="px-[6px] py-[6px] text-muted">No se encontraron resultados</td></tr>
@@ -112,7 +112,7 @@ function clear() {
                         <li v-if="!items.length" class="px-[8px] py-[6px] text-muted">Sin resultados</li>
                     </ul>
                 </div>
-                <div v-if="createUrl" class="flex items-center justify-between bg-[#64b5f6] px-[10px] py-[3px] text-[11px] text-white">
+                <div v-if="createUrl" class="flex items-center justify-between bg-[var(--color-primary)] px-[10px] py-[3px] text-[11px] text-[var(--color-on-primary)]">
                     <a :href="createUrl" target="_blank" class="hover:underline">+ Crear nuevo</a>
                     <button v-if="items.length >= limit" type="button" class="hover:underline" @click="more">Ver más</button>
                 </div>

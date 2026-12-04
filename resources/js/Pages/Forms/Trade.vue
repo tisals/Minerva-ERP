@@ -403,20 +403,20 @@ async function submit(action) {
 <template>
     <Head :title="f.title" />
 
-    <div v-if="f.dian_banner" class="mx-auto mb-[12px] flex max-w-[756px] items-start gap-[12px] rounded-[2px] border border-[#0275b3] bg-[#f0f9ff] px-[14px] py-[10px] text-[11.5px] text-[#333]">
-        <Icon icon="circle-info" class="mt-[2px] text-[16px] text-[#0275b3]" />
+    <div v-if="f.dian_banner" class="mx-auto mb-[12px] flex max-w-[756px] items-start gap-[12px] rounded-[2px] border border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] px-[14px] py-[10px] text-[11.5px] text-[var(--color-ink-soft)]">
+        <Icon icon="circle-info" class="mt-[2px] text-[16px] text-[var(--color-primary)]" />
         <p>Por recomendación de la DIAN, deberías configurar un tipo de factura electrónica como <b>Tipo 03 (Contingencia)</b> para que puedas expedir facturas de talonario o de papel en caso de inconvenientes tecnológicos con el sistema de facturación electrónica. (Art. 31 Res. 42 de 2020).
             <Link href="/configuracion/facturacion-electronica" class="font-semibold text-primary">Aprende más y cómo configurarla.</Link></p>
     </div>
 
-    <form :class="f.classic ? 'classic-doc' : 'doc-sheet'" @submit.prevent="submit('Guardar')">
+    <form :class="f.classic ? 'classic-doc paper' : 'doc-sheet paper'" @submit.prevent="submit('Guardar')">
         <div :class="f.classic ? 'px-[14px] pt-[8px]' : 'doc-body'">
             <div class="flex flex-wrap items-center gap-[12px]">
                 <h1 class="doc-title">{{ f.title }}</h1>
                 <label v-if="mandateDoc" class="flex items-center gap-[6px] text-[12px]"><input v-model="doc.mandate" type="checkbox" /> Facturar por mandato</label>
-                <a v-if="f.logo || (!f.purchase && f.doc === 'NC')" href="/ayuda#ventas" target="_blank" class="rounded-[2px] border border-[#ccc] px-[8px] py-[1px] text-[10px] text-primary hover:underline">Ver tutoriales</a>
+                <a v-if="f.logo || (!f.purchase && f.doc === 'NC')" href="/ayuda#ventas" target="_blank" class="rounded-[2px] border border-[var(--color-line-strong)] px-[8px] py-[1px] text-[10px] text-primary hover:underline">Ver tutoriales</a>
             </div>
-            <div v-if="unhandledErrors.length" class="mt-[12px] rounded-[2px] border border-[#e5b6b6] bg-[#fdecec] px-[12px] py-[8px] text-[12px] text-[#c62828]" role="alert">
+            <div v-if="unhandledErrors.length" class="mt-[12px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-[12px] py-[8px] text-[12px] text-[var(--color-danger)]" role="alert">
                 <p class="mb-[4px] font-semibold">No se pudo guardar el documento:</p>
                 <p v-for="error in unhandledErrors" :key="error.field">{{ error.message }}</p>
             </div>
@@ -478,13 +478,13 @@ async function submit(action) {
                             <div class="flex items-center gap-[18px]">
                                 <DocSearch v-model="doc.contact_id" v-model:label="doc.contact_label" :url="sale ? `/api/buscar/terceros?tipo=${f.party}` : '/api/buscar/terceros'" :invalid="!!doc.errors.contact_id"
                                     :columns="CONTACT_COLUMNS" :create-url="sale ? '/terceros/crear?tipo=cliente' : '/terceros/crear?tipo=proveedor'" :display="sale ? 'name' : 'label'" class="flex-1" @pick="(c) => pickContact(c)" />
-                                <a v-if="sale && doc.contact_id" :href="`/terceros/${doc.contact_id}/editar`" target="_blank" class="whitespace-nowrap text-[11px] text-[#7cb342] underline">Ver perfil</a>
+                                <a v-if="sale && doc.contact_id" :href="`/terceros/${doc.contact_id}/editar`" target="_blank" class="whitespace-nowrap text-[11px] text-[var(--color-ok)] underline">Ver perfil</a>
                             </div>
                             <p v-if="doc.errors.contact_id" class="text-[10px] text-danger">{{ doc.errors.contact_id }}</p>
-                            <p v-if="sale && advanceBalance !== null && advanceBalance !== 0" class="text-[11px]" :class="advanceBalance > 0 ? 'text-[#2e7d32]' : 'text-[#c62828]'">
+                            <p v-if="sale && advanceBalance !== null && advanceBalance !== 0" class="text-[11px]" :class="advanceBalance > 0 ? 'text-[var(--color-ok)]' : 'text-[var(--color-danger)]'">
                                 Saldo Anticipos: {{ money(advanceBalance) }}
                             </p>
-                            <p v-else-if="f.purchase && f.doc === 'FC' && advanceBalance > 0" class="text-[11px] text-[#2e7d32]">
+                            <p v-else-if="f.purchase && f.doc === 'FC' && advanceBalance > 0" class="text-[11px] text-[var(--color-ok)]">
                                 Saldo Anticipos: {{ money(advanceBalance) }}
                             </p>
                             <p v-if="advanceBalanceError" class="text-[10px] text-danger" role="alert">{{ advanceBalanceError }}</p>
@@ -573,7 +573,7 @@ async function submit(action) {
                 </div>
             </div>
 
-            <div v-if="doc.mandate" class="mt-[18px] grid grid-cols-1 gap-x-[24px] gap-y-[8px] rounded-[2px] sm:grid-cols-2 border border-[#d7e3ea] bg-[#f7fbfd] p-[12px] text-[11.5px]">
+            <div v-if="doc.mandate" class="mt-[18px] grid grid-cols-1 gap-x-[24px] gap-y-[8px] rounded-[2px] sm:grid-cols-2 border border-[var(--color-line)] bg-[var(--color-tint)] p-[12px] text-[11.5px]">
                 <p class="text-[12px] font-semibold sm:col-span-2">Mandante</p>
                 <DocSearch v-model="doc.principal.contact_id" v-model:label="doc.principal.label" url="/api/buscar/terceros" :columns="CONTACT_COLUMNS" placeholder="Elegir un tercero" @pick="pickPrincipal" />
                 <input v-model="doc.principal.identificacion" class="doc-input" placeholder="NIT" />
@@ -621,13 +621,13 @@ async function submit(action) {
                     <tbody>
                         <template v-for="(row, idx) in doc.items" :key="idx">
                             <!-- Linea terminada: se muestra como texto hasta que se vuelve a hacer clic. -->
-                            <tr v-if="sale && (row.item_id || row.free) && editing !== idx" class="cursor-pointer text-[11.5px]" :class="shortOf(row) ? 'bg-[#fdecec] hover:bg-[#fbdcdc]' : 'hover:bg-[#fafafa]'" @click="editing = idx">
+                            <tr v-if="sale && (row.item_id || row.free) && editing !== idx" class="cursor-pointer text-[11.5px]" :class="shortOf(row) ? 'bg-[var(--color-danger-soft)] hover:bg-[var(--color-danger-soft)]' : 'hover:bg-[var(--color-tint)]'" @click="editing = idx">
                                 <td class="dc-idx py-[6px] text-[11px]">{{ idx + 1 }}</td>
                                 <td v-if="doc.mandate" data-label="De">{{ row.role === 'mandante' ? 'ISP' : 'Empresa' }}</td>
                                 <td v-if="f.item_type" data-label="Tipo">{{ row.type }}</td>
                                 <td class="dc-wide" data-label="Producto">{{ row.free ? 'Línea libre' : row.label }}</td>
                                 <td class="dc-wide" data-label="Descripción">{{ row.description }}</td>
-                                <td data-label="Cantidad" class="text-right" :class="shortOf(row) && 'font-bold text-[#b26a00]'" :title="shortOf(row) ? `Producto sin saldo. Disponible: ${money(row.stock)}` : null">
+                                <td data-label="Cantidad" class="text-right" :class="shortOf(row) && 'font-bold text-[var(--color-warn)]'" :title="shortOf(row) ? `Producto sin saldo. Disponible: ${money(row.stock)}` : null">
                                     {{ money(row.quantity) }}
                                     <div v-if="shortOf(row)" class="whitespace-nowrap text-[10px] font-normal">Sin saldo (disp. {{ money(row.stock) }})</div>
                                 </td>
@@ -635,7 +635,7 @@ async function submit(action) {
                                 <td data-label="Descuento" class="text-right">{{ money(row.discount) }}</td>
                                 <td data-label="Impuestos">{{ [taxLabel(row), taxById(row.withholding_id, withholdings)?.name].filter((x) => x && x !== '0').join(', ') }}</td>
                                 <td data-label="Valor total" class="text-right font-semibold">{{ money(lineCalc(row).base + lineCalc(row).tax) }}</td>
-                                <td class="dc-del text-center"><button type="button" class="text-[12px] text-[#e57373]" title="Eliminar" @click.stop="removeItem(idx)"><Icon icon="trash-can" /></button></td>
+                                <td class="dc-del text-center"><button type="button" class="text-[12px] text-[var(--color-danger)]" title="Eliminar" @click.stop="removeItem(idx)"><Icon icon="trash-can" /></button></td>
                             </tr>
                             <tr v-else data-edit-row @focusin="editing = idx">
                                 <td class="dc-idx pt-[6px] text-[11px]">{{ idx + 1 }}</td>
@@ -651,7 +651,7 @@ async function submit(action) {
                                     </select>
                                 </td>
                                 <td class="dc-wide" data-label="Producto">
-                                    <span v-if="row.free" class="text-[11px] text-[#666]">Línea libre</span>
+                                    <span v-if="row.free" class="text-[11px] text-[var(--color-muted)]">Línea libre</span>
                                     <DocSearch v-else v-model="row.item_id" v-model:label="row.label" :url="ITEM_URL[row.type]" :placeholder="sale && idx > 0 && !row.item_id ? 'Agregar otro ítem' : 'Buscar'"
                                         :columns="sale && row.type === 'Producto' ? PRODUCT_COLUMNS : null" :create-url="sale && row.type === 'Producto' ? '/productos/crear' : ''"
                                         :display="sale && row.type === 'Producto' ? 'code' : 'label'" @pick="(i) => pickItem(row, idx, i)" />
@@ -659,14 +659,14 @@ async function submit(action) {
                                 <td class="dc-wide" data-label="Descripción"><textarea v-model="row.description" rows="1" class="doc-input h-[25px] resize-y py-[3px]" :readonly="!f.purchase && !row.item_id && !row.free" /></td>
                                 <td data-label="Cantidad">
                                     <NumInput v-model="row.quantity" :class="{ 'is-invalid': shortOf(row) }" :title="shortOf(row) ? `Producto sin saldo. Disponible: ${money(row.stock)}` : null" />
-                                    <p v-if="shortOf(row)" class="whitespace-nowrap text-[10px] text-[#b26a00]">Sin saldo (disp. {{ money(row.stock) }})</p>
+                                    <p v-if="shortOf(row)" class="whitespace-nowrap text-[10px] text-[var(--color-warn)]">Sin saldo (disp. {{ money(row.stock) }})</p>
                                 </td>
                                 <td data-label="Valor unitario">
                                     <div class="relative flex">
                                         <NumInput v-model="row.price" :class="{ req: f.purchase }" @update:model-value="row.list_price = null" @change="typedPrice(row)" />
-                                        <button v-if="sale && priceOptions(row).length > 1" type="button" class="w-[14px] border border-l-0 border-[#ccc] text-[8px]" title="Listas de precios" @click="priceMenu = priceMenu === idx ? null : idx"><Icon icon="chevron-down" /></button>
-                                        <ul v-if="priceMenu === idx" class="absolute right-0 top-[26px] z-30 min-w-[180px] border border-[#ccc] bg-white text-[11px] shadow-lg">
-                                            <li v-for="o in priceOptions(row)" :key="o.name"><button type="button" class="flex w-full justify-between gap-[10px] px-[8px] py-[3px] hover:bg-[#f2f2f2]" @click="pickPrice(row, o.value)"><span>{{ o.name }}</span><span>{{ money(o.value) }}</span></button></li>
+                                        <button v-if="sale && priceOptions(row).length > 1" type="button" class="w-[14px] border border-l-0 border-[var(--color-line-strong)] text-[8px]" title="Listas de precios" @click="priceMenu = priceMenu === idx ? null : idx"><Icon icon="chevron-down" /></button>
+                                        <ul v-if="priceMenu === idx" class="absolute right-0 top-[26px] z-30 min-w-[180px] border border-[var(--color-line-strong)] bg-white text-[11px] shadow-lg">
+                                            <li v-for="o in priceOptions(row)" :key="o.name"><button type="button" class="flex w-full justify-between gap-[10px] px-[8px] py-[3px] hover:bg-[var(--color-tint)]" @click="pickPrice(row, o.value)"><span>{{ o.name }}</span><span>{{ money(o.value) }}</span></button></li>
                                         </ul>
                                     </div>
                                 </td>
@@ -676,25 +676,25 @@ async function submit(action) {
                                         <select v-model="row.tax_id" class="doc-input px-[1px]" :disabled="row.tax_code === 'ZZ'" @change="retax(row, row.tax_id)"><option :value="null"></option><option v-for="t in itemCharges" :key="t.id" :value="t.id">{{ t.name }}</option></select>
                                         <label v-if="mandateDoc" class="mt-[2px] flex items-center gap-[2px] text-[10px]"><input type="checkbox" :checked="row.tax_code === 'ZZ'" @change="setZz(row, $event.target.checked)" /> No aplica (ZZ)</label>
                                     </td>
-                                    <td v-if="f.classic" data-label="Vr. + cargos"><input :value="money(lineCalc(row).base + lineCalc(row).tax)" readonly class="doc-input doc-num bg-[#f2f2f2]" /></td>
+                                    <td v-if="f.classic" data-label="Vr. + cargos"><input :value="money(lineCalc(row).base + lineCalc(row).tax)" readonly class="doc-input doc-num bg-[var(--color-tint)]" /></td>
                                     <td data-label="Impuesto retención"><select v-model="row.withholding_id" class="doc-input px-[1px]"><option :value="null"></option><option v-for="t in itemWithholdings" :key="t.id" :value="t.id">{{ t.name }}</option></select></td>
                                 </template>
                                 <td v-else data-label="Impuestos">
                                     <div class="flex items-center gap-[4px]">
-                                        <input :value="taxLabel(row)" readonly class="doc-input bg-[#f2f2f2]" />
-                                        <button type="button" class="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border border-[#555] text-[10px] text-[#555]" title="Impuestos" @click="openTaxes(row)"><Icon icon="plus" /></button>
+                                        <input :value="taxLabel(row)" readonly class="doc-input bg-[var(--color-tint)]" />
+                                        <button type="button" class="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border border-[var(--color-ink-soft)] text-[10px] text-[var(--color-ink-soft)]" title="Impuestos" @click="openTaxes(row)"><Icon icon="plus" /></button>
                                         <label v-if="mandateDoc" class="flex items-center gap-[2px] text-[10px]"><input type="checkbox" :checked="row.tax_code === 'ZZ'" @change="setZz(row, $event.target.checked)" /> ZZ</label>
                                     </div>
                                 </td>
                                 <td data-label="Valor total"><input :value="row.item_id || row.free || !sale ? money(sale ? lineCalc(row).base + lineCalc(row).tax : lineCalc(row).base) : ''" readonly class="doc-input doc-num" /></td>
-                                <td v-if="f.classic" class="dc-del pt-[3px] text-center"><button v-if="idx === doc.items.length - 1" type="button" class="h-[18px] w-[18px] border border-[#999] bg-[#f4f4f4] text-[9px]" title="Agregar línea" @click="doc.items.push(blankItem())"><Icon icon="plus" /></button>
-                                    <button v-else type="button" class="text-[12px] text-[#e57373]" title="Eliminar" @click="removeItem(idx)"><Icon icon="trash-can" /></button></td>
-                                <td v-else class="dc-del pt-[5px] text-center"><button type="button" class="text-[12px] text-[#e57373]" title="Eliminar" @click="removeItem(idx)"><Icon icon="trash-can" /></button></td>
+                                <td v-if="f.classic" class="dc-del pt-[3px] text-center"><button v-if="idx === doc.items.length - 1" type="button" class="h-[18px] w-[18px] border border-[var(--color-line-strong)] bg-[var(--color-tint)] text-[9px]" title="Agregar línea" @click="doc.items.push(blankItem())"><Icon icon="plus" /></button>
+                                    <button v-else type="button" class="text-[12px] text-[var(--color-danger)]" title="Eliminar" @click="removeItem(idx)"><Icon icon="trash-can" /></button></td>
+                                <td v-else class="dc-del pt-[5px] text-center"><button type="button" class="text-[12px] text-[var(--color-danger)]" title="Eliminar" @click="removeItem(idx)"><Icon icon="trash-can" /></button></td>
                             </tr>
                         </template>
                     </tbody>
                 </table>
-                <div v-if="shortages.length" class="mt-[6px] flex gap-[8px] rounded-[2px] border border-[#f0c36d] bg-[#fff4de] px-[10px] py-[6px] text-[11px] text-[#7a4f00]" role="alert">
+                <div v-if="shortages.length" class="mt-[6px] flex gap-[8px] rounded-[2px] border border-[var(--color-warn-line)] bg-[var(--color-warn-soft)] px-[10px] py-[6px] text-[11px] text-[var(--color-warn)]" role="alert">
                     <Icon icon="triangle-exclamation" class="mt-[2px]" />
                     <div><b>Producto sin saldo suficiente.</b> Puedes guardar igual; el inventario quedará en negativo:
                         <div v-for="m in shortages" :key="m">{{ m }}</div>
@@ -705,15 +705,15 @@ async function submit(action) {
             </div>
 
             <!-- Formas de pago y totales -->
-            <div class="mt-[30px] grid grid-cols-1 gap-[18px] border-t md:grid-cols-[minmax(0,1fr)_230px] md:gap-[30px] border-[#e5e5e5] pt-[12px]">
+            <div class="mt-[30px] grid grid-cols-1 gap-[18px] border-t md:grid-cols-[minmax(0,1fr)_230px] md:gap-[30px] border-[var(--color-line)] pt-[12px]">
                 <div class="min-w-0">
                     <template v-if="f.payments">
-                        <p class="doc-section border-b border-[#ccc] pb-[10px]">Formas de pago</p>
-                        <div v-if="f.doc === 'FV'" class="flex flex-wrap items-center gap-x-[14px] gap-y-[4px] border-b border-[#ccc] py-[6px] text-[11.5px]">
+                        <p class="doc-section border-b border-[var(--color-line-strong)] pb-[10px]">Formas de pago</p>
+                        <div v-if="f.doc === 'FV'" class="flex flex-wrap items-center gap-x-[14px] gap-y-[4px] border-b border-[var(--color-line-strong)] py-[6px] text-[11.5px]">
                             <label class="flex items-center gap-[4px]"><input type="radio" :checked="doc.payment_form !== 'contado'" @change="doc.payment_form = ''" /> Formas de pago</label>
                             <label class="flex items-center gap-[4px]"><input type="radio" :checked="doc.payment_form === 'contado'" @change="doc.payment_form = 'contado'; doc.credit = false" /> Contado, ya pagado</label>
                         </div>
-                        <div v-if="f.credit_toggle" class="flex flex-wrap items-center gap-x-[14px] gap-y-[4px] border-b border-[#ccc] py-[6px] text-[11.5px]">
+                        <div v-if="f.credit_toggle" class="flex flex-wrap items-center gap-x-[14px] gap-y-[4px] border-b border-[var(--color-line-strong)] py-[6px] text-[11.5px]">
                             Método de pago:
                             <label class="flex items-center gap-[4px]"><input v-model="doc.credit" type="radio" :value="false" /> Contado</label>
                             <label class="flex items-center gap-[4px]"><input v-model="doc.credit" type="radio" :value="true" @change="doc.due_date ||= addDays(doc.date, 30)" /> Crédito</label>
@@ -727,7 +727,7 @@ async function submit(action) {
                                     <select v-model="p.range" class="doc-input w-[52px] px-[2px]" @change="p.due_date = addDays(doc.date, p.range)">
                                         <option v-for="[v, l] in RANGES" :key="v" :value="v">{{ l }}</option>
                                     </select>
-                                    <label class="flex flex-col text-[9.5px] font-semibold text-[#555]">
+                                    <label class="flex flex-col text-[9.5px] font-semibold text-[var(--color-ink-soft)]">
                                         <span>Fecha de pago<span class="text-danger">*</span></span>
                                         <input v-model="p.due_date" type="date" class="doc-input w-[118px]" />
                                     </label>
@@ -735,10 +735,10 @@ async function submit(action) {
                             </div>
                             <div class="flex items-center gap-[16px] md:gap-[30px]">
                                 <NumInput v-model="p.value" class="w-[78px]" />
-                                <button type="button" class="text-[12px] text-[#e57373]" @click="doc.payments.length > 1 ? doc.payments.splice(idx, 1) : (doc.payments[0] = blankPayment())"><Icon icon="trash-can" /></button>
+                                <button type="button" class="text-[12px] text-[var(--color-danger)]" @click="doc.payments.length > 1 ? doc.payments.splice(idx, 1) : (doc.payments[0] = blankPayment())"><Icon icon="trash-can" /></button>
                             </div>
                         </div>
-                        <button v-if="doc.payment_form !== 'contado' && !(f.credit_toggle && doc.credit)" type="button" class="doc-link border-t border-[#ccc] pt-[6px]" @click="doc.payments.push(blankPayment())">+Agregar otra forma de pago</button>
+                        <button v-if="doc.payment_form !== 'contado' && !(f.credit_toggle && doc.credit)" type="button" class="doc-link border-t border-[var(--color-line-strong)] pt-[6px]" @click="doc.payments.push(blankPayment())">+Agregar otra forma de pago</button>
                     </template>
                 </div>
                 <dl class="space-y-[9px] text-[12px]">
@@ -753,11 +753,11 @@ async function submit(action) {
                         </dt>
                         <dd>{{ r.value ? '-' : '' }}{{ money(r.value) }}</dd>
                     </div>
-                    <div v-if="f.net && !f.payments" class="flex justify-between border-t border-[#ccc] pt-[6px] text-[14px] font-bold"><dt class="w-[150px] text-right">{{ f.classic ? 'Total neto' : 'Total Neto:' }}</dt><dd>{{ money(totals.net) }}</dd></div>
+                    <div v-if="f.net && !f.payments" class="flex justify-between border-t border-[var(--color-line-strong)] pt-[6px] text-[14px] font-bold"><dt class="w-[150px] text-right">{{ f.classic ? 'Total neto' : 'Total Neto:' }}</dt><dd>{{ money(totals.net) }}</dd></div>
                 </dl>
             </div>
 
-            <div v-if="f.payments" class="mt-[24px] grid grid-cols-1 gap-[10px] text-[15px] font-bold md:grid-cols-2 md:gap-[40px] md:text-[17px] text-[#333]">
+            <div v-if="f.payments" class="mt-[24px] grid grid-cols-1 gap-[10px] text-[15px] font-bold md:grid-cols-2 md:gap-[40px] md:text-[17px] text-[var(--color-ink-soft)]">
                 <div>
                     <p class="flex items-center justify-end gap-[16px]">Total formas de pagos: <span>{{ money(totals.paid) }}</span>
                         <Icon :icon="totals.paid === totals.net ? 'circle-check' : 'circle-xmark'" :class="totals.paid === totals.net ? 'text-ok' : 'text-danger'" /></p>
@@ -795,17 +795,17 @@ async function submit(action) {
 
     <!-- Impuestos de la linea -->
     <div v-if="taxModal" class="fixed inset-0 z-50 flex items-start justify-center p-3 bg-black/40 pt-[60px] md:pt-[210px]" @click.self="taxModal = null">
-        <div class="w-[350px] max-w-full max-h-[calc(100vh-24px)] overflow-y-auto bg-white px-[14px] pb-[14px] pt-[10px] text-[11.5px] text-[#333] shadow-xl">
+        <div class="w-[350px] max-w-full max-h-[calc(100vh-24px)] overflow-y-auto bg-white px-[14px] pb-[14px] pt-[10px] text-[11.5px] text-[var(--color-ink-soft)] shadow-xl">
             <div class="flex justify-end"><button type="button" class="text-[12px] text-danger" @click="taxModal = null"><Icon icon="xmark" /></button></div>
             <p class="mt-[16px] font-semibold">Valor subtotal</p>
-            <p class="mt-[2px] bg-[#e6e6e6] px-[4px] py-[1px] text-right font-semibold">{{ money(taxModal.base) }}</p>
+            <p class="mt-[2px] bg-[var(--color-line)] px-[4px] py-[1px] text-right font-semibold">{{ money(taxModal.base) }}</p>
             <p class="mt-[10px] font-semibold">Impuesto cargo</p>
             <select v-model="taxModal.tax_id" class="doc-input mt-[2px]"><option :value="null">Ninguno</option><option v-for="t in itemCharges" :key="t.id" :value="t.id">{{ t.name }}</option></select>
             <p class="mt-[10px] font-semibold">Impuesto retención</p>
             <select v-model="taxModal.withholding_id" class="doc-input mt-[2px]"><option :value="null">Ninguno</option><option v-for="t in saleWithholdings" :key="t.id" :value="t.id">{{ t.name }}</option></select>
             <div class="mt-[8px] flex">
-                <button type="button" class="bg-[#0275b3] px-[10px] py-[5px] text-[12px] text-white" @click="taxModal = null">Cancelar</button>
-                <button type="button" class="bg-[#7cb342] px-[10px] py-[5px] text-[12px] text-white" @click="saveTaxes">Guardar</button>
+                <button type="button" class="bg-[var(--color-primary)] px-[10px] py-[5px] text-[12px] text-[var(--color-on-primary)]" @click="taxModal = null">Cancelar</button>
+                <button type="button" class="bg-[var(--color-ok)] px-[10px] py-[5px] text-[12px] text-[var(--color-on-ok)]" @click="saveTaxes">Guardar</button>
             </div>
         </div>
     </div>

@@ -30,7 +30,7 @@ const url = props.kind === 'resultados' ? '/contabilidad/estado-resultados' : '/
             <EmptyState v-if="!rows.length" />
         </section>
         <section class="s-card p-[18px] text-[13px]">
-            <div v-for="s in summary" :key="s.label" class="flex justify-between border-b border-[#edf0f2] py-[8px] last:border-0 last:font-bold">
+            <div v-for="s in summary" :key="s.label" class="flex justify-between border-b border-[var(--color-line)] py-[8px] last:border-0 last:font-bold">
                 <span>{{ s.label }}</span><span>{{ money(s.value) }}</span>
             </div>
         </section>

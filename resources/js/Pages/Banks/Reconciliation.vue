@@ -60,11 +60,11 @@ const submitUpload = () => upload.post('/bancos/conciliacion/importar', { forceF
             <input type="file" accept=".xlsx,.xls,.csv,.txt,.ods,.prn" class="text-[12px]" @change="upload.file = $event.target.files[0]" />
             <label class="flex flex-col gap-1">Año (si el extracto trae fechas dd/mm) <input v-model="upload.year" type="number" class="s-input h-[32px] w-[110px]" /></label>
             <button type="submit" class="s-btn s-btn-primary" :disabled="upload.processing || !upload.file"><Icon icon="file-import" /> Importar</button>
-            <span v-if="upload.errors.file || errors.file" class="text-[#c62828]">{{ upload.errors.file || errors.file }}</span>
+            <span v-if="upload.errors.file || errors.file" class="text-[var(--color-danger)]">{{ upload.errors.file || errors.file }}</span>
         </form>
     </section>
 
-    <div v-if="errors.line" class="mt-[14px] rounded-[2px] border border-[#e57373] bg-[#fdecea] px-4 py-2 text-[12px] text-[#c62828]">{{ errors.line }}</div>
+    <div v-if="errors.line" class="mt-[14px] rounded-[2px] border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)] px-4 py-2 text-[12px] text-[var(--color-danger)]">{{ errors.line }}</div>
 
     <section v-if="s" class="s-card mt-[14px] p-4 text-[12.5px]">
         <h3 class="mb-2 text-[13px] font-bold">Resumen al {{ until }}<span v-if="s.from" class="font-normal text-muted"> · extractos desde {{ s.from }}</span></h3>
@@ -76,7 +76,7 @@ const submitUpload = () => upload.post('/bancos/conciliacion/importar', { forceF
                     <tr><td>(−) Movimientos en libros no reflejados en el extracto</td><td class="text-right">{{ money(s.book_only_sum) }}</td></tr>
                     <tr class="font-bold"><td class="border-t pt-1">Saldo conciliado</td><td class="border-t pt-1 text-right">{{ money(s.reconciled) }}</td></tr>
                     <tr><td>Saldo según extracto</td><td class="text-right">{{ money(s.statement) }}</td></tr>
-                    <tr class="font-bold" :class="s.difference === 0 ? 'text-[#2e7d32]' : 'text-[#c62828]'">
+                    <tr class="font-bold" :class="s.difference === 0 ? 'text-[var(--color-ok)]' : 'text-[var(--color-danger)]'">
                         <td>Diferencia</td><td class="text-right">{{ s.difference === null ? 'El extracto no trae saldo' : money(s.difference) }}</td>
                     </tr>
                 </tbody>
@@ -96,11 +96,11 @@ const submitUpload = () => upload.post('/bancos/conciliacion/importar', { forceF
                     <table class="s-table">
                         <thead><tr><th></th><th>Fecha</th><th>Descripción</th><th class="text-right">Valor</th><th>Contabilizar como</th><th></th></tr></thead>
                         <tbody>
-                            <tr v-for="l in s.bank_only" :key="l.id" :class="picked.bank === l.id && 'bg-[#e0f2fe]'">
+                            <tr v-for="l in s.bank_only" :key="l.id" :class="picked.bank === l.id && 'bg-[var(--color-primary-soft)]'">
                                 <td><input v-model="picked.bank" type="radio" :value="l.id" /></td>
                                 <td class="whitespace-nowrap">{{ l.date }}</td>
                                 <td class="max-w-[220px]"><div class="truncate" :title="l.description">{{ l.description }}</div><div class="text-[10.5px] text-muted">{{ l.reference }} {{ l.branch }}</div></td>
-                                <td class="whitespace-nowrap text-right" :class="l.amount < 0 && 'text-[#c62828]'">{{ money(l.amount) }}</td>
+                                <td class="whitespace-nowrap text-right" :class="l.amount < 0 && 'text-[var(--color-danger)]'">{{ money(l.amount) }}</td>
                                 <td>
                                     <select v-model="concept[l.id]" class="s-input h-[26px] w-[150px] text-[11px]">
                                         <option v-for="c in concepts" :key="c.key" :value="c.key">{{ c.label }}</option>
@@ -126,12 +126,12 @@ const submitUpload = () => upload.post('/bancos/conciliacion/importar', { forceF
                     <table class="s-table">
                         <thead><tr><th></th><th>Fecha</th><th>Comprobante</th><th>Tercero</th><th class="text-right">Valor</th></tr></thead>
                         <tbody>
-                            <tr v-for="l in s.book_only" :key="l.id" :class="[picked.book === l.id && 'bg-[#e0f2fe]', sameAmount(l) && picked.book !== l.id && 'bg-[#fff8e1]']">
+                            <tr v-for="l in s.book_only" :key="l.id" :class="[picked.book === l.id && 'bg-[var(--color-primary-soft)]', sameAmount(l) && picked.book !== l.id && 'bg-[var(--color-warn-soft)]']">
                                 <td><input v-model="picked.book" type="radio" :value="l.id" /></td>
                                 <td class="whitespace-nowrap">{{ l.date }}</td>
                                 <td class="whitespace-nowrap">{{ l.document }}</td>
                                 <td class="max-w-[200px] truncate" :title="l.contact">{{ l.contact }}</td>
-                                <td class="whitespace-nowrap text-right" :class="l.amount < 0 && 'text-[#c62828]'">{{ money(l.amount) }}</td>
+                                <td class="whitespace-nowrap text-right" :class="l.amount < 0 && 'text-[var(--color-danger)]'">{{ money(l.amount) }}</td>
                             </tr>
                             <tr v-if="!s.book_only.length"><td colspan="5" class="py-4 text-center text-muted">No hay registros pendientes.</td></tr>
                         </tbody>
@@ -166,7 +166,7 @@ const submitUpload = () => upload.post('/bancos/conciliacion/importar', { forceF
                     <tr v-for="st in statements" :key="st.id">
                         <td>{{ st.file_name }}</td><td>{{ st.format }}</td><td class="whitespace-nowrap">{{ st.period_from }} a {{ st.period_to }}</td>
                         <td class="text-right">{{ st.lines_count }}</td><td class="text-right">{{ money(st.opening_balance) }}</td><td class="text-right">{{ money(st.closing_balance) }}</td>
-                        <td><button type="button" class="s-btn-link text-[11px] text-[#c62828]" @click="removeStatement(st)"><Icon icon="trash" /> Eliminar</button></td>
+                        <td><button type="button" class="s-btn-link text-[11px] text-[var(--color-danger)]" @click="removeStatement(st)"><Icon icon="trash" /> Eliminar</button></td>
                     </tr>
                 </tbody>
             </table>

@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        :root { --brand: #0284c7; --ink: #131920; --bar: 56px; }
+        :root { --brand: #0f766e; --ink: #131920; --bar: 56px; }
         html, body { margin: 0; padding: 0; }
         body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); }
         .docs-bar { position: fixed; inset: 0 0 auto 0; height: var(--bar); z-index: 50; display: flex; align-items: center; gap: 16px; padding: 0 20px;
@@ -18,12 +18,12 @@
         .docs-bar img { height: 26px; display: block; }
         .docs-bar .sep { width: 1px; height: 22px; background: rgba(255,255,255,.18); }
         .docs-bar .title { font-weight: 600; font-size: 15px; letter-spacing: .01em; }
-        .docs-bar .version { font: 500 11px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 999px; background: rgba(2,132,199,.25); color: #7dd3fc; }
+        .docs-bar .version { font: 500 11px 'JetBrains Mono', monospace; padding: 2px 7px; border-radius: 999px; background: rgba(2,132,199,.25); color: #99f6e4; }
         .docs-bar nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
         .docs-bar a { color: #cbd5e1; text-decoration: none; font-size: 13.5px; padding: 7px 11px; border-radius: 8px; }
         .docs-bar a:hover { background: rgba(255,255,255,.08); color: #fff; }
         .docs-bar a.cta { background: var(--brand); color: #fff; font-weight: 600; }
-        .docs-bar a.cta:hover { background: #0369a1; }
+        .docs-bar a.cta:hover { background: #115e59; }
         #docs { padding-top: var(--bar); }
         .docs-loading { padding: 120px 24px; text-align: center; color: #64748b; font-size: 15px; }
         @media (max-width: 720px) { .docs-bar .title, .docs-bar .sep, .docs-bar a:not(.cta) { display: none; } }
@@ -59,28 +59,28 @@
             spacing: { unit: 5, sectionHorizontal: 36, sectionVertical: 28 },
             breakpoints: { medium: '60rem', large: '86rem' },
             colors: {
-                primary: { main: '#0284c7' },
+                primary: { main: '#0f766e' },
                 success: { main: '#15803d' },
                 warning: { main: '#b45309' },
                 error: { main: '#b91c1c' },
                 text: { primary: '#131920', secondary: '#475569' },
-                http: { get: '#0284c7', post: '#15803d', put: '#b45309', delete: '#b91c1c', patch: '#7c3aed' },
+                http: { get: '#0f766e', post: '#15803d', put: '#b45309', delete: '#b91c1c', patch: '#7c3aed' },
             },
             typography: {
                 fontSize: '15px', lineHeight: '1.6em', fontFamily: 'Inter, system-ui, sans-serif',
                 headings: { fontFamily: 'Inter, system-ui, sans-serif', fontWeight: '700' },
-                code: { fontFamily: '"JetBrains Mono", ui-monospace, monospace', fontSize: '13px', color: '#0369a1', backgroundColor: '#f0f9ff' },
-                links: { color: '#0284c7', visited: '#0284c7', hover: '#0369a1' },
+                code: { fontFamily: '"JetBrains Mono", ui-monospace, monospace', fontSize: '13px', color: '#115e59', backgroundColor: '#f0fdfa' },
+                links: { color: '#0f766e', visited: '#0f766e', hover: '#115e59' },
             },
             sidebar: {
-                width: '280px', backgroundColor: '#f8fafc', textColor: '#1e293b', activeTextColor: '#0284c7',
-                groupItems: { activeBackgroundColor: '#e0f2fe', activeTextColor: '#0369a1', textTransform: 'uppercase' },
-                level1Items: { activeBackgroundColor: '#e0f2fe', activeTextColor: '#0369a1' },
+                width: '280px', backgroundColor: '#f8fafc', textColor: '#1e293b', activeTextColor: '#0f766e',
+                groupItems: { activeBackgroundColor: '#ccfbf1', activeTextColor: '#115e59', textTransform: 'uppercase' },
+                level1Items: { activeBackgroundColor: '#ccfbf1', activeTextColor: '#115e59' },
                 arrow: { color: '#64748b' },
             },
             rightPanel: { backgroundColor: '#131920', width: '42%', textColor: '#e2e8f0' },
             codeBlock: { backgroundColor: '#0b1016' },
-            fab: { backgroundColor: '#0284c7', color: '#ffffff' },
+            fab: { backgroundColor: '#0f766e', color: '#ffffff' },
         },
     }, document.getElementById('docs'));
 </script>

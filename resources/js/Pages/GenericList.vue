@@ -141,28 +141,28 @@ function downloadHref(b) {
         <p v-if="view.intro" class="mt-[10px] text-[13px] text-ink">{{ view.intro }}</p>
     </div>
 
-    <div v-if="view.info" class="md:mx-[22px] mt-[16px] flex gap-3 rounded border border-[#bae6fd] bg-[#f0f9ff] px-4 py-3 text-[13px] text-ink">
+    <div v-if="view.info" class="md:mx-[22px] mt-[16px] flex gap-3 rounded border border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] px-4 py-3 text-[13px] text-ink">
         <Icon icon="circle-info" class="mt-[2px] text-primary" />
         <p>{{ view.info }}</p>
     </div>
 
     <section v-if="view.blue" class="mt-[18px]">
         <form class="flex flex-wrap items-center gap-y-2" @submit.prevent="reload()">
-            <input v-model="f.q" class="h-[28px] w-[calc(100%-23px)] rounded-l-[4px] sm:w-[311px] bg-[#eceff1] px-[8px] text-[12px] outline-none" :placeholder="view.search" />
-            <button type="submit" class="grid h-[28px] w-[23px] place-items-center rounded-r-[4px] bg-[#c9ced3] text-[11px] text-muted" aria-label="Buscar"><Icon icon="magnifying-glass" /></button>
+            <input v-model="f.q" class="h-[28px] w-[calc(100%-23px)] rounded-l-[4px] sm:w-[311px] bg-[var(--color-line)] px-[8px] text-[12px] outline-none" :placeholder="view.search" />
+            <button type="submit" class="grid h-[28px] w-[23px] place-items-center rounded-r-[4px] bg-[var(--color-line-strong)] text-[11px] text-muted" aria-label="Buscar"><Icon icon="magnifying-glass" /></button>
             <Link v-for="b in (view.buttons ?? []).filter((x) => x.href)" :key="b.label" :href="fill(b.href)" class="s-btn s-btn-primary ml-auto">{{ b.label }}</Link>
         </form>
         <div class="mt-[12px] rounded-[4px] bg-white shadow-sm">
             <div class="s-table-wrap rounded-t-[4px]">
             <table class="s-table w-full" :class="stickyActions && 'sticky-actions'">
-                <thead><tr><th v-for="c in columns" :key="c" class="!bg-[#0275b3] !text-white">{{ c }}</th></tr></thead>
+                <thead><tr><th v-for="c in columns" :key="c" class="!bg-[var(--color-primary)] !text-[var(--color-on-primary)]">{{ c }}</th></tr></thead>
                 <tbody>
                     <tr v-for="(r, i) in list" :key="i">
                         <td v-for="(raw, j) in r" :key="j">
                             <template v-if="cell(raw).actions">
                                 <template v-for="a in cell(raw).actions" :key="a.text">
                                     <Link v-if="a.href" :href="a.href" class="mr-3 font-semibold text-primary hover:underline">{{ a.text }}</Link>
-                                    <button v-else-if="a.post" type="button" class="mr-3 font-semibold hover:underline" :class="a.danger ? 'text-[#c62828]' : 'text-primary'" :disabled="busy" @click="post(a.post, a.data ?? {}, a.confirm)">{{ a.text }}</button>
+                                    <button v-else-if="a.post" type="button" class="mr-3 font-semibold hover:underline" :class="a.danger ? 'text-[var(--color-danger)]' : 'text-primary'" :disabled="busy" @click="post(a.post, a.data ?? {}, a.confirm)">{{ a.text }}</button>
                                 </template>
                             </template>
                             <Link v-else-if="cell(raw).href" :href="cell(raw).href" class="font-semibold text-primary hover:underline">{{ cell(raw).text }}</Link>
@@ -189,26 +189,26 @@ function downloadHref(b) {
         <form v-show="criteria" class="mt-[8px] rounded-[4px] border border-line px-[10px] pb-[8px] pt-[18px] sm:px-[20px]" @submit.prevent="reload({ page: '' })">
             <div class="grid grid-cols-1 gap-x-[40px] gap-y-[10px] lg:grid-cols-2 lg:gap-y-0">
                 <label class="flex items-start gap-[12px]"><span class="w-[86px] shrink-0 pt-[3px] text-right">{{ view.search_label }}</span>
-                    <span class="relative w-full max-w-[338px]"><input v-model="f.q" class="h-[20px] w-full border border-[#c9ced3] px-[3px] pr-[20px]" placeholder="Buscar" />
+                    <span class="relative w-full max-w-[338px]"><input v-model="f.q" class="h-[20px] w-full border border-[var(--color-line-strong)] px-[3px] pr-[20px]" placeholder="Buscar" />
                         <Icon icon="magnifying-glass" class="absolute right-[5px] top-[4px] text-[11px]" /></span>
                 </label>
                 <div class="flex items-start gap-[12px]"><span class="w-[86px] shrink-0 text-right leading-[18px]">Fecha<br />elaboración</span>
                     <div class="flex flex-wrap gap-[4px]">
-                        <select v-model="f.anio" class="h-[20px] w-[84px] border border-[#c9ced3]" @change="applyRange()">
+                        <select v-model="f.anio" class="h-[20px] w-[84px] border border-[var(--color-line-strong)]" @change="applyRange()">
                             <option v-for="y in years" :key="y" :value="String(y)">{{ y }}</option>
                         </select>
-                        <select v-model="f.rango" class="h-[20px] w-[112px] border border-[#c9ced3]" @change="applyRange()">
+                        <select v-model="f.rango" class="h-[20px] w-[112px] border border-[var(--color-line-strong)]" @change="applyRange()">
                             <option v-for="r in ranges" :key="r" :value="r">{{ r }}</option>
                         </select>
                         <div class="flex flex-col gap-[6px]">
-                            <input v-model="f.desde" type="date" class="h-[20px] w-[120px] border border-[#c9ced3] px-[3px]" @change="f.rango = 'Rango'" />
-                            <input v-model="f.hasta" type="date" class="h-[20px] w-[120px] border border-[#c9ced3] px-[3px]" @change="f.rango = 'Rango'" />
+                            <input v-model="f.desde" type="date" class="h-[20px] w-[120px] border border-[var(--color-line-strong)] px-[3px]" @change="f.rango = 'Rango'" />
+                            <input v-model="f.hasta" type="date" class="h-[20px] w-[120px] border border-[var(--color-line-strong)] px-[3px]" @change="f.rango = 'Rango'" />
                         </div>
                     </div>
                 </div>
                 <span class="hidden lg:block"></span>
                 <label class="flex items-center gap-[12px] lg:mt-[14px]"><span class="w-[86px] shrink-0 text-right">Usuario</span>
-                    <span class="relative w-full max-w-[338px]"><input v-model="f.usuario" class="h-[20px] w-full border border-[#c9ced3] px-[3px] pr-[20px]" />
+                    <span class="relative w-full max-w-[338px]"><input v-model="f.usuario" class="h-[20px] w-full border border-[var(--color-line-strong)] px-[3px] pr-[20px]" />
                         <button v-if="f.usuario" type="button" class="absolute right-[6px] top-[2px] font-bold" @click="f.usuario = ''">×</button></span>
                 </label>
             </div>
@@ -222,7 +222,7 @@ function downloadHref(b) {
         </div>
         <div class="s-table-wrap mt-[8px]">
         <table class="w-full">
-            <thead><tr class="bg-[#0275b3] text-left text-[12px] font-bold text-white">
+            <thead><tr class="bg-[var(--color-primary)] text-left text-[12px] font-bold text-[var(--color-on-primary)]">
                 <th v-for="(c, j) in columns" :key="c" class="px-[6px] py-[6px]" :class="j === columns.length - 1 && 'text-right'">{{ c }}</th>
             </tr></thead>
             <tbody>
@@ -271,13 +271,13 @@ function downloadHref(b) {
                     </button>
                     <div v-if="openMultiFilter === s.name" class="absolute left-0 top-full z-30 mt-1 flex max-h-[60vh] w-[min(90vw,280px)] flex-col overflow-hidden rounded border border-line bg-white shadow-lg sm:w-[280px]">
                         <div class="overflow-y-auto py-1">
-                            <label v-for="o in s.options" :key="o" class="flex min-h-[44px] cursor-pointer items-center gap-3 whitespace-nowrap px-4 py-2 text-[14px] text-ink hover:bg-[#f0f9ff]">
+                            <label v-for="o in s.options" :key="o" class="flex min-h-[44px] cursor-pointer items-center gap-3 whitespace-nowrap px-4 py-2 text-[14px] text-ink hover:bg-[var(--color-primary-soft)]">
                                 <input v-model="f[s.name]" type="checkbox" class="h-5 w-5 shrink-0 accent-primary" :value="o" @change="reload()" />
                                 {{ o }}
                             </label>
                         </div>
                         <div class="flex shrink-0 justify-between gap-3 border-t border-line bg-white p-2">
-                            <button type="button" class="min-h-[40px] px-3 text-[13px] font-semibold text-primary hover:bg-[#f0f9ff]"
+                            <button type="button" class="min-h-[40px] px-3 text-[13px] font-semibold text-primary hover:bg-[var(--color-primary-soft)]"
                                 :disabled="!f[s.name].length" @click="f[s.name] = []; reload()">
                                 Limpiar
                             </button>
@@ -290,7 +290,7 @@ function downloadHref(b) {
                     <option v-for="o in s.options" :key="o" :value="o">{{ o }}</option>
                 </select>
             </div>
-            <span v-for="c in view.chips ?? []" :key="c.text ?? c" class="inline-flex items-center gap-2 rounded-full bg-[#e0f2fe] px-3 py-[6px] text-[12px] text-primary">{{ c.text ?? c }}
+            <span v-for="c in view.chips ?? []" :key="c.text ?? c" class="inline-flex items-center gap-2 rounded-full bg-[var(--color-primary-soft)] px-3 py-[6px] text-[12px] text-primary">{{ c.text ?? c }}
                 <Link v-if="c.clear" :href="c.clear" title="Quitar filtro"><Icon icon="circle-xmark" /></Link>
             </span>
             <Link v-if="(view.chips ?? []).some((c) => c.clear)" :href="view.clear_url ?? view.chips.find((c) => c.clear).clear" class="pb-[6px] text-[12px] text-primary">Limpiar filtros</Link>
@@ -303,7 +303,7 @@ function downloadHref(b) {
                             <Icon v-if="b.icon" :icon="b.icon" /> {{ b.label }} <Icon icon="caret-down" />
                         </button>
                         <div v-if="menuOpen === b.label" class="absolute right-0 top-[40px] z-30 min-w-[240px] rounded-[6px] bg-white py-[6px] shadow-lg">
-                            <Link v-for="m in b.menu" :key="m.label" :href="fill(m.href)" class="block whitespace-nowrap px-[14px] py-[8px] text-[13px] text-ink hover:bg-[#f0f9ff]">{{ m.label }}</Link>
+                            <Link v-for="m in b.menu" :key="m.label" :href="fill(m.href)" class="block whitespace-nowrap px-[14px] py-[8px] text-[13px] text-ink hover:bg-[var(--color-primary-soft)]">{{ m.label }}</Link>
                         </div>
                     </div>
                     <a v-else-if="b.external" :href="list.length ? downloadHref({ download: b.href }) : null" class="s-btn s-btn-outline"
@@ -354,20 +354,20 @@ function downloadHref(b) {
                             </span>
                             <RowMenu v-else-if="cell(raw).split" :open="menuOpen === `row${i}`" @close="menuOpen = null">
                                 <template #anchor>
-                                <a v-if="cell(raw).split.download" :href="cell(raw).split.download" class="rounded-l-[4px] border border-primary px-[34px] py-[4px] text-[12px] text-primary hover:bg-[#f0f9ff]">{{ cell(raw).split.text }}</a>
-                                <Link v-else :href="cell(raw).split.href" class="rounded-l-[4px] border border-primary px-[34px] py-[4px] text-[12px] text-primary hover:bg-[#f0f9ff]">{{ cell(raw).split.text }}</Link>
-                                <button type="button" class="rounded-r-[4px] border border-l-0 border-primary px-[8px] text-primary hover:bg-[#f0f9ff] disabled:opacity-40" :disabled="!cell(raw).menu?.length" @click="menuOpen = menuOpen === `row${i}` ? null : `row${i}`"><Icon icon="caret-down" /></button>
+                                <a v-if="cell(raw).split.download" :href="cell(raw).split.download" class="rounded-l-[4px] border border-primary px-[34px] py-[4px] text-[12px] text-primary hover:bg-[var(--color-primary-soft)]">{{ cell(raw).split.text }}</a>
+                                <Link v-else :href="cell(raw).split.href" class="rounded-l-[4px] border border-primary px-[34px] py-[4px] text-[12px] text-primary hover:bg-[var(--color-primary-soft)]">{{ cell(raw).split.text }}</Link>
+                                <button type="button" class="rounded-r-[4px] border border-l-0 border-primary px-[8px] text-primary hover:bg-[var(--color-primary-soft)] disabled:opacity-40" :disabled="!cell(raw).menu?.length" @click="menuOpen = menuOpen === `row${i}` ? null : `row${i}`"><Icon icon="caret-down" /></button>
                                 </template>
                                 <template v-for="a in cell(raw).menu" :key="a.text">
-                                    <Link v-if="a.href" :href="a.href" class="block whitespace-nowrap px-[14px] py-[7px] text-[13px] hover:bg-[#f0f9ff]">{{ a.text }}</Link>
-                                    <button v-else type="button" class="block w-full whitespace-nowrap px-[14px] py-[7px] text-left text-[13px] hover:bg-[#f0f9ff]" :disabled="busy" @click="menuOpen = null; post(a.post, a.data ?? {}, a.confirm)">{{ a.text }}</button>
+                                    <Link v-if="a.href" :href="a.href" class="block whitespace-nowrap px-[14px] py-[7px] text-[13px] hover:bg-[var(--color-primary-soft)]">{{ a.text }}</Link>
+                                    <button v-else type="button" class="block w-full whitespace-nowrap px-[14px] py-[7px] text-left text-[13px] hover:bg-[var(--color-primary-soft)]" :disabled="busy" @click="menuOpen = null; post(a.post, a.data ?? {}, a.confirm)">{{ a.text }}</button>
                                 </template>
                             </RowMenu>
                             <template v-else-if="cell(raw).actions">
                                 <template v-for="a in cell(raw).actions" :key="a.text">
                                     <Link v-if="a.href" :href="a.href" class="mr-3 font-semibold text-primary hover:underline">{{ a.text }}</Link>
                                     <a v-else-if="a.download" :href="a.download" class="mr-3 font-semibold text-primary hover:underline">{{ a.text }}</a>
-                                    <button v-else-if="a.post" type="button" class="mr-3 font-semibold hover:underline" :class="a.danger ? 'text-[#c62828]' : 'text-primary'" :disabled="busy" @click="post(a.post, a.data ?? {}, a.confirm)">{{ a.text }}</button>
+                                    <button v-else-if="a.post" type="button" class="mr-3 font-semibold hover:underline" :class="a.danger ? 'text-[var(--color-danger)]' : 'text-primary'" :disabled="busy" @click="post(a.post, a.data ?? {}, a.confirm)">{{ a.text }}</button>
                                 </template>
                             </template>
                             <Link v-else-if="cell(raw).href" :href="cell(raw).href" class="font-semibold text-primary hover:underline">{{ cell(raw).text }}</Link>

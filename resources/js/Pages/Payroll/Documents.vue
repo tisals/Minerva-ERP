@@ -65,7 +65,7 @@ const editing = ref(null);
 const emailForm = useForm({ email: '', replace: false });
 const editEmail = (r) => { editing.value = r; emailForm.email = r.email ?? ''; emailForm.replace = false; emailForm.clearErrors(); };
 const saveEmail = () => emailForm.put(`/nomina/documentos/${editing.value.id}/correo`, { preserveScroll: true, onSuccess: () => (editing.value = null) });
-const statusIcon = (s) => (s === 'Enviado' ? ['circle-check', 'text-[#5a9e2b]'] : s === 'Envío fallido' ? ['circle-xmark', 'text-danger'] : ['circle-exclamation', 'text-[#f5a623]']);
+const statusIcon = (s) => (s === 'Enviado' ? ['circle-check', 'text-[var(--color-ok)]'] : s === 'Envío fallido' ? ['circle-xmark', 'text-danger'] : ['circle-exclamation', 'text-[var(--color-warn)]']);
 
 /* Configuracion */
 const cf = useForm({
@@ -86,7 +86,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
     <h2 class="mt-2 text-[24px] font-semibold text-ink">Documentos electrónicos de nómina</h2>
 
     <section class="s-card mt-[10px]">
-        <div class="s-subtabs bg-[#f5f6f7] px-[26px]">
+        <div class="s-subtabs bg-[var(--color-tint)] px-[26px]">
             <Link v-for="[key, name] in SUBTABS" :key="key" :href="key === 'dian' ? '/nomina/documentos' : `/nomina/documentos?tab=${key}`" class="s-subtab" :class="{ active: tab === key }">{{ name }}</Link>
         </div>
 
@@ -94,7 +94,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
             <div class="flex flex-wrap items-end gap-4 p-[16px]">
                 <DownloadMenu class="self-center" button-class="text-[18px] text-muted hover:text-primary" label="" title="Descargar" @download="(x) => download(`/nomina/documentos/excel?${query({ periodo: f.periodo })}`, x)" />
                 <button type="button" class="s-btn s-btn-primary" :disabled="!selected.length || busy" @click="send">Enviar ({{ selected.length }})</button>
-                <span class="text-[13px] font-semibold">Documentos disponibles: <span class="text-[#5a9e2b]">{{ total }}</span></span>
+                <span class="text-[13px] font-semibold">Documentos disponibles: <span class="text-[var(--color-ok)]">{{ total }}</span></span>
                 <label>
                     <span class="s-label">Periodo de nómina <span class="req">*</span></span>
                     <select v-model="f.periodo" class="s-input w-[200px]" @change="reload">
@@ -110,7 +110,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
             <div class="s-table-wrap">
                 <table class="sticky-actions w-full border-collapse">
                     <thead>
-                        <tr class="bg-primary text-left text-[14px] font-semibold text-white">
+                        <tr class="bg-primary text-left text-[14px] font-semibold text-[var(--color-on-primary)]">
                             <th class="w-[40px] px-3 py-[9px]"><input type="checkbox" :checked="allChecked" :disabled="!sendable.length" @change="toggleAll" /></th>
                             <th class="px-3">Fecha de generación</th>
                             <th class="px-3">Tipo</th>
@@ -135,7 +135,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                             <td class="px-3 text-right font-semibold text-primary">{{ money(d.net) }}</td>
                             <td class="px-3" :title="d.message">
                                 <Icon :icon="d.status === 'Aprobado' ? 'circle-check' : d.status === 'Rechazado' ? 'circle-xmark' : 'clock-rotate-left'"
-                                    :class="d.status === 'Aprobado' ? 'text-[#5a9e2b]' : d.status === 'Rechazado' ? 'text-danger' : 'text-muted'" />
+                                    :class="d.status === 'Aprobado' ? 'text-[var(--color-ok)]' : d.status === 'Rechazado' ? 'text-danger' : 'text-muted'" />
                                 {{ d.status }}
                             </td>
                             <td class="px-3">
@@ -146,11 +146,11 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                                 </template>
                                 <ul class="text-[13px]">
                                     <li><button type="button" class="w-full px-[12px] py-[6px] text-left disabled:text-muted" :disabled="!d.adjustable" @click="menu = null; adjusting = d">Nota de ajuste</button></li>
-                                    <li><Link :href="`/nomina/documentos/${d.id}`" class="block px-[12px] py-[6px] hover:bg-[#f2f2f2]">Ver detalle</Link></li>
-                                    <li><a :href="`/nomina/documentos/${d.id}?imprimir=1`" target="_blank" class="block px-[12px] py-[6px] hover:bg-[#f2f2f2]">Imprimir</a></li>
+                                    <li><Link :href="`/nomina/documentos/${d.id}`" class="block px-[12px] py-[6px] hover:bg-[var(--color-tint)]">Ver detalle</Link></li>
+                                    <li><a :href="`/nomina/documentos/${d.id}?imprimir=1`" target="_blank" class="block px-[12px] py-[6px] hover:bg-[var(--color-tint)]">Imprimir</a></li>
                                     <li><button type="button" class="w-full px-[12px] py-[6px] text-left disabled:text-muted" :disabled="!d.sendable" @click="remove(d)">Eliminar</button></li>
-                                    <li><a :href="`/nomina/documentos/${d.id}/pdf`" class="block px-[12px] py-[6px] hover:bg-[#f2f2f2]">Descargar PDF</a></li>
-                                    <li><a v-if="d.xml" :href="`/nomina/documentos/${d.id}/xml`" class="block px-[12px] py-[6px] hover:bg-[#f2f2f2]">Descargar XML</a>
+                                    <li><a :href="`/nomina/documentos/${d.id}/pdf`" class="block px-[12px] py-[6px] hover:bg-[var(--color-tint)]">Descargar PDF</a></li>
+                                    <li><a v-if="d.xml" :href="`/nomina/documentos/${d.id}/xml`" class="block px-[12px] py-[6px] hover:bg-[var(--color-tint)]">Descargar XML</a>
                                         <span v-else class="block px-[12px] py-[6px] text-muted" title="El XML solo existe para documentos enviados desde este sistema.">Descargar XML</span></li>
                                 </ul>
                                 </RowMenu>
@@ -190,7 +190,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
             <div class="s-table-wrap">
                 <table class="sticky-actions w-full border-collapse">
                     <thead>
-                        <tr class="bg-primary text-left text-[14px] font-semibold text-white">
+                        <tr class="bg-primary text-left text-[14px] font-semibold text-[var(--color-on-primary)]">
                             <th class="w-[40px] px-3 py-[9px]"><input type="checkbox" :checked="allMail" :title="allMail ? 'Todos los documentos filtrados' : null" @change="toggleAllMail" /></th>
                             <th class="px-3">Fecha documento</th>
                             <th class="px-3">Periodo</th>
@@ -252,10 +252,10 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
                     <p class="text-[15px] font-semibold">{{ title }}</p>
                     <div class="mt-[8px] grid grid-cols-2 gap-[12px]">
                         <label><span class="s-label">Prefijo <span v-if="!locked" class="req">*</span></span>
-                            <input v-model="cf[p]" class="s-input w-full uppercase disabled:bg-[#e9ecef] disabled:text-muted" maxlength="4" :disabled="locked" @input="cf[p] = cf[p].toUpperCase()" />
+                            <input v-model="cf[p]" class="s-input w-full uppercase disabled:bg-[var(--color-line)] disabled:text-muted" maxlength="4" :disabled="locked" @input="cf[p] = cf[p].toUpperCase()" />
                             <span v-if="cf.errors[p]" class="text-[12px] text-danger">{{ cf.errors[p] }}</span></label>
                         <label><span class="s-label">Numeración inicial <span v-if="!locked" class="req">*</span></span>
-                            <input v-model.number="cf[s]" type="number" min="1" class="s-input w-full disabled:bg-[#e9ecef] disabled:text-muted" :disabled="locked" />
+                            <input v-model.number="cf[s]" type="number" min="1" class="s-input w-full disabled:bg-[var(--color-line)] disabled:text-muted" :disabled="locked" />
                             <span v-if="cf.errors[s]" class="text-[12px] text-danger">{{ cf.errors[s] }}</span></label>
                     </div>
                     <ul class="mt-[10px] list-disc pl-[18px] text-[12px] text-muted">
@@ -274,7 +274,7 @@ const download = (base, f) => (window.location.href = base + (base.includes('?')
     <div v-if="generating" class="fixed inset-0 z-50 flex items-start justify-center p-3 bg-black/40 pt-[60px] md:pt-[160px]" @click.self="generating = null">
         <div class="w-[480px] max-w-full max-h-[calc(100vh-24px)] overflow-y-auto rounded-[4px] bg-white p-[20px] text-[13px] shadow-xl">
             <div class="flex items-start justify-between"><p class="text-[16px] font-semibold">Generar documentos</p><button type="button" class="text-primary" @click="generating = null"><Icon icon="xmark" /></button></div>
-            <p class="mt-[12px] rounded-[3px] bg-[#f0f9ff] px-[10px] py-[8px]"><Icon icon="circle-info" class="text-[#0275b3]" /> Solamente se generarán las nóminas que se encuentren en estado terminado</p>
+            <p class="mt-[12px] rounded-[3px] bg-[var(--color-primary-soft)] px-[10px] py-[8px]"><Icon icon="circle-info" class="text-[var(--color-primary)]" /> Solamente se generarán las nóminas que se encuentren en estado terminado</p>
             <p class="mt-[12px]">Selecciona el periodo de nómina que necesites generar y enviar a la DIAN.</p>
             <label class="mt-[10px] block">
                 <span class="s-label">Periodo de nómina <span class="req">*</span></span>

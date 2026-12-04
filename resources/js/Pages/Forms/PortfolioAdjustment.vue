@@ -38,7 +38,7 @@ const submit = () => doc.transform((d) => ({ ...d, items: d.items.filter((i) => 
     <Head :title="f.title" />
     <div class="fixed inset-0 z-40 bg-black/25" />
     <form class="fixed left-1/2 top-[126px] z-50 w-[calc(100vw-74px)] -translate-x-1/2 overflow-hidden rounded-[6px] bg-white text-[13px] shadow-2xl" @submit.prevent="submit">
-        <header class="flex items-center justify-between bg-primary px-[16px] py-[14px] text-white">
+        <header class="flex items-center justify-between bg-primary px-[16px] py-[14px] text-[var(--color-on-primary)]">
             <h1 class="text-[14px] font-semibold">{{ f.title }}</h1>
             <div class="flex gap-[16px] text-[13px]"><Icon icon="up-right-and-down-left-from-center" /><Link :href="f.back" title="Cerrar"><Icon icon="xmark" /></Link></div>
         </header>
@@ -52,7 +52,7 @@ const submit = () => doc.transform((d) => ({ ...d, items: d.items.filter((i) => 
                         <DocSearch v-model="doc.contact_id" v-model:label="doc.contact_label" class="mt-[4px]" input-class="s-input h-[40px] w-full" placeholder="Buscar Cliente, proveedor u otro" url="/api/buscar/terceros" :invalid="!!doc.errors.contact_id" @pick="loadDocuments" />
                         <p v-if="doc.errors.contact_id" class="s-error">{{ doc.errors.contact_id }}</p></div>
                     <label class="block"><span class="text-[12px] text-ink">Documento</span>
-                        <span class="relative mt-[4px] block"><Icon icon="magnifying-glass" class="pointer-events-none absolute left-[12px] top-[13px] text-[13px] text-[#555]" />
+                        <span class="relative mt-[4px] block"><Icon icon="magnifying-glass" class="pointer-events-none absolute left-[12px] top-[13px] text-[13px] text-[var(--color-ink-soft)]" />
                             <select v-model="doc.document_id" class="s-input h-[40px] w-full pl-[34px]"><option :value="null">Seleccionar documento</option><option v-for="d in documents" :key="d.id" :value="d.id">{{ d.name }} — saldo {{ money(d.balance) }}</option></select></span></label>
                 </div>
 

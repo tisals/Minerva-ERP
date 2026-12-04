@@ -38,7 +38,7 @@ const submit = () => form.post('/nomina');
     </div>
 
     <form class="s-card md:mx-[10px] mt-[16px] max-w-[880px] p-[22px] text-[13px]" @submit.prevent="submit">
-        <p class="mb-4 rounded-[2px] bg-[#f0f9ff] px-3 py-2 text-[12px] text-[#31708f]">{{ HELP[kind] }}</p>
+        <p class="mb-4 rounded-[2px] bg-[var(--color-primary-soft)] px-3 py-2 text-[12px] text-[var(--color-primary)]">{{ HELP[kind] }}</p>
 
         <div class="grid grid-cols-2 gap-4">
             <label class="flex flex-col gap-1">Tipo de proceso
@@ -56,13 +56,13 @@ const submit = () => form.post('/nomina');
                     <option :value="null">Selecciona...</option>
                     <option v-for="e in employees" :key="e.id" :value="e.id">{{ e.identification }} - {{ e.name }}</option>
                 </select>
-                <span v-if="form.errors.employee_id" class="text-[#c62828]">{{ form.errors.employee_id }}</span>
+                <span v-if="form.errors.employee_id" class="text-[var(--color-danger)]">{{ form.errors.employee_id }}</span>
             </label>
 
             <label v-if="kind !== 'liquidacion'" class="flex flex-col gap-1">Inicio del periodo <input v-model="form.period_start" type="date" class="s-input h-[34px]" /></label>
             <label class="flex flex-col gap-1">{{ kind === 'liquidacion' ? 'Fecha de terminación del contrato' : 'Fin del periodo' }}
                 <input v-model="form.period_end" type="date" class="s-input h-[34px]" @change="form.payment_date = form.period_end" />
-                <span v-if="form.errors.period_end" class="text-[#c62828]">{{ form.errors.period_end }}</span>
+                <span v-if="form.errors.period_end" class="text-[var(--color-danger)]">{{ form.errors.period_end }}</span>
             </label>
             <label class="flex flex-col gap-1">Fecha de pago y contabilización <input v-model="form.payment_date" type="date" class="s-input h-[34px]" /></label>
 
@@ -83,7 +83,7 @@ const submit = () => form.post('/nomina');
         </div>
 
         <p v-if="kind !== 'liquidacion'" class="mt-4 text-[12px] text-muted">Se incluirán {{ active }} empleados activos con contrato vigente en el periodo.</p>
-        <p v-if="form.errors.kind" class="mt-2 text-[#c62828]">{{ form.errors.kind }}</p>
+        <p v-if="form.errors.kind" class="mt-2 text-[var(--color-danger)]">{{ form.errors.kind }}</p>
 
         <div class="mt-6 flex justify-end gap-2">
             <Link href="/nomina" class="s-btn s-btn-outline">Cancelar</Link>

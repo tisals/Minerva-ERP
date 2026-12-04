@@ -34,5 +34,5 @@ createInertiaApp({
             .component('Icon', FontAwesomeIcon)
             .mount(el);
     },
-    progress: { color: '#0275b3' },
+    progress: { color: '#14b8a6' },
 });

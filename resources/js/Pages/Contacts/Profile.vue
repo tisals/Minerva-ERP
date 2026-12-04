@@ -46,14 +46,14 @@ const v = (x) => x ?? '';
                 <div class="mt-[6px] font-semibold text-ink">{{ contact.number }}</div>
                 <div class="mt-[4px] font-semibold text-ink">Estado: <span :class="contact.active ? 'text-ok' : 'text-danger'">{{ contact.active ? 'Activo' : 'Inactivo' }}</span></div>
             </div>
-            <div class="grid h-[100px] w-[100px] place-items-center rounded-full border border-[#c9ced3] bg-white text-[54px] text-[#c9ced3]"><Icon icon="user" /></div>
+            <div class="grid h-[100px] w-[100px] place-items-center rounded-full border border-[var(--color-line-strong)] bg-white text-[54px] text-[var(--color-muted)]"><Icon icon="user" /></div>
             <div class="text-[13px] text-muted">
                 <div class="font-semibold">{{ contact.city }}</div>
                 <div class="mt-[8px]">{{ contact.address }}</div>
                 <div class="mt-[8px]">{{ contact.phone }} <template v-if="contact.email">- {{ contact.email }}</template></div>
             </div>
         </div>
-        <div class="mt-[18px] grid grid-cols-2 border-b-2 border-[#c9ced3] pb-[14px] text-[12px]">
+        <div class="mt-[18px] grid grid-cols-2 border-b-2 border-[var(--color-line-strong)] pb-[14px] text-[12px]">
             <div><div class="text-[11px] text-primary">Creado</div><div class="mt-[10px] text-muted">{{ contact.created }}</div></div>
             <div><div class="text-[11px] text-primary">Modificado</div><div class="mt-[10px] text-muted">{{ contact.updated }}</div></div>
         </div>
@@ -72,7 +72,7 @@ const v = (x) => x ?? '';
             <section class="s-card p-[24px]">
                 <h2 class="text-[16px] font-medium text-ink">Datos básicos</h2>
                 <div class="mt-[8px] grid grid-cols-2 text-[12px]">
-                    <div class="space-y-[12px] border-r border-[#c9ced3] pr-[16px]">
+                    <div class="space-y-[12px] border-r border-[var(--color-line-strong)] pr-[16px]">
                         <div><div class="font-semibold text-primary">Tipo</div><div class="text-muted">{{ contact.person }}</div></div>
                         <div><div class="font-semibold text-primary">Tipo de identificación</div><div class="text-muted">{{ contact.id_type }}</div></div>
                         <div class="grid grid-cols-2">
@@ -101,7 +101,7 @@ const v = (x) => x ?? '';
             <section class="s-card p-[24px]">
                 <h2 class="text-[16px] font-medium text-ink">Datos para facturación y envío</h2>
                 <div class="mt-[8px] grid grid-cols-2 text-[12px]">
-                    <div class="space-y-[12px] border-r border-[#c9ced3] pr-[16px]">
+                    <div class="space-y-[12px] border-r border-[var(--color-line-strong)] pr-[16px]">
                         <div><div class="font-semibold text-primary">Nombres del contacto</div><div class="text-muted">{{ v(contact.billing_first_name) }}</div></div>
                         <div><div class="font-semibold text-primary">Apellidos del contacto</div><div class="text-muted">{{ v(contact.billing_last_name) }}</div></div>
                         <div><div class="font-semibold text-primary">Correo electrónico</div><div class="break-all text-muted">{{ v(contact.email) }}</div></div>
@@ -154,7 +154,7 @@ const v = (x) => x ?? '';
                     <thead><tr><th class="w-[30px]"></th><th>Contacto</th><th>Cargo</th><th>Teléfono oficina</th><th>Teléfono móvil</th><th>Correo electrónico contacto</th></tr></thead>
                     <tbody>
                         <tr v-for="p in people" :key="p.id">
-                            <td class="text-[#b8742a]"><Icon icon="user" /></td>
+                            <td class="text-[var(--color-warn)]"><Icon icon="user" /></td>
                             <td>{{ p.name }}</td><td>{{ v(p.position) }}</td><td>{{ v(p.office) }}</td><td>{{ v(p.mobile) }}</td><td>{{ v(p.email) }}</td>
                         </tr>
                     </tbody>

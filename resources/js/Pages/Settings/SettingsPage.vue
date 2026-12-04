@@ -42,14 +42,14 @@ const copyToken = async () => {
 <template>
     <Head :title="def.title" />
     <PageHeader :title="def.title" back="/configuracion" />
-    <p v-if="def.notice" class="mt-[12px] flex max-w-[900px] items-start gap-[10px] rounded-[6px] border border-[#bae6fd] bg-primary-light px-[14px] py-[10px] text-[13px] text-ink">
+    <p v-if="def.notice" class="mt-[12px] flex max-w-[900px] items-start gap-[10px] rounded-[6px] border border-[var(--color-primary-line)] bg-primary-light px-[14px] py-[10px] text-[13px] text-ink">
         <Icon icon="circle-info" class="mt-[2px] text-primary" />
         <span>{{ def.notice }} <a v-if="def.docs" :href="def.docs" target="_blank" rel="noopener" class="font-semibold text-primary underline">Ver documentación de la API</a></span>
     </p>
 
     <form class="mt-[14px] max-w-[900px] space-y-[14px] text-[13px]" @submit.prevent="submit()">
         <section v-for="s in def.sections" :key="s.title" class="s-card">
-            <h3 class="border-b border-[#edf0f2] px-[22px] py-[14px] text-[16px] font-semibold text-ink">{{ s.title }}</h3>
+            <h3 class="border-b border-[var(--color-line)] px-[22px] py-[14px] text-[16px] font-semibold text-ink">{{ s.title }}</h3>
             <div class="grid grid-cols-1 gap-x-[24px] gap-y-[14px] px-[14px] py-[16px] md:grid-cols-2 md:px-[22px]">
                 <div v-for="fl in s.fields" :key="fl.key" :class="{ 'col-span-2': fl.type === 'textarea' || fl.type === 'toggle' }">
                     <label v-if="fl.type === 'toggle'" class="flex items-center gap-[10px]">
@@ -77,7 +77,7 @@ const copyToken = async () => {
     </form>
 
     <div v-if="apiToken" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" aria-labelledby="api-token-title">
-        <div class="w-full max-w-[520px] rounded-[2px] bg-white px-[22px] pb-[16px] pt-[18px] text-[13px] text-[#333] shadow-lg">
+        <div class="w-full max-w-[520px] rounded-[2px] bg-white px-[22px] pb-[16px] pt-[18px] text-[13px] text-[var(--color-ink-soft)] shadow-lg">
             <h2 id="api-token-title" class="text-[15px] font-semibold text-ink">Llave de acceso</h2>
             <p class="mt-[8px] leading-[1.5]">Cópiala ahora. No se volverá a mostrar. Si cierras esta ventana sin copiarla, genera otra: la anterior queda revocada.</p>
             <input ref="keyInput" :value="apiToken" readonly class="s-input mt-[12px] w-full font-mono text-[12px]" @focus="$event.target.select()" />

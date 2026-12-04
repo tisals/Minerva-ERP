@@ -14,7 +14,7 @@ const maker = d.source === 'siigo' ? 'Elaborado por Siigo S.A.S Nit: 830.048.145
 </script>
 
 <template>
-    <article class="sheet">
+    <article class="sheet paper">
         <p class="side">{{ maker }}</p>
         <header class="top">
             <div class="company">

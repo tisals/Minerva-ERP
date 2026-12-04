@@ -27,7 +27,7 @@ const money = (v) => Number(v ?? 0).toLocaleString('es-CO', { maximumFractionDig
                         <td><div class="font-semibold">{{ r.name }}</div><div class="text-[11px] text-muted">{{ r.identification }}{{ r.active ? '' : ' · retirado' }}</div></td>
                         <td>{{ r.start }}</td><td>{{ r.end || '—' }}</td>
                         <td class="text-right">{{ r.worked_days }}</td><td class="text-right">{{ r.earned }}</td><td class="text-right">{{ r.taken }}</td>
-                        <td class="text-right font-semibold" :class="r.pending < 0 && 'text-[#c62828]'">{{ r.pending }}</td>
+                        <td class="text-right font-semibold" :class="r.pending < 0 && 'text-[var(--color-danger)]'">{{ r.pending }}</td>
                         <td class="text-right">{{ money(r.value) }}</td>
                         <td><Link :href="`/nomina/empleados/${r.id}/editar`" class="s-btn-link"><Icon icon="pen" /></Link></td>
                     </tr>

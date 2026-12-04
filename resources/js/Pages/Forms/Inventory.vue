@@ -61,11 +61,11 @@ const submit = (action) => {
 
 <template>
     <Head :title="f.title" />
-    <form class="doc-sheet flex min-h-[545px] flex-col" @submit.prevent="submit('Guardar')">
+    <form class="doc-sheet paper flex min-h-[545px] flex-col" @submit.prevent="submit('Guardar')">
         <div class="doc-body flex-1">
             <h1 class="doc-title">{{ f.title }}</h1>
             <p v-if="f.kind === 'ajuste'" class="mt-[18px] text-[11px]"><b>Ten en cuenta:</b> Si vas a realizar un ajuste de solo cantidades debes realizarlo por medio de un
-                <Link href="/inventario/conteos/crear" class="text-[#62b82d] underline">Conteo físico</Link></p>
+                <Link href="/inventario/conteos/crear" class="text-[var(--color-ok)] underline">Conteo físico</Link></p>
             <p v-if="f.kind === 'conteo'" class="mt-[4px] text-[11px]"><b>Ten en cuenta:</b> Este documento solo solicita cantidades. Los valores serán calculados al momento de ejecutar el proceso de costeo al final del mes</p>
 
             <div class="mt-[30px] grid grid-cols-1 md:grid-cols-2 gap-x-[40px]">
@@ -78,21 +78,21 @@ const submit = (action) => {
                         <span class="doc-label">Tercero</span>
                         <DocSearch v-model="doc.contact_id" v-model:label="doc.contact_label" url="/api/buscar/terceros" />
                     </div>
-                    <button type="button" class="ml-[78px] mt-[8px] text-[10.5px] text-[#62b82d] underline" @click="importOpen = !importOpen">
+                    <button type="button" class="ml-[78px] mt-[8px] text-[10.5px] text-[var(--color-ok)] underline" @click="importOpen = !importOpen">
                         {{ f.kind === 'conteo' ? 'Ingresar conteo físico por Excel' : 'Ingresar ajuste por Excel' }} <Icon icon="circle-info" class="text-primary" />
                     </button>
                 </div>
             </div>
 
-            <div v-if="importOpen && f.kind !== 'traslado'" class="mt-[18px] border border-[#bae6fd] bg-[#f0f9ff] px-[14px] py-[10px] text-[11px]">
-                <p>Descarga la <a :href="`/productos/lineas-excel/${f.kind}/plantilla`" class="text-[#2a2ad6] underline">plantilla de Excel</a>, diligencia
+            <div v-if="importOpen && f.kind !== 'traslado'" class="mt-[18px] border border-[var(--color-primary-line)] bg-[var(--color-primary-soft)] px-[14px] py-[10px] text-[11px]">
+                <p>Descarga la <a :href="`/productos/lineas-excel/${f.kind}/plantilla`" class="text-[var(--color-primary)] underline">plantilla de Excel</a>, diligencia
                     {{ f.kind === 'conteo' ? 'el código del producto y las existencias contadas' : 'el código del producto, si aumenta o disminuye, la cantidad, el costo unitario y la cuenta contable' }}
                     y súbela para cargar las líneas (máximo 500).</p>
-                <label class="mt-[8px] inline-flex cursor-pointer items-center gap-[8px] border border-[#c9c9c9] bg-white px-[12px] py-[4px]">
-                    <Icon icon="file-excel" class="text-[#1d6f42]" /> {{ importing ? 'Leyendo archivo…' : 'Seleccionar archivo' }}
+                <label class="mt-[8px] inline-flex cursor-pointer items-center gap-[8px] border border-[var(--color-line-strong)] bg-white px-[12px] py-[4px]">
+                    <Icon icon="file-excel" class="text-[var(--color-ok)]" /> {{ importing ? 'Leyendo archivo…' : 'Seleccionar archivo' }}
                     <input type="file" class="hidden" accept=".xlsx,.xls,.csv" :disabled="importing" @change="importExcel($event.target.files[0]); $event.target.value = ''" />
                 </label>
-                <p v-for="(m, i) in importMsg" :key="i" class="mt-[4px]" :class="m.ok ? 'text-[#2e7d32]' : 'text-danger'">{{ m.text }}</p>
+                <p v-for="(m, i) in importMsg" :key="i" class="mt-[4px]" :class="m.ok ? 'text-[var(--color-ok)]' : 'text-danger'">{{ m.text }}</p>
             </div>
 
             <table class="doc-grid blue mt-[34px] w-full">
@@ -125,7 +125,7 @@ const submit = (action) => {
                             <td><NumInput v-model="row.counted" /></td>
                             <td><input :value="row.product_id ? money(row.counted - row.stock) : '0.00'" class="doc-input doc-num" readonly /></td>
                         </template>
-                        <td class="pt-[5px] text-center"><button type="button" class="text-[#e57373]" @click="remove(idx)"><Icon icon="trash-can" /></button></td>
+                        <td class="pt-[5px] text-center"><button type="button" class="text-[var(--color-danger)]" @click="remove(idx)"><Icon icon="trash-can" /></button></td>
                     </tr>
                 </tbody>
             </table>

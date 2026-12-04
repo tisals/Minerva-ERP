@@ -29,16 +29,16 @@ const print = () => window.print();
         </section>
     </div>
 
-    <div v-if="data" class="sheet md:mx-[10px] mt-[12px] max-w-[860px] bg-white p-8 text-[12px] shadow">
+    <div v-if="data" class="sheet paper md:mx-[10px] mt-[12px] max-w-[860px] bg-[var(--color-raised)] p-8 text-[12px] text-[var(--color-ink-soft)] shadow">
         <h3 class="text-center text-[14px] font-bold">CERTIFICADO DE INGRESOS Y RETENCIONES POR RENTAS DE TRABAJO Y DE PENSIONES</h3>
         <p class="text-center">Año gravable {{ data.year }} · Formulario 220</p>
 
         <div class="s-table-wrap">
-            <table class="mt-4 w-full border border-[#999]">
-                <tr class="bg-[#eef1f4]"><td colspan="2" class="px-2 py-1 font-bold">Retenedor</td></tr>
+            <table class="mt-4 w-full border border-[var(--color-line-strong)]">
+                <tr class="bg-[var(--color-line)]"><td colspan="2" class="px-2 py-1 font-bold">Retenedor</td></tr>
                 <tr><td class="w-[200px] px-2">NIT</td><td class="px-2">{{ company.nit }}</td></tr>
                 <tr><td class="px-2">Razón social</td><td class="px-2">{{ company.name }}</td></tr>
-                <tr class="bg-[#eef1f4]"><td colspan="2" class="px-2 py-1 font-bold">Trabajador</td></tr>
+                <tr class="bg-[var(--color-line)]"><td colspan="2" class="px-2 py-1 font-bold">Trabajador</td></tr>
                 <tr><td class="px-2">Número de identificación</td><td class="px-2">{{ data.employee.identification }}</td></tr>
                 <tr><td class="px-2">Apellidos y nombres</td><td class="px-2">{{ data.employee.name }}</td></tr>
                 <tr><td class="px-2">Periodo certificado</td><td class="px-2">01/01/{{ data.year }} a 31/12/{{ data.year }}</td></tr>
@@ -47,14 +47,14 @@ const print = () => window.print();
         </div>
 
         <div class="s-table-wrap">
-            <table class="mt-3 w-full border border-[#999]">
-                <tr class="bg-[#eef1f4]"><td class="px-2 py-1 font-bold">Concepto de los ingresos</td><td class="w-[180px] px-2 text-right font-bold">Valor</td></tr>
+            <table class="mt-3 w-full border border-[var(--color-line-strong)]">
+                <tr class="bg-[var(--color-line)]"><td class="px-2 py-1 font-bold">Concepto de los ingresos</td><td class="w-[180px] px-2 text-right font-bold">Valor</td></tr>
                 <tr><td class="px-2">Pagos por salarios</td><td class="px-2 text-right">{{ money(data.salaries) }}</td></tr>
                 <tr><td class="px-2">Otros pagos laborales (auxilio de transporte, bonificaciones, horas extras)</td><td class="px-2 text-right">{{ money(data.other) }}</td></tr>
                 <tr><td class="px-2">Prestaciones sociales (prima, vacaciones e indemnizaciones)</td><td class="px-2 text-right">{{ money(data.benefits) }}</td></tr>
                 <tr><td class="px-2">Cesantías e intereses de cesantías efectivamente pagadas o consignadas</td><td class="px-2 text-right">{{ money(data.severance) }}</td></tr>
                 <tr class="font-bold"><td class="px-2">Total de ingresos brutos</td><td class="px-2 text-right">{{ money(data.gross) }}</td></tr>
-                <tr class="bg-[#eef1f4]"><td class="px-2 py-1 font-bold">Concepto de los aportes</td><td></td></tr>
+                <tr class="bg-[var(--color-line)]"><td class="px-2 py-1 font-bold">Concepto de los aportes</td><td></td></tr>
                 <tr><td class="px-2">Aportes obligatorios por salud a cargo del trabajador</td><td class="px-2 text-right">{{ money(data.health) }}</td></tr>
                 <tr><td class="px-2">Aportes obligatorios a fondos de pensiones y solidaridad pensional a cargo del trabajador</td><td class="px-2 text-right">{{ money(data.pension) }}</td></tr>
                 <tr class="font-bold"><td class="px-2">Valor de la retención en la fuente por rentas de trabajo</td><td class="px-2 text-right">{{ money(data.withholding) }}</td></tr>
@@ -62,7 +62,7 @@ const print = () => window.print();
         </div>
         <p v-if="company.text" class="mt-3 whitespace-pre-line">{{ company.text }}</p>
         <p class="mt-3 text-[11px] text-muted">Calculado con {{ data.documents }} comprobantes de nómina del año.</p>
-        <div class="mt-14 w-[300px] border-t border-[#555] pt-1">
+        <div class="mt-14 w-[300px] border-t border-[var(--color-ink-soft)] pt-1">
             <div>{{ company.signer || 'Firma del retenedor' }}</div>
             <div class="text-muted">{{ company.signer_position }}</div>
         </div>

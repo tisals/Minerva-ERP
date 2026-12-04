@@ -119,18 +119,18 @@ function submit(after = 'guardar') {
 
 <template>
     <Head :title="f.title" />
-    <form class="flex min-h-[calc(100vh-70px)] flex-col text-[12px] text-[#333]" @submit.prevent="submit()">
+    <form class="flex min-h-[calc(100vh-70px)] flex-col text-[12px] text-[var(--color-ink-soft)]" @submit.prevent="submit()">
         <div class="flex-1">
             <div class="flex items-center gap-[18px] pt-[6px]">
                 <h1 class="doc-title text-[24px]">{{ f.title }}</h1>
-                <a href="/ayuda#contabilidad" target="_blank" class="rounded-[2px] border border-[#ccc] bg-white px-[8px] py-[1px] text-[10px] text-primary hover:underline">Ver tutoriales <Icon icon="caret-down" /></a>
+                <a href="/ayuda#contabilidad" target="_blank" class="rounded-[2px] border border-[var(--color-line-strong)] bg-white px-[8px] py-[1px] text-[10px] text-primary hover:underline">Ver tutoriales <Icon icon="caret-down" /></a>
             </div>
-            <div class="mt-[8px] grid grid-cols-1 md:grid-cols-2 gap-x-[40px] gap-y-[12px] text-[#777]">
+            <div class="mt-[8px] grid grid-cols-1 md:grid-cols-2 gap-x-[40px] gap-y-[12px] text-[var(--color-muted)]">
                 <div class="grid grid-cols-[125px_1fr] items-center"><span>Tipo de comprobante</span>
-                    <select v-model="doc.document_type" class="doc-input req w-full max-w-[218px] text-[#333]" :class="{ 'is-invalid': doc.errors.document_type }"><option v-for="t in docTypes" :key="t.id" :value="t.id">{{ t.label.replace(/^CC - (\w+) - /, 'CC-$1 - ') }}</option></select>
+                    <select v-model="doc.document_type" class="doc-input req w-full max-w-[218px] text-[var(--color-ink-soft)]" :class="{ 'is-invalid': doc.errors.document_type }"><option v-for="t in docTypes" :key="t.id" :value="t.id">{{ t.label.replace(/^CC - (\w+) - /, 'CC-$1 - ') }}</option></select>
                 </div>
-                <div class="grid grid-cols-[125px_1fr] items-center"><span>Consecutivo</span><span class="text-[#333]">{{ currentType?.consecutive }} (Numeración Automática)</span></div>
-                <div class="grid grid-cols-[125px_1fr] items-center"><span>Fecha de elaboración</span><input v-model="doc.date" type="date" class="doc-input req w-[115px] text-[#333]" /></div>
+                <div class="grid grid-cols-[125px_1fr] items-center"><span>Consecutivo</span><span class="text-[var(--color-ink-soft)]">{{ currentType?.consecutive }} (Numeración Automática)</span></div>
+                <div class="grid grid-cols-[125px_1fr] items-center"><span>Fecha de elaboración</span><input v-model="doc.date" type="date" class="doc-input req w-[115px] text-[var(--color-ink-soft)]" /></div>
             </div>
 
             <table class="doc-grid mt-[40px] w-full">
@@ -151,14 +151,14 @@ function submit(after = 'guardar') {
                                 :value="l.due?.label ?? (l.inventory ? `${l.inventory.type}: ${l.inventory.label} x ${l.inventory.quantity}` : '')" :title="l.inventory?.label" @click="openDetail(l)" />
                             <p v-if="((l.due_type && !l.due) || (l.inventory_group && !l.inventory)) && l.contact_id" class="text-[9px] text-danger">No puede estar vacío</p>
                         </td>
-                        <td><button type="button" class="flex h-[22px] w-[22px] items-center justify-center rounded-full border border-[#555] text-[10px]" title="Detalle contable" @click="openDetail(l)"><Icon icon="arrow-up" /></button></td>
+                        <td><button type="button" class="flex h-[22px] w-[22px] items-center justify-center rounded-full border border-[var(--color-ink-soft)] text-[10px]" title="Detalle contable" @click="openDetail(l)"><Icon icon="arrow-up" /></button></td>
                         <td><input v-model="l.description" class="doc-input" /></td>
                         <td><NumInput v-model="l.debit" @input="l.debit && (l.credit = 0)" /></td>
                         <td><NumInput v-model="l.credit" @input="l.credit && (l.debit = 0)" /></td>
-                        <td class="pt-[5px] text-center"><button v-if="l.account_id" type="button" class="text-[#e57373]" @click="remove(idx)"><Icon icon="trash-can" /></button></td>
+                        <td class="pt-[5px] text-center"><button v-if="l.account_id" type="button" class="text-[var(--color-danger)]" @click="remove(idx)"><Icon icon="trash-can" /></button></td>
                     </tr>
                     <tr class="font-bold"><td colspan="6" class="pr-[10px] pt-[8px] text-right">Total :</td><td class="pr-[6px] pt-[8px] text-right">{{ money(debit) }}</td><td class="pr-[6px] pt-[8px] text-right">{{ money(credit) }}</td><td></td></tr>
-                    <tr class="font-bold"><td colspan="6" class="pr-[10px] text-right text-[#7cb342]">Diferencia :</td><td></td><td class="pr-[6px] text-right" :class="{ 'text-danger': Math.abs(debit - credit) > 0.009 }">{{ money(Math.abs(debit - credit)) }}</td><td></td></tr>
+                    <tr class="font-bold"><td colspan="6" class="pr-[10px] text-right text-[var(--color-ok)]">Diferencia :</td><td></td><td class="pr-[6px] text-right" :class="{ 'text-danger': Math.abs(debit - credit) > 0.009 }">{{ money(Math.abs(debit - credit)) }}</td><td></td></tr>
                 </tbody>
             </table>
             <p v-if="doc.errors.items" class="mt-[4px] text-[11px] text-danger">{{ doc.errors.items }}</p>
@@ -173,10 +173,10 @@ function submit(after = 'guardar') {
             <span ref="saveRef" class="relative inline-flex">
                 <button type="submit" class="doc-btn doc-btn-green" :disabled="doc.processing">Guardar</button>
                 <button type="button" class="doc-btn doc-btn-green ml-[1px] px-[8px]" title="Más opciones" @click="saveMenu = !saveMenu"><Icon icon="chevron-down" class="rotate-180" /></button>
-                <span v-if="saveMenu" class="absolute bottom-[calc(100%+4px)] right-0 z-30 w-[170px] rounded-[2px] border border-[#ccc] bg-white py-[4px] text-left shadow">
-                    <button type="button" class="block w-full px-[12px] py-[5px] text-left hover:bg-[#f2f2f2]" @click="submit('descargar')">Guardar y descargar</button>
-                    <button type="button" class="block w-full px-[12px] py-[5px] text-left hover:bg-[#f2f2f2]" @click="submit('nuevo')">Guardar y nuevo</button>
-                    <button type="button" class="block w-full px-[12px] py-[5px] text-left hover:bg-[#f2f2f2]" @click="submit('guardar')">Guardar</button>
+                <span v-if="saveMenu" class="absolute bottom-[calc(100%+4px)] right-0 z-30 w-[170px] rounded-[2px] border border-[var(--color-line-strong)] bg-white py-[4px] text-left shadow">
+                    <button type="button" class="block w-full px-[12px] py-[5px] text-left hover:bg-[var(--color-tint)]" @click="submit('descargar')">Guardar y descargar</button>
+                    <button type="button" class="block w-full px-[12px] py-[5px] text-left hover:bg-[var(--color-tint)]" @click="submit('nuevo')">Guardar y nuevo</button>
+                    <button type="button" class="block w-full px-[12px] py-[5px] text-left hover:bg-[var(--color-tint)]" @click="submit('guardar')">Guardar</button>
                 </span>
             </span>
         </div>

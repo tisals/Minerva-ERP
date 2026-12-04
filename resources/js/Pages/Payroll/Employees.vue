@@ -42,7 +42,7 @@ const money = (v) => '$ ' + Number(v).toLocaleString('es-CO', { maximumFractionD
             <a href="/terceros/excel?tipo=empleado" class="s-btn s-btn-outline">Exportar lista de empleados</a>
             <div class="relative w-full sm:w-[290px]">
                 <input v-model="f.q" class="s-input pr-9" placeholder="Buscar: Nombre, N° Id, N° Contrato" @input="search" />
-                <button type="button" class="absolute right-0 top-0 grid h-full w-[24px] place-items-center rounded-r-[4px] bg-primary text-[11px] text-white" aria-label="Buscar" @click="reload"><Icon icon="magnifying-glass" /></button>
+                <button type="button" class="absolute right-0 top-0 grid h-full w-[24px] place-items-center rounded-r-[4px] bg-primary text-[11px] text-[var(--color-on-primary)]" aria-label="Buscar" @click="reload"><Icon icon="magnifying-glass" /></button>
             </div>
             <button type="button" class="s-btn s-btn-outline ml-auto" @click.stop="openAdd">Agregar tercero existente</button>
             <Link href="/terceros/crear?tipo=empleado" class="s-btn s-btn-primary">Crear nuevo empleado</Link>
@@ -73,11 +73,11 @@ const money = (v) => '$ ' + Number(v).toLocaleString('es-CO', { maximumFractionD
                         <td class="whitespace-nowrap">
                             <RowMenu :open="menu === e.id" @close="menu = null">
                                 <template #anchor>
-                                    <Link :href="`/nomina/empleados/${e.id}/editar`" class="rounded-l-[4px] border border-[#c9ced3] px-[18px] py-[3px] text-[12px] text-muted hover:bg-[#f0f9ff]">Editar</Link>
-                                    <button type="button" class="rounded-r-[4px] border border-l-0 border-[#c9ced3] px-[7px] text-muted hover:bg-[#f0f9ff]" aria-label="Más acciones" @click="menu = menu === e.id ? null : e.id"><Icon icon="caret-down" /></button>
+                                    <Link :href="`/nomina/empleados/${e.id}/editar`" class="rounded-l-[4px] border border-[var(--color-line-strong)] px-[18px] py-[3px] text-[12px] text-muted hover:bg-[var(--color-primary-soft)]">Editar</Link>
+                                    <button type="button" class="rounded-r-[4px] border border-l-0 border-[var(--color-line-strong)] px-[7px] text-muted hover:bg-[var(--color-primary-soft)]" aria-label="Más acciones" @click="menu = menu === e.id ? null : e.id"><Icon icon="caret-down" /></button>
                                 </template>
-                                <Link :href="`/nomina/empleados/${e.id}/editar`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[#f0f9ff]">Contrato y nómina</Link>
-                                <Link :href="`/terceros/${e.contact_id}/editar`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[#f0f9ff]">Datos del tercero</Link>
+                                <Link :href="`/nomina/empleados/${e.id}/editar`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[var(--color-primary-soft)]">Contrato y nómina</Link>
+                                <Link :href="`/terceros/${e.contact_id}/editar`" class="block px-[14px] py-[7px] text-[13px] hover:bg-[var(--color-primary-soft)]">Datos del tercero</Link>
                             </RowMenu>
                         </td>
                     </tr>
@@ -91,7 +91,7 @@ const money = (v) => '$ ' + Number(v).toLocaleString('es-CO', { maximumFractionD
     <div v-if="adding" class="fixed inset-0 z-50 flex items-start justify-center p-3 bg-black/40 pt-[60px] md:pt-[160px]" @click.self="adding = false">
         <form class="w-[480px] max-w-full rounded-[4px] bg-white p-[20px] text-[13px] shadow-xl" @submit.prevent="submitAdd">
             <div class="flex items-start justify-between"><p class="text-[16px] font-semibold">Agregar tercero existente como empleado</p><button type="button" class="text-primary" @click="adding = false"><Icon icon="xmark" /></button></div>
-            <p class="mt-[12px] rounded-[3px] bg-[#f0f9ff] px-[10px] py-[8px]"><Icon icon="circle-info" class="text-[#0275b3]" /> Usa esta opción si la persona ya está creada como cliente, proveedor u otro. Conserva sus demás tipos y se le abre un contrato para completar.</p>
+            <p class="mt-[12px] rounded-[3px] bg-[var(--color-primary-soft)] px-[10px] py-[8px]"><Icon icon="circle-info" class="text-[var(--color-primary)]" /> Usa esta opción si la persona ya está creada como cliente, proveedor u otro. Conserva sus demás tipos y se le abre un contrato para completar.</p>
             <label class="mt-[12px] block">
                 <span class="s-label">Tercero <span class="req">*</span></span>
                 <DocSearch v-model="add.contact_id" v-model:label="add.contact_label" url="/api/buscar/terceros" input-class="s-input w-full" placeholder="Buscar por nombre o identificación" />
