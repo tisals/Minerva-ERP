@@ -95,7 +95,13 @@ Los tres primeros **completados y verificados**; el 4º cerrado en la capa visua
 | Auditoria de contraste | 15 rutas × 2 temas, **sin casos por debajo de 3:1** |
 | Imagen | `nubicta-app:dev`, build EXIT=0 |
 | Contenedores | `app` healthy, `worker` (Horizon), `scheduler`, `mariadb-test` healthy |
-| Git | rama `feat/minerva-branding`, 8 commits, arbol limpio, **pusheada** a `origin/feat/minerva-branding` (`f6c5f5a`), `main` del fork intacto |
+| Git | rama `feat/minerva-branding`, 9 commits, arbol limpio, **pusheada** a `origin/feat/minerva-branding` (`c94a0dd`), `main` del fork intacto, **PR #1 abierto** (https://github.com/tisals/Minerva-ERP/pull/1) contra `main`: CLEAN / MERGEABLE, 124 archivos, +2447 −728 |
+
+## GitHub: el codigo de un solo uso NO viene de la app
+- `gh auth login` dispara el **device flow** de GitHub. El codigo (`XXXX-XXXX`, 8 caracteres con guion, **no** 6 digitos) se muestra en **la terminal que queda esperando**, nunca en el navegador. Si esa terminal no esta a la vista, el codigo parece no existir: la pagina dice *"Authorize your device / Enter the code displayed in the app"* con 8 casillas.
+- **`git push` y `gh` usan caminos de credenciales distintos**: el push se autentica con el credential manager de git (sesion cacheada) y por eso funciona sin pedir nada, mientras `gh` necesita su propio token. Por eso el push pasaba y `gh` seguia sin autenticar.
+- Relanzar el flujo: `gh auth login --hostname github.com --git-protocol https --web --skip-ssh-key` y leer el codigo de la salida. Si queda un `gh auth login` huerfano esperando, matarlo antes (pid via `Get-Process gh`).
+
 
 ## Engram: como escribir cuando el MCP dice `[foreign-project]`
 - **Sintoma**: `mem_save` / `mem_session_summary` fallan con `gentle-engram could not resolve an authoritative OpenCode runtime session ... [foreign-project]`.
