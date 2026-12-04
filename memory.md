@@ -95,7 +95,21 @@ Los tres primeros **completados y verificados**; el 4º cerrado en la capa visua
 | Auditoria de contraste | 15 rutas × 2 temas, **sin casos por debajo de 3:1** |
 | Imagen | `nubicta-app:dev`, build EXIT=0 |
 | Contenedores | `app` healthy, `worker` (Horizon), `scheduler`, `mariadb-test` healthy |
-| Git | rama `feat/minerva-branding`, 7 commits, arbol limpio, **sin push** |
+| Git | rama `feat/minerva-branding`, 8 commits, arbol limpio, **pusheada** a `origin/feat/minerva-branding` (`f6c5f5a`), `main` del fork intacto |
+
+## Engram: como escribir cuando el MCP dice `[foreign-project]`
+- **Sintoma**: `mem_save` / `mem_session_summary` fallan con `gentle-engram could not resolve an authoritative OpenCode runtime session ... [foreign-project]`.
+- **Causa**: `plugins/engram.ts` compara `ctx.project.id` contra el `projectID` que reporta OpenCode para la sesion (`sessionOwnershipFailure`); si no coinciden marca `foreign-project` e **invalida el arbol de sesiones**. Aparte, la sesion registrada en Engram quedo con `ended_at` y Engram la rechaza al re-registrarla con `resume: true` (`session_already_ended`), y no la deja borrar porque tiene observaciones.
+- **Lo que SI funciona**: las lecturas (`mem_context`, `mem_current_project`, `mem_doctor`), el proyecto `nubicta` resuelve por `git_remote`, y la **via CLI**, que no pasa por el binding del plugin:
+  ```powershell
+  $env:GENTLE_AI_HOME = "D:\DevTools\gentle-ai"
+  $env:XDG_CONFIG_HOME = "D:\DevTools\xdg\config"
+  engram save "<titulo>" "<contenido>" --project nubicta --type architecture --topic "<clave>"
+  ```
+- **El fix definitivo**: el propio plugin advises *"start a new OpenCode session"* — abrir una sesion nueva en el directorio. Eso no se puede hacer desde adentro de la sesion.
+- Backup antes de tocar sesiones: `engram export <archivo> --project nubicta`.
+- `gh` esta instalado pero **sin autenticar** (`gh auth login` pendiente): el push funciono por el credential manager de git, que es otro camino.
+
 
 ### Los 3 tests que fallaban de origen (resueltos)
 - **`ComplianceTest`**: el finder de Inertia busca las paginas en `resources/js/pages` (minuscula, default del paquete) y el repo las tiene en `resources/js/Pages`. En Linux (case sensitive) no las encuentra. **Verificado con el finder real**: con la ruta del paquete falla, con la del repo resuelve. Fix: `config/inertia.php` con `pages.paths => [resource_path('js/Pages')]`. El merge de Laravel con el config del paquete es **shallow**: el sub-array `pages` se reemplaza entero, asi que hay que declarar `paths`, `extensions` y `ensure_pages_exist`. Con `ensure_pages_exist => false` (igual que el default) el **runtime no cambia**: `findComponentOrFail()` esta guardada por ese flag.
