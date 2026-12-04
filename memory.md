@@ -89,13 +89,17 @@ Los tres primeros **completados y verificados**; el 4º cerrado en la capa visua
 ## Estado final verificado
 | Comprobación | Resultado |
 |---|---|
-| Suite completa | **3 fallan (preexistentes), 41 pasan** (204 assertions), 20 min |
+| Suite completa | **44 pasan, 0 fallan** (220 assertions), 1064 s — era 3 failed / 41 passed (204 assertions) |
 | `ApiAccessControlTest` | **2/2 GREEN** (RED antes del fix) |
-| Fallos preexistentes | `ComplianceTest > compliance page renders` (Inertia busca las paginas en `resources/js/pages` en minuscula y el repo las tiene en `Pages`; falta `config/inertia.php`) y `DianDocumentMapperTest` ×2 (el `setUp()` hace `Schema::create('document_types')` sobre una tabla que `RefreshDatabase` ya creo) |
+| `ComplianceTest` + `DianDocumentMapperTest` | **8/8 GREEN** con los fixes de `config/inertia.php` y el guard `Schema::hasTable` |
 | Auditoria de contraste | 15 rutas × 2 temas, **sin casos por debajo de 3:1** |
 | Imagen | `nubicta-app:dev`, build EXIT=0 |
 | Contenedores | `app` healthy, `worker` (Horizon), `scheduler`, `mariadb-test` healthy |
-| Git | rama `feat/minerva-branding`, 5 commits, arbol limpio, **sin push** |
+| Git | rama `feat/minerva-branding`, 7 commits, arbol limpio, **sin push** |
+
+### Los 3 tests que fallaban de origen (resueltos)
+- **`ComplianceTest`**: el finder de Inertia busca las paginas en `resources/js/pages` (minuscula, default del paquete) y el repo las tiene en `resources/js/Pages`. En Linux (case sensitive) no las encuentra. **Verificado con el finder real**: con la ruta del paquete falla, con la del repo resuelve. Fix: `config/inertia.php` con `pages.paths => [resource_path('js/Pages')]`. El merge de Laravel con el config del paquete es **shallow**: el sub-array `pages` se reemplaza entero, asi que hay que declarar `paths`, `extensions` y `ensure_pages_exist`. Con `ensure_pages_exist => false` (igual que el default) el **runtime no cambia**: `findComponentOrFail()` esta guardada por ese flag.
+- **`DianDocumentMapperTest`** ×2: el `setUp()` creaba a mano `document_types`, `purchase_document_items`, `purchase_document_item_taxes`, `purchase_document_retentions`, `products`, `municipalities` y `departments`, pero `RefreshDatabase` ya corrio las migraciones que las crean → "Table already exists". Fix: helper `createTableIfMissing()` con `Schema::hasTable`.
 
 ## Historial de commits (rama `feat/minerva-branding`)
 | Commit | Alcance |
@@ -105,8 +109,11 @@ Los tres primeros **completados y verificados**; el 4º cerrado en la capa visua
 | `4dcbf8f` | `feat(theme)`: tokens, tema claro/oscuro, `.paper`, migracion de 650 hex, 404 con tema |
 | `2644e16` | `feat(brand)`: rebranding a "Minerva - ERP" (isotipo, favicon, PWA, `APP_NAME`, 404 en espanol) |
 | `b8401f8` | `fix(theme)`: contraste de `.doc-link` y `.doc-btn-green` |
+| `4c31851` | `docs`: estado de la sesion en `memory.md` |
+| `2e1da0e` | `fix(test)`: `config/inertia.php` + guard `Schema::hasTable` (los 3 tests que fallaban) |
 
 Al partir en commits hubo que reconstruir versiones intermedias de 6 archivos que se pisan entre commits (`.env.example`, `resources/js/app.js`, `resources/views/app.blade.php`, `resources/js/Pages/Auth/Login.vue`, `resources/js/Pages/Auth/Password.vue`, `resources/css/app.css`). **La version final se recupero de la imagen** (`docker cp nubicta-app-dev:/var/www/html/...`), no de memoria: al reescribir `Login.vue` a mano se rompio el toggle de mostrar contrasena. La prueba de que el split no cambio el producto es que el bundle recompilado tiene **el mismo hash** (`app-Bq18-lho.js`) antes y despues.
+
 
 ## Files Created
 - `memory.md`, `AGENTS.md` (modificado), `docs/patches-seguridad.md` (nuevo)
