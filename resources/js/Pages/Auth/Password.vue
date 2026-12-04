@@ -10,8 +10,7 @@ const submit = () => (props.mode === 'request' ? form.post('/recuperar-contrasen
 <template>
     <Head :title="mode === 'request' ? 'Recuperar contraseña' : 'Nueva contraseña'" />
     <div class="flex min-h-screen flex-col items-center justify-center bg-canvas">
-        <img src="/brand/nubicta-logo.svg" alt="Nubicta" class="mb-6 w-[240px] dark:hidden" />
-        <img src="/brand/nubicta-logo-blanco.svg" alt="Nubicta" class="mb-6 hidden w-[240px] dark:block" />
+        <img src="/brand/minerva-logo.svg" alt="Minerva" class="mb-6 w-[84px]" />
         <form class="s-card w-[390px] max-w-[calc(100vw-24px)] px-[30px] py-[28px] shadow-[0_2px_10px_rgba(0,0,0,.08)]" @submit.prevent="submit">
             <h1 class="text-[22px] font-bold text-[var(--color-ink)]">{{ mode === 'request' ? 'Recuperar contraseña' : 'Nueva contraseña' }}</h1>
             <p class="mb-[18px] mt-1 text-[13px] text-[var(--color-ink)]">

@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#ffffff">
     <meta property="og:image" content="{{ url('/brand/og-image.png') }}">
     <title inertia>{{ config('app.name') }}</title>
-    <link rel="icon" href="/favicon.ico" sizes="32x32">
-    <link rel="icon" href="/brand/nubicta-icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+    <link rel="icon" href="/brand/minerva-icon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/brand/minerva-logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/brand/minerva-apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     {{-- El tema se decide antes del primer pintado: si se hiciera desde JS, la
          pagina apareceria un instante en el tema contrario. --}}

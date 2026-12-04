@@ -56,6 +56,7 @@
     --color-brand: #0f766e;
     --color-brand-hover: #115e59;
     --color-brand-ink: #ffffff;
+    --color-brand-chip: #ffffff;
     --color-accent: #0d9488;
     --color-accent-soft: #99f6e4;
     --color-neutral: #64748b;
@@ -107,6 +108,7 @@
     --color-brand: #0f766e;
     --color-brand-hover: #115e59;
     --color-brand-ink: #ffffff;
+    --color-brand-chip: #ffffff;
     --color-accent: #2dd4bf;
     --color-accent-soft: #134e4a;
     --color-neutral: #94a3b8;
@@ -153,6 +155,7 @@
     --color-brand: #0275b3;
     --color-brand-hover: #075985;
     --color-brand-ink: #ffffff;
+    --color-brand-chip: #ffffff;
     --color-accent: #0ea5e9;
     --color-accent-soft: #38bdf8;
     --color-neutral: #6c757d;
@@ -260,6 +263,7 @@ textarea.s-input { height: auto; padding: 8px 10px; }
 .s-label .req { color: var(--color-warn); }
 .s-error { margin-top: 3px; font-size: 12px; color: var(--color-danger); }
 
+.brand-tile { background: var(--color-brand-chip); }
 .s-card { background: var(--color-raised); border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: 0 1px 2px rgb(15 23 42 / 5%); }
 
 .s-table { width: 100%; border-collapse: collapse; }
