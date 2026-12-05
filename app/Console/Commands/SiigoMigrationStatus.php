@@ -142,7 +142,7 @@ class SiigoMigrationStatus extends Command
             'contacts' => DB::table('contacts')->where('company_id', CurrentCompany::id())->count(),
             'products' => DB::table('products')->where('company_id', CurrentCompany::id())->count(),
             'employees' => DB::table('employees')->where('company_id', CurrentCompany::id())->count(),
-            'banks' => DB::table('banks')->where('company_id', CurrentCompany::id())->count(),
+            'banks' => DB::table('bank_accounts')->where('company_id', CurrentCompany::id())->count(),
             'supportDocuments' => DB::table('purchase_documents')->where('company_id', CurrentCompany::id())->where('type', 'DS')->count(),
             'supplierDebitNotes' => DB::table('purchase_documents')->where('company_id', CurrentCompany::id())->whereIn('type', ['ND', 'NA'])->count(),
             'radian' => DB::table('radian_events')->where('company_id', CurrentCompany::id())->count(),
