@@ -226,22 +226,25 @@ Los workers **no tocan** migraciones, modelos, `Staging`, `Report` ni comandos: 
 
 ## Tasks
 
-| ID | Task | Specs | Ruta | Commit |
-|----|------|-------|------|--------|
-| T1 | Migraciones: `siigo_import_profiles`, `siigo_staging_records`, extension de `siigo_import_runs`, columnas de trazabilidad en `ledger_lines` | S1 S4 S5 S6 | inline | wip |
-| T2 | Modelos `SiigoImportProfile` y `SiigoStagingRecord` | S1 S4 S5 | inline | wip |
-| T3 | Contrato: `EntitySpec` + `ColumnAliases` (columnas canonicas, alias y reglas por entidad) | S4 S5 | inline | wip |
-| T4 | Test de contrato end-to-end (RED) del dry-run | S1 S2 S3 S8 | inline | wip |
-| T5 | `SiigoCapture`: inventario de archivos + SHA-256 + deteccion de duplicados | S1 S4 | delegado | wip |
-| T6 | `SiigoColumnProfile`: deteccion de fila de encabezado + mapeo por alias + persistencia del perfil | S4 | delegado | wip |
-| T7 | `SiigoRowValidator` + `Rule`: reglas declarativas y motivo de rechazo | S5 | delegado | wip |
-| T8 | `SiigoStaging`: escritura de registros canonicos y rechazos | S1 S5 | delegado | wip |
-| T9 | `SiigoNormalizer` (contrato) + `TabularNormalizer`: archivo tabular -> registros canonicos | S4 | delegado | wip |
-| T10 | `SiigoMigrationReport`: render de preflight, errores y estado | S3 S8 | inline | wip |
-| T11 | `siigo:migrate` (dry-run y apply) con guard de base | S2 S3 S7 | inline | wip |
-| T12 | `siigo:migration-status` | S9 | inline | wip |
-| T13 | `docs/migracion-siigo.md` | S10 | inline | wip |
-| T14 | Suite de tests del sprint + verificacion de que la suite completa sigue en verde | todas | inline | wip |
+| ID | Task | Specs | Ruta | Commit | Estado |
+|----|------|-------|------|--------|--------|
+| T1 | Migraciones: `siigo_import_profiles`, `siigo_staging_records`, extension de `siigo_import_runs`, columnas de trazabilidad en `ledger_lines` | S1 S4 S5 S6 | inline | `5e8f565` | hecho |
+| T2 | Modelos `SiigoImportProfile` y `SiigoStagingRecord` | S1 S4 S5 | inline | `5e8f565` | hecho |
+| T3 | Contrato: `EntitySpec` + `ColumnAliases` (columnas canonicas, alias y reglas por entidad) | S4 S5 | inline | `5e8f565` | hecho |
+| T4 | Test de contrato end-to-end (RED) del dry-run | S1 S2 S3 S8 | inline | `144feca` | hecho |
+| T5 | `SiigoCapture`: inventario de archivos + SHA-256 + deteccion de duplicados | S1 S4 | delegado | `ae997ab` | hecho |
+| T6 | `SiigoColumnProfile`: deteccion de fila de encabezado + mapeo por alias + persistencia del perfil | S4 | delegado | `ae997ab` | hecho |
+| T7 | `SiigoRowValidator` + `Rule`: reglas declarativas y motivo de rechazo | S5 | delegado | `ae997ab` | hecho |
+| T8 | `SiigoStaging`: escritura de registros canonicos y rechazos | S1 S5 | inline | `144feca` | hecho |
+| T9 | `SiigoNormalizer` (contrato) + `TabularNormalizer`: archivo tabular -> registros canonicos | S4 | delegado | `ae997ab` | hecho |
+| T10 | `SiigoMigrationReport`: render de preflight, errores y estado | S3 S8 | inline | `144feca` | hecho |
+| T11 | `siigo:migrate` (dry-run y apply) con guard de base | S2 S3 S7 | inline | `144feca` | hecho (apply llega en el Sprint 1) |
+| T12 | `siigo:migration-status` | S9 | inline | `144feca` | hecho |
+| T13 | `docs/migracion-siigo.md` | S10 | inline | `144feca` | hecho |
+| T14 | Suite de tests del sprint + verificacion de que la suite completa sigue en verde | todas | inline | `ae997ab` `99951ea` `0968bf5` | hecho |
+
+**Pendiente del Sprint 0**: el comando `siigo:migrate` todavia no carga al dominio (eso es el Sprint 1). El Sprint 0 cierra con el preflight, la conciliacion y el estado.
+
 
 ---
 
@@ -277,3 +280,21 @@ Decision: se arranca por el **Sprint 0** (fundamentos). Los Sprints 1-4 quedan p
 - `OpeningBalances` postea contra el CC-999 y ya acepta Excel.
 - `SiigoImportRun` y `SiigoImportError` existen pero solo los usan los importadores por API.
 - `DeriveAccounts` deduce del libro las cuentas de inventario y formas de pago.
+
+### L5 - 2026-12-04 - Los dos workers swaggeron el limite de tokens del plan
+
+Los dos workersEZ (delegados para A y B) cortaron con "The Token Plan usage limit has been reached" a mitad de la iteracion. Su codigo quedo en disco y el padre termino lo que faltaba.
+
+Lo que quedo a medio hacer y se termino a mano:
+- El test de "orden de columnas" invertia el mapa con `array_reverse($mapa, true)`, que **preserva las claves**: no reordenaba nada y el test fallaba. El mapa correcto se arma con `array_combine(range(0, n-1), array_reverse(array_values($mapa)))`. (`array_flip` tampoco sirve: devuelve canonico=>indice, la direccion contraria.)
+- El preflight normalizaba **todas** las filas del archivo, incluyendo el titulo decorativo y la fila de encabezado. Ahora se saltean las filas previas al encabezado y el numero de fila registrado es el del archivo original.
+- `SiigoImportRun` no casteaba `manifest` ni `reconciliation`: se guardaba un array en una columna json y la conciliacion nunca llegaba a la base.
+- `SiigoMigrationStatus` contaba filas de `banks`, que no existe (es `bank_accounts`).
+- El test de contrato hacia `assertSame(0, $exit)` sobre el `PendingCommand` que devuelve `assertExitCode()`: es un objeto, no un int. La asercion fallaba y, al desempaquetarse la excepcion, el comando se ejecutaba con el container ya liberado ("Target [Illuminate\Contracts\Console\Kernel] is not instantiable").
+
+### L6 - 2026-12-04 - Hallazgos que cambian el diseno
+
+- **Excel en espanol exporta csv con `;`, no con `,`.** Con el `fgetcsv` de siempre el archivo llega como una sola columna y no se puede mapear nada: **esto tambien rompe el importador csv que ya traia el fork** (`SiigoImportLedger::ledger`). Se agrego `SiigoMigration\Support\Csv`, que detecta el delimitador leyendo las primeras 10 lineas (la primera es un titulo sin separadores) y lee en streaming.
+- **El encabezado del archivo puede estar varias filas mas abajo**: Siigo mete titulos decorativos antes. La deteccion busca la primera fila con **2+ columnas reconocidas** (con una sola no hay evidencia: los titulos tambien traen texto).
+- **El perfil no puede cargar el archivo entero**: el libro de un ano puede tener cientos de miles de filas. La deteccion lee solo las primeras 40 (con un read filter de PhpSpreadsheet) y el csv en streaming.
+
