@@ -10,6 +10,7 @@ use App\Services\SiigoMigration\Profile\SiigoColumnProfile;
 use App\Services\SiigoMigration\Reconcile\SiigoReconciler;
 use App\Services\SiigoMigration\Report\SiigoMigrationReport;
 use App\Services\SiigoMigration\Staging\SiigoStaging;
+use App\Services\SiigoMigration\Support\Csv;
 use App\Support\CurrentCompany;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -177,11 +178,18 @@ class SiigoMigrate extends Command
     /**
      * Lee el archivo, normaliza fila por fila y deja el resultado en staging.
      *
+     * Las filas anteriores al encabezado (titulos decorativos) y la propia fila
+     * de encabezado NO son datos: se descartan. El numero de fila que queda
+     * registrado es el del archivo original, no el del recorte.
+     *
      * @return array{0:int,1:int,2:int,3:array<string,int>} filas, aceptadas, descartadas, motivos
      */
     private function ingest(string $path, string $name, string $entity, $profile, $normalizer, SiigoStaging $staging, int $companyId, int $runId): array
     {
-        $rows = $this->readRows($path);
+        $all = $this->readRows($path);
+        $encabezado = max(1, (int) $profile->headerRow);
+        $rows = array_slice($all, $encabezado);
+
         $accepted = 0;
         $rejected = 0;
         $reasons = [];
@@ -191,16 +199,17 @@ class SiigoMigrate extends Command
                 continue;
             }
 
+            $numeroFila = $encabezado + $index + 1;
             $record = $normalizer->normalize($raw, $profile);
 
             if ($record->isValid()) {
-                $staging->pushAccepted($companyId, $runId, $entity, $name, $index + 1, $record, $this->safeRaw($raw));
+                $staging->pushAccepted($companyId, $runId, $entity, $name, $numeroFila, $record, $this->safeRaw($raw));
                 $accepted++;
 
                 continue;
             }
 
-            $staging->pushRejected($companyId, $runId, $entity, $name, $index + 1, $this->safeRaw($raw), $record->errors);
+            $staging->pushRejected($companyId, $runId, $entity, $name, $numeroFila, $this->safeRaw($raw), $record->errors);
             $rejected++;
             foreach ($record->errors as $error) {
                 $rule = $error['rule'] ?? 'desconocido';
@@ -219,14 +228,7 @@ class SiigoMigrate extends Command
         $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
 
         if ($extension === 'csv') {
-            $handle = fopen($path, 'r');
-            $rows = [];
-            while (($row = fgetcsv($handle)) !== false) {
-                $rows[] = $row;
-            }
-            fclose($handle);
-
-            return $rows;
+            return Csv::rows($path);
         }
 
         return \PhpOffice\PhpSpreadsheet\IOFactory::load($path)->getActiveSheet()->toArray(null, true, false, false);

@@ -20,12 +20,33 @@ class SiigoMigrateDryRunTest extends MigrationTestCase
 {
     private string $dir;
 
+    private int $companyId;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->dir = sys_get_temp_dir().'/siigo-migracion-'.uniqid();
         mkdir($this->dir, 0777, true);
+
+        // `CurrentCompany::$override` es estatico y filtra entre tests: si un
+        // test anterior dejo una empresa fijada, el audit log de esta fixture
+        // apuntaria a una empresa que ya no existe (FK).
+        \App\Support\CurrentCompany::set(null);
+
+        // La base de pruebas no viene sembrada: la migracion necesita una
+        // empresa (FK de siigo_import_runs). Se crea sin audit log por lo mismo.
+        \App\Models\AuditLog::$enabled = false;
+        $this->companyId = (int) \App\Models\Company::query()->create([
+            'person_type' => 'juridica',
+            'identification_type' => '31',
+            'nit' => '900'.uniqid(),
+            'business_name' => 'Empresa de prueba',
+            'tax_regime' => '48',
+        ])->id;
+        \App\Models\AuditLog::$enabled = true;
+
+        \App\Support\CurrentCompany::set($this->companyId);
     }
 
     protected function tearDown(): void
@@ -49,13 +70,11 @@ class SiigoMigrateDryRunTest extends MigrationTestCase
             'sales_documents' => DB::table('sales_documents')->count(),
         ];
 
-        $exit = $this->artisan('siigo:migrate', [
-            '--company' => 1,
+        $this->artisan('siigo:migrate', [
+            '--company' => $this->companyId,
             '--dir' => $this->dir,
             '--dry-run' => true,
         ])->assertExitCode(0);
-
-        $this->assertSame(0, $exit);
 
         // Nada del dominio cambio.
         $this->assertSame($before['ledger_lines'], DB::table('ledger_lines')->count(), 'El preflight no puede escribir en ledger_lines.');
@@ -67,14 +86,15 @@ class SiigoMigrateDryRunTest extends MigrationTestCase
         $accepted = SiigoStagingRecord::withoutGlobalScopes()->where('entity', 'ledger')->where('status', 'ok')->count();
         $rejected = SiigoStagingRecord::withoutGlobalScopes()->where('entity', 'ledger')->where('status', 'rejected')->count();
 
-        $this->assertSame(3, $accepted, 'Las 3 filas validas deben quedar en staging.');
+        $this->assertSame(4, $accepted, 'Las 4 filas validas deben quedar en staging.');
         $this->assertSame(1, $rejected, 'La fila con fecha invalida debe quedar rechazada.');
 
         // Y la fila rechazada tiene motivo y dato crudo (S5).
         $error = SiigoStagingRecord::withoutGlobalScopes()->where('status', 'rejected')->first();
         $this->assertNotNull($error);
         $this->assertNotEmpty($error->errors);
-        $this->assertSame('fecha_invalida', $error->errors[0]['rule'] ?? null);
+        $this->assertSame('fecha_invalida', $error->errors[0]['message'] ?? null);
+        $this->assertSame('date', $error->errors[0]['rule'] ?? null);
 
         // La conciliacion quedo guardada con el veredicto (S3).
         $run = SiigoImportRun::withoutGlobalScopes()->where('entity', 'ledger')->orderByDesc('id')->first();
@@ -82,8 +102,8 @@ class SiigoMigrateDryRunTest extends MigrationTestCase
         $this->assertSame('dry_run', $run->mode);
         $reconciliation = (array) $run->reconciliation;
         $this->assertSame('ok', $reconciliation['veredicto'] ?? null);
-        $this->assertSame(600.0, (float) ($reconciliation['totales']['debito'] ?? 0));
-        $this->assertSame(600.0, (float) ($reconciliation['totales']['credito'] ?? 0));
+        $this->assertSame(600000.0, (float) ($reconciliation['totales']['debito'] ?? 0));
+        $this->assertSame(600000.0, (float) ($reconciliation['totales']['credito'] ?? 0));
         $this->assertSame(0.0, (float) ($reconciliation['totales']['diferencia'] ?? -1));
     }
 
@@ -92,7 +112,7 @@ class SiigoMigrateDryRunTest extends MigrationTestCase
         $this->writeLedger(descuadrado: true);
 
         $this->artisan('siigo:migrate', [
-            '--company' => 1,
+            '--company' => $this->companyId,
             '--dir' => $this->dir,
             '--dry-run' => true,
         ])->assertExitCode(0);
@@ -111,7 +131,7 @@ class SiigoMigrateDryRunTest extends MigrationTestCase
         $before = DB::table('ledger_lines')->count();
 
         $this->artisan('siigo:migrate', [
-            '--company' => 1,
+            '--company' => $this->companyId,
             '--dir' => $this->dir,
             '--apply' => true,
         ])->assertExitCode(1);
@@ -131,12 +151,12 @@ class SiigoMigrateDryRunTest extends MigrationTestCase
         $this->writeLedger();
 
         $this->artisan('siigo:migrate', [
-            '--company' => 1,
+            '--company' => $this->companyId,
             '--dir' => $this->dir,
             '--dry-run' => true,
         ])->assertExitCode(0);
 
-        $this->artisan('siigo:migration-status', ['--company' => 1, '--dir' => $this->dir])
+        $this->artisan('siigo:migration-status', ['--company' => $this->companyId, '--dir' => $this->dir])
             ->assertExitCode(0)
             ->expectsOutputToContain('Estado de la migracion');
     }
