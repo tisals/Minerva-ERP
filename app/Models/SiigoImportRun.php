@@ -14,7 +14,13 @@ class SiigoImportRun extends Model
 
     protected function casts(): array
     {
-        return ['params' => 'array', 'started_at' => 'datetime', 'finished_at' => 'datetime'];
+        return [
+            'params' => 'array',
+            'started_at' => 'datetime',
+            'finished_at' => 'datetime',
+            'manifest' => 'array',
+            'reconciliation' => 'array',
+        ];
     }
 
     public function errors(): HasMany

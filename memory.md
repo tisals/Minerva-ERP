@@ -116,6 +116,26 @@ Los tres primeros **completados y verificados**; el 4º cerrado en la capa visua
 - Backup antes de tocar sesiones: `engram export <archivo> --project nubicta`.
 - `gh` esta instalado pero **sin autenticar** (`gh auth login` pendiente): el push funciono por el credential manager de git, que es otro camino.
 
+## Migracion desde Siigo sin API (ADD-SIIGO-001)
+- Diseno: `docs/design/ADD-SIIGO-001-migracion-sin-api.md`. Feature doc: `odd/tasks/migracion-siigo.md`. Rama `feat/migracion-siigo`.
+- **Sprint 0 cerrado**: staging, perfil de columnas, validacion, normalizacion, preflight (`siigo:migrate --dry-run`), conciliacion, estado (`siigo:migration-status`) y `docs/migracion-siigo.md`. 63 tests propios en verde.
+- **Pipeline**: Capture (SHA-256) -> Normalize (perfil por alias + validador -> staging) -> Reconcile (debit=credit, saldos por cuenta, cobertura de terceros, documentos) -> Load (sprint 1).
+- **Hallazgos que rompen el importador viejo del fork**:
+  - El csv de Siigo viene con `;` (Excel en espanol): con `fgetcsv` (coma) el archivo llega como una sola columna. `SiigoImportLedger::ledger` esta roto para csv con `;`.
+  - El encabezado puede estar varias filas mas abajo (titulos decorativos): la deteccion busca la primera fila con **2+** columnas reconocidas.
+  - `IOFactory::load()` carga el archivo entero: con cientos de miles de filas revienta la memoria. El perfil lee solo las primeras 40 (read filter) y el csv en streaming.
+- **Gotchas de Laravel 13 en tests**:
+  - `Tests\TestCase` **no** usa `RefreshDatabase` (es opt-in por clase) y `phpunit.xml` declara sqlite pero la suite NO puede correr en sqlite (migraciones con `DATE_FORMAT` solo-MySQL).
+  - `$this->artisan()` devuelve un `PendingCommand`: `assertExitCode()` devuelve el objeto, **no** un int. Compararlo con `assertSame(0, ...)` falla y, al desempaquetarse la excepcion, el comando se ejecuta con el container ya liberado ("Target [Illuminate\Contracts\Console\Kernel] is not instantiable").
+  - `CurrentCompany::$override` es estatico y **filtra entre tests**: si un test dejo una empresa fijada, el audit log de la fixture siguiente apunta a una empresa inexistente (FK). Hay que `CurrentCompany::set(null)` y `AuditLog::$enabled = false` al crear la fixture.
+  - `SiigoImportRun` no casteaba `manifest` ni `reconciliation` (columnas json): se guardaba un array y la conciliacion nunca llegaba a la base.
+  - La tabla de bancos es `bank_accounts`, no `banks`.
+- **Loop de iteracion**: el servicio `test` usa la **imagen**, no el worktree. Para iterar hay que montar el codigo:
+  ```powershell
+  docker compose run --rm -v "${PWD}/app:/var/www/html/app" -v "${PWD}/database:/var/www/html/database" -v "${PWD}/tests:/var/www/html/tests" test php artisan test --filter=Algo
+  ```
+  Con `MigrationTestCase` (DatabaseTransactions + migraciones puntuales) un test aislado corre en **segundos**, en vez de los ~16 min del `migrate:fresh`.
+
 
 ### Los 3 tests que fallaban de origen (resueltos)
 - **`ComplianceTest`**: el finder de Inertia busca las paginas en `resources/js/pages` (minuscula, default del paquete) y el repo las tiene en `resources/js/Pages`. En Linux (case sensitive) no las encuentra. **Verificado con el finder real**: con la ruta del paquete falla, con la del repo resuelve. Fix: `config/inertia.php` con `pages.paths => [resource_path('js/Pages')]`. El merge de Laravel con el config del paquete es **shallow**: el sub-array `pages` se reemplaza entero, asi que hay que declarar `paths`, `extensions` y `ensure_pages_exist`. Con `ensure_pages_exist => false` (igual que el default) el **runtime no cambia**: `findComponentOrFail()` esta guardada por ese flag.
