@@ -205,6 +205,8 @@ filtro `company_id` de las consultas a `User`, y nunca correr la suite fuera de
 | `docker-compose.yml` | Stack local: `app` (:8002), `worker` (Horizon), `scheduler`; redes compartidas `external: true` |
 | `.dockerignore` | Excluye `vendor`, `node_modules`, `.env`, `public/build` y la cache local del contexto de build |
 | `docs/patches-seguridad.md` | Parches de seguridad del fork: que cambio, por que, como verificar y como revertir |
+| `docs/migracion-siigo.md` | Guia de extraccion desde Siigo sin API: que exportar, en que formato y como correr el preflight |
+| `docs/design/ADD-SIIGO-001-migracion-sin-api.md` | Diseno de la migracion desde Siigo sin API: pipeline captura->normaliza->carga, dry-run/conciliacion obligatorios, sprints |
 | `resources/css/app.css` | **Único origen de verdad del diseño**: tokens claros, bloque `:root.dark`, scope `.paper` y componentes `.s-*` |
 | `resources/js/composables/theme.js` | Store del tema claro/oscuro + persistencia en `localStorage['nubicta.theme']` |
 | `resources/views/app.blade.php` | Script inline anti-parpadeo que aplica el tema antes del primer pintado |
