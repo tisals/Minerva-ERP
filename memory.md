@@ -118,7 +118,8 @@ Los tres primeros **completados y verificados**; el 4º cerrado en la capa visua
 
 ## Migracion desde Siigo sin API (ADD-SIIGO-001)
 - Diseno: `docs/design/ADD-SIIGO-001-migracion-sin-api.md`. Feature doc: `odd/tasks/migracion-siigo.md`. Rama `feat/migracion-siigo`.
-- **Sprint 0 cerrado**: staging, perfil de columnas, validacion, normalizacion, preflight (`siigo:migrate --dry-run`), conciliacion, estado (`siigo:migration-status`) y `docs/migracion-siigo.md`. 63 tests propios en verde.
+- **Sprint 0 cerrado**: staging, perfil de columnas, validacion, normalizacion, preflight (`siigo:migrate --dry-run`), conciliacion, estado (`siigo:migration-status`) y `docs/migracion-siigo.md`. 63 tests propios en verde. PR #2 abierto (CLEAN/MERGEABLE).
+- **Suite completa: 107 pasan / 0 fallan** (462 assertions), 1480 s. Venia de 3 failed / 41 passed.
 - **Pipeline**: Capture (SHA-256) -> Normalize (perfil por alias + validador -> staging) -> Reconcile (debit=credit, saldos por cuenta, cobertura de terceros, documentos) -> Load (sprint 1).
 - **Hallazgos que rompen el importador viejo del fork**:
   - El csv de Siigo viene con `;` (Excel en espanol): con `fgetcsv` (coma) el archivo llega como una sola columna. `SiigoImportLedger::ledger` esta roto para csv con `;`.
